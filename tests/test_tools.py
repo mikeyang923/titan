@@ -63,6 +63,12 @@ def test_wikipedia_search_and_extract():
     assert result.evidence[0].url.endswith("Discount_window")
 
 
+def test_wiki_list_markers_are_removed():
+    from research_agent.tools.wikipedia import _plain_wiki
+
+    assert _plain_wiki("* 4.5% Plus:\n* A mandatory buffer") == "4.5% Plus: A mandatory buffer"
+
+
 def test_wikipedia_includes_a_section_that_matches_the_query():
     http = MapHttp(
         {

@@ -436,3 +436,53 @@ The weak answers were not one bottleneck. Basel III’s lead extract is about 1,
 Routing on eight questions, including three new ones (Securities Exchange Act, diffusion models, best hotel in Paris), is **8/8 exact, mean precision 1, mean recall 1**.
 
 Linux: this machine has no Docker, so the checkout was not executed in a Linux container. The README now gives `brew install ollama` on macOS and `curl -fsSL https://ollama.com/install.sh | sh` on Linux. After that, `uv` and `pytest` are the same. `uv run pytest` was run here on macOS.
+
+## 2026-11-30 12:27:45 EST — user
+
+Looks good, lets wrap up. A few final things:
+
+- README still has 38 tests in the Tests section and 40 elsewhere. Also update the routing question count from 5 to 8.
+- Include the actual single-pass and multi-step outputs for Q2 and Q4 in README, with trace links and a brief explanation of the improvement. Keep Q6 as an honest example where multi-step didn't help.
+- Clean up the wiki list markers if it's a trivial fix.
+- Check all original assessment deliverables, relative paths, setup instructions and git-tracked files. Make sure no secrets are exposed.
+- Run pytest one last time.
+
+No major code changes or new features. Report anything that's still missing before we submit.
+
+## 2026-11-30 12:30:49 EST — assistant
+
+`uv run pytest` passed **42 tests**. The README now says 42 in both places, and the routing section covers all **8** held-out questions.
+
+Wiki list markers are stripped from section text and from fact strings. The new Q2 answers have no `*` characters.
+
+**Q2.** Single-pass never states a ratio. Multi-step does: a minimum CET1 ratio of **4.5%** of risk-weighted assets.
+
+- Single-pass: [evals/outputs/20261130T173018Z.json](evals/outputs/20261130T173018Z.json)
+- Multi-step: [evals/outputs/20261130T172947Z.json](evals/outputs/20261130T172947Z.json)
+
+**Q4.** Single-pass stays on 2008 and only infers the COVID response. Multi-step adds papers and says the COVID response was more reactive, aimed at financial stability, market volatility, social welfare, and unconventional policy. The “more proactive in 2008” line is still an inference.
+
+- Single-pass: [evals/outputs/20261130T165738Z.json](evals/outputs/20261130T165738Z.json)
+- Multi-step: [evals/outputs/20261130T165728Z.json](evals/outputs/20261130T165728Z.json)
+
+**Q6** is unchanged as the case where multi-step did not help. It adds a generic unemployment definition and drops the single-pass point that restoring bank profits is not shown to ensure a recovery.
+
+Checked against the original deliverables: both modes, the eight reference traces, routing with precision and recall, relative paths under `evals/outputs/`, no paid key, and `prompt-log.md` is tracked. No API keys or tokens are in the repo. `.env` is gitignored. Setup is `uv` plus Ollama (`brew` on macOS, the official install script on Linux).
+
+Still missing before you submit:
+
+- This wrap-up is not committed. `README.md`, the marker cleanup, and the two new Q2 traces are untracked or modified. The last commit does not contain them.
+- This machine has no Docker, so the Linux install path was not executed.
+- The CET1 sentence still stops at “Plus: A mandatory” instead of the 2.5% conservation buffer in that same section.
+- Question 3 still summarizes how the papers are set up, not the “we find … more accurate” lines that are already in the abstracts.
+- Question 1 still says the Fed created the discount window to avoid bank runs. The cited case page says banks feared a public run.
+
+## 2026-11-30 12:33:39 EST — user
+
+pls commit the code now
+
+## 2026-11-30 12:33:48 EST — assistant
+
+Committed as `e2bdf5a` on `main`: **Strip wiki list markers and record the Q2 single versus multi answers.**
+
+The commit includes the marker cleanup, the README quotes, and the two Q2 traces. The working tree is clean. The branch is one commit ahead of `origin/main` and has not been pushed.

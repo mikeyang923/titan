@@ -71,6 +71,23 @@ def test_empty_facts_fall_back_to_retrieved_titles():
     assert answer.facts[0].citation_ids == ["arxiv:1"]
 
 
+def test_fact_text_drops_wiki_list_markers():
+    answer = validate_answer(
+        {
+            "answer": "ignored",
+            "refused": False,
+            "facts": [{"text": "* 4.5% Plus: * A mandatory buffer of 2.5%.", "citation_ids": ["wiki:1"]}],
+            "inferences": [],
+            "citation_ids": ["wiki:1"],
+        },
+        {"wiki:1"},
+    )
+    evidence = [Evidence("wiki:1", "wikipedia", "Basel III", "The 2010 standard.", "https://en.wikipedia.org/wiki/Basel_III")]
+    finalize_answer(answer, evidence)
+    assert "*" not in answer.answer
+    assert "4.5%" in answer.answer
+
+
 def test_empty_facts_use_a_result_sentence_from_the_abstract():
     evidence = [
         Evidence(

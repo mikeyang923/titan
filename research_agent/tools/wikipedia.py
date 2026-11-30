@@ -129,5 +129,6 @@ def _plain_wiki(raw: str) -> str:
     text = _TEMPLATE.sub(" ", raw)
     text = _LINK.sub(r"\1", text)
     text = re.sub(r"'''?|==+", " ", text)
+    text = re.sub(r"(^|\s)\*+\s*", r"\1", text)
     text = TAG.sub(" ", text)
     return " ".join(text.split())

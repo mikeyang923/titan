@@ -114,9 +114,9 @@
     ],
     "refused": false,
     "error": null,
-    "answer": "Basel III requires banks to have a minimum CET1 ratio (Common Tier 1 capital divided by risk-weighted assets (RWAs)) at all times of: * 4.5% Plus: * A mandatory. The Basel Committee sets global standards for the prudential regulation and supervision of banks. Basel III introduces new capital charges for CVA, which can be mitigated by CDS. Banks must optimize risky investments, dividend payouts, and capital structure under tight Basel III solvency and liquidity constraints. Capital requirements are enforced by the relevant bank supervisor. Inference: The Basel III capital requirements are designed to mitigate the risk of bank runs and bank failures. The Basel III capital requirements are more stringent than those under the Basel II Accord.",
-    "trace": "evals/outputs/20261130T170524Z.json",
-    "elapsed_ms": 28976
+    "answer": "The Basel III capital requirements for banks are a minimum Common Tier 1 (CET1) capital ratio of 4.5% of risk-weighted assets (RWAs) at all times. Basel III requires banks to have a minimum CET1 ratio at all times of 4.5% Plus: A mandatory. Capital requirements are separate from reserve requirements or liquidity requirements, which typically determine how much a bank must hold in cash or highly liquid assets. Inference: The Basel III capital requirements are a framework published by the Basel Committee on Banking Supervision (BCBS) in response to the deficiencies in financial regulation revealed by the 2008 financial crisis.",
+    "trace": "evals/outputs/20261130T172947Z.json",
+    "elapsed_ms": 34637
   },
   {
     "id": 3,

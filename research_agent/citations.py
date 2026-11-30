@@ -28,7 +28,7 @@ def validate_answer(payload: dict, known_ids: set[str]) -> Answer:
     for item in payload.get("facts") or []:
         if not isinstance(item, dict):
             continue
-        text = str(item.get("text") or "").strip()
+        text = _clean_fact(str(item.get("text") or ""))
         if not text:
             continue
         raw_ids = [str(value) for value in item.get("citation_ids") or []]
@@ -108,6 +108,10 @@ def finalize_answer(answer: Answer, evidence: list[Evidence]) -> Answer:
     elif not answer.answer:
         answer.answer = "This question is outside Wikipedia, arXiv, and US economic data."
     return answer
+
+
+def _clean_fact(text: str) -> str:
+    return " ".join(re.sub(r"(^|\s)\*+\s*", r"\1", text).split())
 
 
 def _support_sentence(text: str) -> str:
