@@ -1,0 +1,26 @@
+{
+  "question": "What is the best restaurant in New York City?",
+  "mode": "multi",
+  "model": "llama3.1:8b",
+  "elapsed_ms": 0,
+  "error": null,
+  "steps": [
+    {
+      "rationale": "The question asks for a consumer recommendation, so none of the research tools apply. Still missing: nothing these tools should answer.",
+      "tool": null,
+      "arguments": null,
+      "output": null,
+      "error": null
+    }
+  ],
+  "evidence": [],
+  "answer": {
+    "answer": "This asks for a consumer recommendation. These sources are not used to pick a winner.",
+    "refused": true,
+    "facts": [],
+    "inferences": [],
+    "unverified": [],
+    "citation_ids": [],
+    "dropped_citation_ids": []
+  }
+}

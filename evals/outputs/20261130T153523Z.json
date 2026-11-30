@@ -1,0 +1,342 @@
+{
+  "question": "What recent arXiv papers discuss sparse attention mechanisms?",
+  "mode": "multi",
+  "model": "llama3.1:8b",
+  "elapsed_ms": 29891,
+  "error": null,
+  "steps": [
+    {
+      "rationale": "I chose the arxiv tool because it is a relevant source for recent research papers, and the query 'sparse attention mechanisms' is a specific keyword phrase that should yield relevant results. I chose this query because it is a clear and concise description of the topic I am interested in. Still missing: The question still needs the actual arXiv papers that discuss sparse attention mechanisms, including their titles, authors, and abstracts.",
+      "tool": "arxiv",
+      "arguments": {
+        "query": "sparse attention mechanisms"
+      },
+      "output": {
+        "query": "sparse attention mechanisms",
+        "search_query": "all:sparse attention mechanisms",
+        "papers": [
+          {
+            "id": "2601.15305v1",
+            "title": "Gated Sparse Attention: Combining Computational Efficiency with Training Stability for Long-Context Language Models",
+            "summary": "The computational burden of attention in long-context language models has motivated two largely independent lines of work: sparse attention mechanisms that reduce complexity by attending to selected tokens, and gated attention variants that improve training sta-bility while mitigating the attention sink phenomenon. We observe that these approaches address complementary weaknesses and propose Gated Sparse Attention (GSA), an architecture that realizes the benefits of both. GSA incorporates a gated lightning indexer with sigmoid activations that produce bounded, interpretable selection scores, an adaptive sparsity controller that modulates the number of attended tokens based on local uncertainty, and dual gating at the value and output stages. We establish theoretical foundations for the approach, including complexity analysis, expressiveness results, and convergence guarantees. In experiments with 1.7B parameter models trained on 400B tokens, GSA matches the efficiency of sparse-only baselines (12-16x speedup at 128K context) while achieving the quality gains associated with gated attention: perplexity improves from 6.03 to 5.70, RULER scores at 128K context nearly double, and attention to the first token, a proxy for attention sinks, drops from 47% to under 4%. Training stability improves markedly, with loss spikes reduced by 98%.",
+            "published": "2026-01-12",
+            "authors": [
+              "Alfred Shen",
+              "Aaron Shen"
+            ],
+            "url": "https://arxiv.org/abs/2601.15305v1"
+          },
+          {
+            "id": "2512.07011v2",
+            "title": "Block Sparse Flash Attention",
+            "summary": "Modern large language models increasingly require long contexts for reasoning and multi-document tasks, but attention's quadratic complexity creates a severe computational bottleneck. We present Block Sparse Flash Attention (BSFA), a drop-in replacement that accelerates long-context inference while preserving model quality. Unlike methods that predict importance before computing scores, BSFA computes exact query-key similarities to select the top-k most important value blocks for each query. By comparing per-block maximum scores against calibrated thresholds, we skip approximately 50% of the computation and memory transfers for pruned blocks. Our training-free approach requires only a one-time threshold calibration on a small dataset to learn the per-layer and per-head attention score distributions. We provide a CUDA kernel implementation that can be used as a drop-in replacement for FlashAttention. On Llama-3.1-8B, BSFA achieves up to 1.13x end-to-end speedup on LongBench with only a 1.1% accuracy drop, and up to 1.24x on Needle-in-a-Haystack retrieval at a 1% accuracy drop. The attention kernel itself accelerates by up to 1.38x. We compare BSFA against five recent sparse attention baselines (SpargeAttention, MInference, FlexPrefill, XAttention, and BLASST), and verify the method on Qwen2.5-7B and on A6000 and H100 GPUs. The implementation is available at https://github.com/Danielohayon/Block-Sparse-Flash-Attention.",
+            "published": "2025-12-07",
+            "authors": [
+              "Daniel Ohayon",
+              "Itay Lamprecht",
+              "Itay Hubara",
+              "Israel Cohen",
+              "Daniel Soudry",
+              "Noam Elata"
+            ],
+            "url": "https://arxiv.org/abs/2512.07011v2"
+          },
+          {
+            "id": "2609.08574v2",
+            "title": "Do New Attention Mechanisms Actually Fix Attention Sinks at Million-Token Context?",
+            "summary": "Long context language models now advertise windows of one million tokens, but two habits limit how much of that window is used. Attention heads with nothing useful to read still spend their budget on the first token, which is called the attention sink, and where a fact sits in the context changes whether the model finds it. Gated attention cut first token attention from 46.7 percent to 4.8 percent at NeurIPS 2025, and Kimi K3 pairs that idea with Kimi Delta Attention and Attention Residuals behind a one million token window, eight times past the range where these diagnostics have been reported. This paper asks whether the fix survives that jump. We build SinkProbe, a suite that measures sink mass, massive activation, position resolved recall and the recency gap, and apply it to four small models that differ only in how they mix tokens and depth. Three results follow. The training objective produces the sink, not the architecture. Gating did not reproduce its published effect at our scale. Sink mass, activations and position bias moved independently. Code, data and the measurement protocol are released at https://github.com/sararizwan7/Attention-Mechanisms-in-1M-Context-Window",
+            "published": "2026-09-08",
+            "authors": [
+              "Sara Rizwan",
+              "Samaanah Abdus Salam",
+              "Mohammed Mudassir Uddin"
+            ],
+            "url": "https://arxiv.org/abs/2609.08574v2"
+          },
+          {
+            "id": "2502.18137v8",
+            "title": "SpargeAttention: Accurate and Training-free Sparse Attention Accelerating Any Model Inference",
+            "summary": "An efficient attention implementation is essential for large models due to its quadratic time complexity. Fortunately, attention commonly exhibits sparsity, i.e., many values in the attention map are near zero, allowing for the omission of corresponding computations. Many studies have utilized the sparse pattern to accelerate attention. However, most existing works focus on optimizing attention within specific models by exploiting certain sparse patterns of the attention map. A universal sparse attention that guarantees both the speedup and end-to-end performance of diverse models remains elusive. In this paper, we propose SpargeAttn, a universal sparse and quantized attention for any model. Our method uses a two-stage online filter: in the first stage, we rapidly and accurately predict the attention map, enabling the skip of some matrix multiplications in attention. In the second stage, we design an online softmax-aware filter that incurs no extra overhead and further skips some matrix multiplications. Experiments show that our method significantly accelerates diverse models, including language, image, and video generation, without sacrificing end-to-end metrics. The code is available at https://github.com/thu-ml/SpargeAttn.",
+            "published": "2025-02-25",
+            "authors": [
+              "Jintao Zhang",
+              "Chendong Xiang",
+              "Haofeng Huang",
+              "Jia Wei",
+              "Haocheng Xi",
+              "Jun Zhu",
+              "Jianfei Chen"
+            ],
+            "url": "https://arxiv.org/abs/2502.18137v8"
+          },
+          {
+            "id": "2402.01476v2",
+            "title": "Self-Attention through Kernel-Eigen Pair Sparse Variational Gaussian Processes",
+            "summary": "While the great capability of Transformers significantly boosts prediction accuracy, it could also yield overconfident predictions and require calibrated uncertainty estimation, which can be commonly tackled by Gaussian processes (GPs). Existing works apply GPs with symmetric kernels under variational inference to the attention kernel; however, omitting the fact that attention kernels are in essence asymmetric. Moreover, the complexity of deriving the GP posteriors remains high for large-scale data. In this work, we propose Kernel-Eigen Pair Sparse Variational Gaussian Processes (KEP-SVGP) for building uncertainty-aware self-attention where the asymmetry of attention kernels is tackled by Kernel SVD (KSVD) and a reduced complexity is acquired. Through KEP-SVGP, i) the SVGP pair induced by the two sets of singular vectors from KSVD w.r.t. the attention kernel fully characterizes the asymmetry; ii) using only a small set of adjoint eigenfunctions from KSVD, the derivation of SVGP posteriors can be based on the inversion of a diagonal matrix containing singular values, contributing to a reduction in time complexity; iii) an evidence lower bound is derived so that variational parameters and network weights can be optimized with it. Experiments verify our excellent performances and efficiency on in-distribution, distribution-shift and out-of-distribution benchmarks.",
+            "published": "2024-02-02",
+            "authors": [
+              "Yingyi Chen",
+              "Qinghua Tao",
+              "Francesco Tonin",
+              "Johan A. K. Suykens"
+            ],
+            "url": "https://arxiv.org/abs/2402.01476v2"
+          }
+        ],
+        "citation_ids": [
+          "arxiv:2601.15305v1",
+          "arxiv:2512.07011v2",
+          "arxiv:2609.08574v2",
+          "arxiv:2502.18137v8",
+          "arxiv:2402.01476v2"
+        ]
+      },
+      "error": null
+    },
+    {
+      "rationale": "The tools arXiv and Wikipedia were chosen to search for recent papers discussing sparse attention mechanisms. arXiv was chosen because it is a repository of electronic preprints (known as e-prints) that contains a large collection of papers on various topics, including computer science and artificial intelligence, where sparse attention mechanisms are often discussed. Wikipedia was chosen because it is a comprehensive online encyclopedia that provides a broad overview of various topics, including computer science and artificial intelligence, and can be used to identify relevant papers and researchers in the field. Still missing: The question still needs to determine the specific applications and use cases of sparse attention mechanisms in recent arXiv papers. It would be helpful to know how these mechanisms are being used in different domains, such as natural language processing, computer vision, or speech recognition, and what are the benefits and limitations of using sparse attention mechanisms in these applications.",
+      "tool": "wikipedia",
+      "arguments": {
+        "query": "sparse attention mechanisms in natural language processing"
+      },
+      "output": {
+        "query": "sparse attention mechanisms in natural language processing",
+        "hits": [
+          {
+            "citation_id": "wiki:72970020",
+            "source": "wikipedia",
+            "title": "Generative pre-trained transformer",
+            "text": "A generative pre-trained transformer (GPT) is a type of large language model (LLM) that is widely used in generative artificial intelligence chatbots. GPTs are based on the transformer, a deep learning architecture. They are pre-trained on large datasets of unlabeled content, and are able to generate novel content.\nOpenAI was the first to apply generative pre-training to the transformer architecture, introducing the GPT-1 model in 2018. The chatbot ChatGPT, released in late 2022 (using GPT-3.5), was followed by many competitor chatbots using their own generative pre-trained transformers to generate text, such as Gemini, DeepSeek and Claude.\nGPTs are primarily used to generate text, but can be trained to generate other kinds of data. Multimodal GPTs can process or generate multiple types of data, such as text, images and audio. To improve performance on complex tasks, reasoning GPTs allocate more computation time analyzing the problem before generating an output.\n\n\n== Background ==\nDuring the 2010s, improved machine learning algorithms, more powerful computers, and an increase in the amount of digitized material allowed for an AI boom.\nSeparately, the concept of generative pre-training...",
+            "url": "https://en.wikipedia.org/wiki/Generative_pre-trained_transformer"
+          },
+          {
+            "citation_id": "wiki:75229858",
+            "source": "wikipedia",
+            "title": "Retrieval-augmented generation",
+            "text": "Retrieval-augmented generation (RAG) is a technique that enables large language models (LLMs) to retrieve and incorporate new information from external data sources. With RAG, LLMs first refer to a specified set of documents, then respond to user queries. These documents supplement information from the LLM's pre-existing training data. This allows LLMs to use non-public, domain-specific or updated information that is not available in the LLM's original training data. For example, this enables LLM-based chatbots to access internal company data or generate responses based on authoritative sources. The technique was first proposed in 2020 and has since become a widely adopted approach in modern AI systems.\nRAG improves LLMs by incorporating information retrieval before generating responses. Unlike LLMs that solely rely on their static training data, RAG pulls relevant text from databases, uploaded documents, or web sources. According to Ars Technica, \"RAG is a way of improving LLM performance, in essence by blending the LLM process with a web search or other document look-up process to help LLMs stick to the facts.\" This method helps reduce AI hallucinations, which have caused chatbots...",
+            "url": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation"
+          }
+        ],
+        "citation_ids": [
+          "wiki:72970020",
+          "wiki:75229858"
+        ]
+      },
+      "error": null
+    },
+    {
+      "rationale": "The tools arXiv and Wikipedia were chosen to search for recent papers discussing sparse attention mechanisms. arXiv was chosen because it is a repository of electronic preprints (known as e-prints) that contains a large collection of papers on various topics, including computer science and artificial intelligence, where sparse attention mechanisms are often discussed. Wikipedia was chosen because it is a comprehensive online encyclopedia that provides a broad overview of various topics, including computer science and artificial intelligence, and can be used to identify relevant papers and researchers in the field. Still missing: The question still needs to determine the specific applications and use cases of sparse attention mechanisms in recent arXiv papers. It would be helpful to know how these mechanisms are being used in different domains, such as natural language processing, computer vision, or speech recognition, and what are the benefits and limitations of using sparse attention mechanisms in these applications.",
+      "tool": "arxiv",
+      "arguments": {
+        "query": "sparse attention mechanisms in computer vision"
+      },
+      "output": {
+        "query": "sparse attention mechanisms in computer vision",
+        "search_query": "all:sparse attention mechanisms in computer vision",
+        "papers": [
+          {
+            "id": "1909.10225v1",
+            "title": "WiCV 2019: The Sixth Women In Computer Vision Workshop",
+            "summary": "In this paper we present the Women in Computer Vision Workshop - WiCV 2019, organized in conjunction with CVPR 2019. This event is meant for increasing the visibility and inclusion of women researchers in the computer vision field. Computer vision and machine learning have made incredible progress over the past years, but the number of female researchers is still low both in academia and in industry. WiCV is organized especially for the following reason: to raise visibility of female researchers, to increase collaborations between them, and to provide mentorship to female junior researchers in the field. In this paper, we present a report of trends over the past years, along with a summary of statistics regarding presenters, attendees, and sponsorship for the current workshop.",
+            "published": "2019-09-23",
+            "authors": [
+              "Irene Amerini",
+              "Elena Balashova",
+              "Sayna Ebrahimi",
+              "Kathryn Leonard",
+              "Arsha Nagrani",
+              "Amaia Salvador"
+            ],
+            "url": "https://arxiv.org/abs/1909.10225v1"
+          },
+          {
+            "id": "2205.04675v2",
+            "title": "Spatial Monitoring and Insect Behavioural Analysis Using Computer Vision for Precision Pollination",
+            "summary": "Insects are the most important global pollinator of crops and play a key role in maintaining the sustainability of natural ecosystems. Insect pollination monitoring and management are therefore essential for improving crop production and food security. Computer vision facilitated pollinator monitoring can intensify data collection over what is feasible using manual approaches. The new data it generates may provide a detailed understanding of insect distributions and facilitate fine-grained analysis sufficient to predict their pollination efficacy and underpin precision pollination. Current computer vision facilitated insect tracking in complex outdoor environments is restricted in spatial coverage and often constrained to a single insect species. This limits its relevance to agriculture. Therefore, in this article we introduce a novel system to facilitate markerless data capture for insect counting, insect motion tracking, behaviour analysis and pollination prediction across large agricultural areas. Our system is comprised of edge computing multi-point video recording, offline automated multispecies insect counting, tracking and behavioural analysis. We implement and test our system on a commercial berry farm to demonstrate its capabilities. Our system successfully tracked four insect varieties, at nine monitoring stations within polytunnels, obtaining an F-score above 0.8 for each variety. The system enabled calculation of key metrics to assess the relative pollination impact of each insect variety. With this technological advancement, detailed, ongoing data collection for precision pollination becomes achievable. This is important to inform growers and apiarists managing crop pollination, as it allows data-driven decisions to be made to improve food production and food security.",
+            "published": "2022-05-10",
+            "authors": [
+              "Malika Nisal Ratnayake",
+              "Don Chathurika Amarathunga",
+              "Asaduz Zaman",
+              "Adrian G. Dyer",
+              "Alan Dorin"
+            ],
+            "url": "https://arxiv.org/abs/2205.04675v2"
+          },
+          {
+            "id": "2601.15305v1",
+            "title": "Gated Sparse Attention: Combining Computational Efficiency with Training Stability for Long-Context Language Models",
+            "summary": "The computational burden of attention in long-context language models has motivated two largely independent lines of work: sparse attention mechanisms that reduce complexity by attending to selected tokens, and gated attention variants that improve training sta-bility while mitigating the attention sink phenomenon. We observe that these approaches address complementary weaknesses and propose Gated Sparse Attention (GSA), an architecture that realizes the benefits of both. GSA incorporates a gated lightning indexer with sigmoid activations that produce bounded, interpretable selection scores, an adaptive sparsity controller that modulates the number of attended tokens based on local uncertainty, and dual gating at the value and output stages. We establish theoretical foundations for the approach, including complexity analysis, expressiveness results, and convergence guarantees. In experiments with 1.7B parameter models trained on 400B tokens, GSA matches the efficiency of sparse-only baselines (12-16x speedup at 128K context) while achieving the quality gains associated with gated attention: perplexity improves from 6.03 to 5.70, RULER scores at 128K context nearly double, and attention to the first token, a proxy for attention sinks, drops from 47% to under 4%. Training stability improves markedly, with loss spikes reduced by 98%.",
+            "published": "2026-01-12",
+            "authors": [
+              "Alfred Shen",
+              "Aaron Shen"
+            ],
+            "url": "https://arxiv.org/abs/2601.15305v1"
+          },
+          {
+            "id": "2608.17095v1",
+            "title": "Inference-Time Attention Steering for Vision-Language-Action Driving Models",
+            "summary": "Vision-language-action (VLA) driving models couple a reasoning stage with a diffusion-based trajectory decoder, but do not give a direct way to redirect attention toward safety-critical actors at inference time without retraining. We studied a bounded additive pre-softmax attention bias on the visual tokens of detector localized traffic actors on Alpamayo-R1's Qwen3-VL backbone. It is applied as a fail open forward pre-hook with no weight changes. On 50 lane-change scenarios from the Physical AI World Model Synthetic dataset. The trajectory decoder shows a monotonic dose response in the bias magnitude, separate from a paired zero bias control at every tested magnitude. It reaches $\\approx 17$\\,cm mean displacement with lateral shifts up to $\\sim 140$\\ cm at the clamp. A layer ablation places the action-relevant signal in late layers, where the effect increases with the number of hooked layers (2.0cm for the first 8 layers; 67.6cm for all 36). A per call injection audit explains why the Chain-of-Causation text never changes. The mask based bias never reaches the reasoning pathway in this serving stack, so the invariance is verified exposure, not robustness. Steered trajectories tend to shift toward the attended actor, suggesting the bias governs where the model looks rather than encoding a target behavior.",
+            "published": "2026-08-17",
+            "authors": [
+              "Darshan Nagendra Prasad",
+              "Lars Ullrich",
+              "Knut Graichen"
+            ],
+            "url": "https://arxiv.org/abs/2608.17095v1"
+          },
+          {
+            "id": "2010.01177v4",
+            "title": "Global Adaptive Filtering Layer for Computer Vision",
+            "summary": "We devise a universal adaptive neural layer to \"learn\" optimal frequency filter for each image together with the weights of the base neural network that performs some computer vision task. The proposed approach takes the source image in the spatial domain, automatically selects the best frequencies from the frequency domain, and transmits the inverse-transform image to the main neural network. Remarkably, such a simple add-on layer dramatically improves the performance of the main network regardless of its design. We observe that the light networks gain a noticeable boost in the performance metrics; whereas, the training of the heavy ones converges faster when our adaptive layer is allowed to \"learn\" alongside the main architecture. We validate the idea in four classical computer vision tasks: classification, segmentation, denoising, and erasing, considering popular natural and medical data benchmarks.",
+            "published": "2020-10-02",
+            "authors": [
+              "Viktor Shipitsin",
+              "Iaroslav Bespalov",
+              "Dmitry V. Dylov"
+            ],
+            "url": "https://arxiv.org/abs/2010.01177v4"
+          }
+        ],
+        "citation_ids": [
+          "arxiv:1909.10225v1",
+          "arxiv:2205.04675v2",
+          "arxiv:2601.15305v1",
+          "arxiv:2608.17095v1",
+          "arxiv:2010.01177v4"
+        ]
+      },
+      "error": null
+    }
+  ],
+  "evidence": [
+    {
+      "citation_id": "arxiv:2601.15305v1",
+      "source": "arxiv",
+      "title": "Gated Sparse Attention: Combining Computational Efficiency with Training Stability for Long-Context Language Models",
+      "text": "Gated Sparse Attention: Combining Computational Efficiency with Training Stability for Long-Context Language Models. 2026-01-12. Alfred Shen, Aaron Shen. The computational burden of attention in long-context language models has motivated two largely independent lines of work: sparse attention mechanisms that reduce complexity by attending to selected tokens, and gated attention variants that improve training sta-bility while mitigating the attention sink phenomenon. We observe that these approaches address complementary weaknesses and propose Gated Sparse Attention (GSA), an architecture that realizes the benefits of both. GSA incorporates a gated lightning indexer with sigmoid activations that produce bounded, interpretable selection scores, an adaptive sparsity controller that modulates the number of attended tokens based on local uncertainty, and dual gating at the value and output stages. We establish theoretical foundations for the approach, including complexity analysis, expressiveness results, and convergence guarantees. In experiments with 1.7B parameter models trained on 400B tokens, GSA matches the efficiency of sparse-only baselines (12-16x speedup at 128K context) while achieving the quality gains associated with gated attention: perplexity improves from 6.03 to 5.70, RULER scores at 128K context nearly double, and attention to the first token, a proxy for attention sinks, drops from 47% to under 4%. Training stability improves markedly, with loss spikes reduced by 98%.",
+      "url": "https://arxiv.org/abs/2601.15305v1"
+    },
+    {
+      "citation_id": "arxiv:2512.07011v2",
+      "source": "arxiv",
+      "title": "Block Sparse Flash Attention",
+      "text": "Block Sparse Flash Attention. 2025-12-07. Daniel Ohayon, Itay Lamprecht, Itay Hubara, Israel Cohen, Daniel Soudry, Noam Elata. Modern large language models increasingly require long contexts for reasoning and multi-document tasks, but attention's quadratic complexity creates a severe computational bottleneck. We present Block Sparse Flash Attention (BSFA), a drop-in replacement that accelerates long-context inference while preserving model quality. Unlike methods that predict importance before computing scores, BSFA computes exact query-key similarities to select the top-k most important value blocks for each query. By comparing per-block maximum scores against calibrated thresholds, we skip approximately 50% of the computation and memory transfers for pruned blocks. Our training-free approach requires only a one-time threshold calibration on a small dataset to learn the per-layer and per-head attention score distributions. We provide a CUDA kernel implementation that can be used as a drop-in replacement for FlashAttention. On Llama-3.1-8B, BSFA achieves up to 1.13x end-to-end speedup on LongBench with only a 1.1% accuracy drop, and up to 1.24x on Needle-in-a-Haystack retrieval at a 1% accuracy drop. The attention kernel itself accelerates by up to 1.38x. We compare BSFA against five recent sparse attention baselines (SpargeAttention, MInference, FlexPrefill, XAttention, and BLASST), and verify the method on Qwen2.5-7B and on A6000 and H100 GPUs. The implementation is available at https://github.com/Danielohayon/Block-Sparse-Flash-Attention.",
+      "url": "https://arxiv.org/abs/2512.07011v2"
+    },
+    {
+      "citation_id": "arxiv:2609.08574v2",
+      "source": "arxiv",
+      "title": "Do New Attention Mechanisms Actually Fix Attention Sinks at Million-Token Context?",
+      "text": "Do New Attention Mechanisms Actually Fix Attention Sinks at Million-Token Context?. 2026-09-08. Sara Rizwan, Samaanah Abdus Salam, Mohammed Mudassir Uddin. Long context language models now advertise windows of one million tokens, but two habits limit how much of that window is used. Attention heads with nothing useful to read still spend their budget on the first token, which is called the attention sink, and where a fact sits in the context changes whether the model finds it. Gated attention cut first token attention from 46.7 percent to 4.8 percent at NeurIPS 2025, and Kimi K3 pairs that idea with Kimi Delta Attention and Attention Residuals behind a one million token window, eight times past the range where these diagnostics have been reported. This paper asks whether the fix survives that jump. We build SinkProbe, a suite that measures sink mass, massive activation, position resolved recall and the recency gap, and apply it to four small models that differ only in how they mix tokens and depth. Three results follow. The training objective produces the sink, not the architecture. Gating did not reproduce its published effect at our scale. Sink mass, activations and position bias moved independently. Code, data and the measurement protocol are released at https://github.com/sararizwan7/Attention-Mechanisms-in-1M-Context-Window",
+      "url": "https://arxiv.org/abs/2609.08574v2"
+    },
+    {
+      "citation_id": "arxiv:2502.18137v8",
+      "source": "arxiv",
+      "title": "SpargeAttention: Accurate and Training-free Sparse Attention Accelerating Any Model Inference",
+      "text": "SpargeAttention: Accurate and Training-free Sparse Attention Accelerating Any Model Inference. 2025-02-25. Jintao Zhang, Chendong Xiang, Haofeng Huang, Jia Wei, Haocheng Xi, Jun Zhu, Jianfei Chen. An efficient attention implementation is essential for large models due to its quadratic time complexity. Fortunately, attention commonly exhibits sparsity, i.e., many values in the attention map are near zero, allowing for the omission of corresponding computations. Many studies have utilized the sparse pattern to accelerate attention. However, most existing works focus on optimizing attention within specific models by exploiting certain sparse patterns of the attention map. A universal sparse attention that guarantees both the speedup and end-to-end performance of diverse models remains elusive. In this paper, we propose SpargeAttn, a universal sparse and quantized attention for any model. Our method uses a two-stage online filter: in the first stage, we rapidly and accurately predict the attention map, enabling the skip of some matrix multiplications in attention. In the second stage, we design an online softmax-aware filter that incurs no extra overhead and further skips some matrix multiplications. Experiments show that our method significantly accelerates diverse models, including language, image, and video generation, without sacrificing end-to-end metrics. The code is available at https://github.com/thu-ml/SpargeAttn.",
+      "url": "https://arxiv.org/abs/2502.18137v8"
+    },
+    {
+      "citation_id": "arxiv:2402.01476v2",
+      "source": "arxiv",
+      "title": "Self-Attention through Kernel-Eigen Pair Sparse Variational Gaussian Processes",
+      "text": "Self-Attention through Kernel-Eigen Pair Sparse Variational Gaussian Processes. 2024-02-02. Yingyi Chen, Qinghua Tao, Francesco Tonin, Johan A. K. Suykens. While the great capability of Transformers significantly boosts prediction accuracy, it could also yield overconfident predictions and require calibrated uncertainty estimation, which can be commonly tackled by Gaussian processes (GPs). Existing works apply GPs with symmetric kernels under variational inference to the attention kernel; however, omitting the fact that attention kernels are in essence asymmetric. Moreover, the complexity of deriving the GP posteriors remains high for large-scale data. In this work, we propose Kernel-Eigen Pair Sparse Variational Gaussian Processes (KEP-SVGP) for building uncertainty-aware self-attention where the asymmetry of attention kernels is tackled by Kernel SVD (KSVD) and a reduced complexity is acquired. Through KEP-SVGP, i) the SVGP pair induced by the two sets of singular vectors from KSVD w.r.t. the attention kernel fully characterizes the asymmetry; ii) using only a small set of adjoint eigenfunctions from KSVD, the derivation of SVGP posteriors can be based on the inversion of a diagonal matrix containing singular values, contributing to a reduction in time complexity; iii) an evidence lower bound is derived so that variational parameters and network weights can be optimized with it. Experiments verify our excellent performances and efficiency on in-distribution, distribution-shift and out-of-distribution benchmarks.",
+      "url": "https://arxiv.org/abs/2402.01476v2"
+    },
+    {
+      "citation_id": "wiki:72970020",
+      "source": "wikipedia",
+      "title": "Generative pre-trained transformer",
+      "text": "A generative pre-trained transformer (GPT) is a type of large language model (LLM) that is widely used in generative artificial intelligence chatbots. GPTs are based on the transformer, a deep learning architecture. They are pre-trained on large datasets of unlabeled content, and are able to generate novel content.\nOpenAI was the first to apply generative pre-training to the transformer architecture, introducing the GPT-1 model in 2018. The chatbot ChatGPT, released in late 2022 (using GPT-3.5), was followed by many competitor chatbots using their own generative pre-trained transformers to generate text, such as Gemini, DeepSeek and Claude.\nGPTs are primarily used to generate text, but can be trained to generate other kinds of data. Multimodal GPTs can process or generate multiple types of data, such as text, images and audio. To improve performance on complex tasks, reasoning GPTs allocate more computation time analyzing the problem before generating an output.\n\n\n== Background ==\nDuring the 2010s, improved machine learning algorithms, more powerful computers, and an increase in the amount of digitized material allowed for an AI boom.\nSeparately, the concept of generative pre-training...",
+      "url": "https://en.wikipedia.org/wiki/Generative_pre-trained_transformer"
+    },
+    {
+      "citation_id": "wiki:75229858",
+      "source": "wikipedia",
+      "title": "Retrieval-augmented generation",
+      "text": "Retrieval-augmented generation (RAG) is a technique that enables large language models (LLMs) to retrieve and incorporate new information from external data sources. With RAG, LLMs first refer to a specified set of documents, then respond to user queries. These documents supplement information from the LLM's pre-existing training data. This allows LLMs to use non-public, domain-specific or updated information that is not available in the LLM's original training data. For example, this enables LLM-based chatbots to access internal company data or generate responses based on authoritative sources. The technique was first proposed in 2020 and has since become a widely adopted approach in modern AI systems.\nRAG improves LLMs by incorporating information retrieval before generating responses. Unlike LLMs that solely rely on their static training data, RAG pulls relevant text from databases, uploaded documents, or web sources. According to Ars Technica, \"RAG is a way of improving LLM performance, in essence by blending the LLM process with a web search or other document look-up process to help LLMs stick to the facts.\" This method helps reduce AI hallucinations, which have caused chatbots...",
+      "url": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation"
+    },
+    {
+      "citation_id": "arxiv:1909.10225v1",
+      "source": "arxiv",
+      "title": "WiCV 2019: The Sixth Women In Computer Vision Workshop",
+      "text": "WiCV 2019: The Sixth Women In Computer Vision Workshop. 2019-09-23. Irene Amerini, Elena Balashova, Sayna Ebrahimi, Kathryn Leonard, Arsha Nagrani, Amaia Salvador. In this paper we present the Women in Computer Vision Workshop - WiCV 2019, organized in conjunction with CVPR 2019. This event is meant for increasing the visibility and inclusion of women researchers in the computer vision field. Computer vision and machine learning have made incredible progress over the past years, but the number of female researchers is still low both in academia and in industry. WiCV is organized especially for the following reason: to raise visibility of female researchers, to increase collaborations between them, and to provide mentorship to female junior researchers in the field. In this paper, we present a report of trends over the past years, along with a summary of statistics regarding presenters, attendees, and sponsorship for the current workshop.",
+      "url": "https://arxiv.org/abs/1909.10225v1"
+    },
+    {
+      "citation_id": "arxiv:2205.04675v2",
+      "source": "arxiv",
+      "title": "Spatial Monitoring and Insect Behavioural Analysis Using Computer Vision for Precision Pollination",
+      "text": "Spatial Monitoring and Insect Behavioural Analysis Using Computer Vision for Precision Pollination. 2022-05-10. Malika Nisal Ratnayake, Don Chathurika Amarathunga, Asaduz Zaman, Adrian G. Dyer, Alan Dorin. Insects are the most important global pollinator of crops and play a key role in maintaining the sustainability of natural ecosystems. Insect pollination monitoring and management are therefore essential for improving crop production and food security. Computer vision facilitated pollinator monitoring can intensify data collection over what is feasible using manual approaches. The new data it generates may provide a detailed understanding of insect distributions and facilitate fine-grained analysis sufficient to predict their pollination efficacy and underpin precision pollination. Current computer vision facilitated insect tracking in complex outdoor environments is restricted in spatial coverage and often constrained to a single insect species. This limits its relevance to agriculture. Therefore, in this article we introduce a novel system to facilitate markerless data capture for insect counting, insect motion tracking, behaviour analysis and pollination prediction across large agricultural areas. Our system is comprised of edge computing multi-point video recording, offline automated multispecies insect counting, tracking and behavioural analysis. We implement and test our system on a commercial berry farm to demonstrate its capabilities. Our system successfully tracked four insect varieties, at nine monitoring stations within polytunnels, obtaining an F-score above 0.8 for each variety. The system enabled calculation of key metrics to assess the relative pollination impact of each insect variety. With this technological advancement, detailed, ongoing data collection for precision pollination becomes achievable. This is important to inform growers and apiarists managing crop pollination, as it allows data-driven decisions to be made to improve food production and food security.",
+      "url": "https://arxiv.org/abs/2205.04675v2"
+    },
+    {
+      "citation_id": "arxiv:2601.15305v1",
+      "source": "arxiv",
+      "title": "Gated Sparse Attention: Combining Computational Efficiency with Training Stability for Long-Context Language Models",
+      "text": "Gated Sparse Attention: Combining Computational Efficiency with Training Stability for Long-Context Language Models. 2026-01-12. Alfred Shen, Aaron Shen. The computational burden of attention in long-context language models has motivated two largely independent lines of work: sparse attention mechanisms that reduce complexity by attending to selected tokens, and gated attention variants that improve training sta-bility while mitigating the attention sink phenomenon. We observe that these approaches address complementary weaknesses and propose Gated Sparse Attention (GSA), an architecture that realizes the benefits of both. GSA incorporates a gated lightning indexer with sigmoid activations that produce bounded, interpretable selection scores, an adaptive sparsity controller that modulates the number of attended tokens based on local uncertainty, and dual gating at the value and output stages. We establish theoretical foundations for the approach, including complexity analysis, expressiveness results, and convergence guarantees. In experiments with 1.7B parameter models trained on 400B tokens, GSA matches the efficiency of sparse-only baselines (12-16x speedup at 128K context) while achieving the quality gains associated with gated attention: perplexity improves from 6.03 to 5.70, RULER scores at 128K context nearly double, and attention to the first token, a proxy for attention sinks, drops from 47% to under 4%. Training stability improves markedly, with loss spikes reduced by 98%.",
+      "url": "https://arxiv.org/abs/2601.15305v1"
+    },
+    {
+      "citation_id": "arxiv:2608.17095v1",
+      "source": "arxiv",
+      "title": "Inference-Time Attention Steering for Vision-Language-Action Driving Models",
+      "text": "Inference-Time Attention Steering for Vision-Language-Action Driving Models. 2026-08-17. Darshan Nagendra Prasad, Lars Ullrich, Knut Graichen. Vision-language-action (VLA) driving models couple a reasoning stage with a diffusion-based trajectory decoder, but do not give a direct way to redirect attention toward safety-critical actors at inference time without retraining. We studied a bounded additive pre-softmax attention bias on the visual tokens of detector localized traffic actors on Alpamayo-R1's Qwen3-VL backbone. It is applied as a fail open forward pre-hook with no weight changes. On 50 lane-change scenarios from the Physical AI World Model Synthetic dataset. The trajectory decoder shows a monotonic dose response in the bias magnitude, separate from a paired zero bias control at every tested magnitude. It reaches $\\approx 17$\\,cm mean displacement with lateral shifts up to $\\sim 140$\\ cm at the clamp. A layer ablation places the action-relevant signal in late layers, where the effect increases with the number of hooked layers (2.0cm for the first 8 layers; 67.6cm for all 36). A per call injection audit explains why the Chain-of-Causation text never changes. The mask based bias never reaches the reasoning pathway in this serving stack, so the invariance is verified exposure, not robustness. Steered trajectories tend to shift toward the attended actor, suggesting the bias governs where the model looks rather than encoding a target behavior.",
+      "url": "https://arxiv.org/abs/2608.17095v1"
+    },
+    {
+      "citation_id": "arxiv:2010.01177v4",
+      "source": "arxiv",
+      "title": "Global Adaptive Filtering Layer for Computer Vision",
+      "text": "Global Adaptive Filtering Layer for Computer Vision. 2020-10-02. Viktor Shipitsin, Iaroslav Bespalov, Dmitry V. Dylov. We devise a universal adaptive neural layer to \"learn\" optimal frequency filter for each image together with the weights of the base neural network that performs some computer vision task. The proposed approach takes the source image in the spatial domain, automatically selects the best frequencies from the frequency domain, and transmits the inverse-transform image to the main neural network. Remarkably, such a simple add-on layer dramatically improves the performance of the main network regardless of its design. We observe that the light networks gain a noticeable boost in the performance metrics; whereas, the training of the heavy ones converges faster when our adaptive layer is allowed to \"learn\" alongside the main architecture. We validate the idea in four classical computer vision tasks: classification, segmentation, denoising, and erasing, considering popular natural and medical data benchmarks.",
+      "url": "https://arxiv.org/abs/2010.01177v4"
+    }
+  ],
+  "answer": {
+    "answer": "The following arXiv papers discuss sparse attention mechanisms: [arxiv:2601.15305v1], [arxiv:2512.07011v2], [arxiv:2502.18137v8], [arxiv:2402.01476v2].",
+    "refused": false,
+    "facts": [
+      {
+        "text": "Gated Sparse Attention: Combining Computational Efficiency with Training Stability for Long-Context Language Models",
+        "citation_ids": [
+          "arxiv:2601.15305v1"
+        ],
+        "reason": null
+      },
+      {
+        "text": "Block Sparse Flash Attention",
+        "citation_ids": [
+          "arxiv:2512.07011v2"
+        ],
+        "reason": null
+      },
+      {
+        "text": "SpargeAttention: Accurate and Training-free Sparse Attention Accelerating Any Model Inference",
+        "citation_ids": [
+          "arxiv:2502.18137v8"
+        ],
+        "reason": null
+      },
+      {
+        "text": "Self-Attention through Kernel-Eigen Pair Sparse Variational Gaussian Processes",
+        "citation_ids": [
+          "arxiv:2402.01476v2"
+        ],
+        "reason": null
+      }
+    ],
+    "inferences": [],
+    "unverified": [],
+    "citation_ids": [
+      "arxiv:2601.15305v1",
+      "arxiv:2512.07011v2",
+      "arxiv:2502.18137v8",
+      "arxiv:2402.01476v2"
+    ],
+    "dropped_citation_ids": []
+  }
+}

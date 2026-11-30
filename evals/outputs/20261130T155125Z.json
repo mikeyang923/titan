@@ -1,0 +1,352 @@
+{
+  "question": "When was the Federal Reserve Act signed into law?",
+  "mode": "multi",
+  "model": "llama3.1:8b",
+  "elapsed_ms": 25767,
+  "error": null,
+  "steps": [
+    {
+      "rationale": "I chose the wikipedia tool because it is a comprehensive source of historical information, and the arxiv tool because it may contain relevant abstracts or papers related to the Federal Reserve Act. I chose the query 'Federal Reserve Act' because it is a specific and relevant phrase related to the question. Still missing: The exact date of the signing of the Federal Reserve Act into law, and the context surrounding its passage.",
+      "tool": "wikipedia",
+      "arguments": {
+        "query": "Federal Reserve Act"
+      },
+      "output": {
+        "query": "Federal Reserve Act",
+        "hits": [
+          {
+            "citation_id": "wiki:55742",
+            "source": "wikipedia",
+            "title": "Federal Reserve Act",
+            "text": "The Federal Reserve Act was passed by the 63rd United States Congress and signed into law by President Woodrow Wilson on December 23, 1913. The law created the Federal Reserve System, the central banking system of the United States.\nFollowing the 1912 elections, in which Democrats gained control of Congress and the presidency, President Wilson, Congressman Carter Glass, and Senator Robert Latham Owen introduced legislation to create a central bank. The proposal was shaped by debate between those who favored private control of a central bank, such as proponents of the earlier Aldrich Plan, and those who favored government control, including progressives like William Jennings Bryan. Wilson prioritized the bill as part of his New Freedom domestic agenda, and it passed Congress largely as introduced.\nThe Federal Reserve Act created the Federal Reserve System, consisting of twelve regional Federal Reserve Banks jointly responsible for managing the money supply, making loans and providing oversight to banks, and serving as a lender of last resort. It also established the Federal Reserve Board of Governors, members of which are appointed by the president. The 1933 Banking Act amended the Federal...",
+            "url": "https://en.wikipedia.org/wiki/Federal_Reserve_Act"
+          },
+          {
+            "citation_id": "wiki:10819",
+            "source": "wikipedia",
+            "title": "Federal Reserve",
+            "text": "The Federal Reserve System (often shortened to the Federal Reserve, or simply the Fed) is the central banking system of the United States. It was created on December 23, 1913, with the enactment of the Federal Reserve Act, after a series of financial panics led to the desire for central control of the American monetary system. Although an instrument of the U.S. government, the Federal Reserve System is considered an independent central bank due to its structural insulation from political interference. Over the years, events such as the Great Depression in the 1930s and the Great Recession during the 2000s have led to the expansion of central bank's remit.\nCongress established three key objectives for monetary policy in the Federal Reserve Act: maximizing employment, stabilizing prices, and moderating long-term interest rates. The first two objectives are sometimes referred to as the Federal Reserve's dual mandate. Its duties have expanded over the years, and include supervising and regulating banks, maintaining the stability of the financial system, and providing financial services to depository institutions, the U.S. government, and foreign official institutions. The Fed also conducts...",
+            "url": "https://en.wikipedia.org/wiki/Federal_Reserve"
+          }
+        ],
+        "citation_ids": [
+          "wiki:55742",
+          "wiki:10819"
+        ]
+      },
+      "error": null
+    },
+    {
+      "rationale": "I chose the wikipedia tool because it is a comprehensive source of historical information, and the arxiv tool because it may contain relevant abstracts or papers related to the Federal Reserve Act. I chose the query 'Federal Reserve Act' because it is a specific and relevant phrase related to the question. Still missing: The exact date of the signing of the Federal Reserve Act into law, and the context surrounding its passage.",
+      "tool": "arxiv",
+      "arguments": {
+        "query": "Federal Reserve Act"
+      },
+      "output": {
+        "query": "Federal Reserve Act",
+        "search_query": "all:Federal Reserve Act",
+        "papers": [
+          {
+            "id": "2107.09636v1",
+            "title": "Co-optimization of Energy and Reserve with Incentives to Wind Generation: Case Study",
+            "summary": "This case study presents an analysis and quantification of the impact of the lack of co-optimization of energy and reserve in the presence of high penetration of wind energy. The methodology is developed in a companion paper, Part I. Two models, with and without co-optimization are confronted. The modeling of reserve and the incentive to renewable as well as the calibration of the model are inspired by the Spanish market. A sensitivity analysis is performed on configurations that differ by generation capacity, ramping capability, and market parameters (available wind, Feed in Premium to wind, generators risk aversion, and reserve requirement). The models and the case study are purely illustrative but the methodology is general.",
+            "published": "2021-07-03",
+            "authors": [
+              "Yves Smeers",
+              "Sebastian Martin",
+              "Jose A. Aguado"
+            ],
+            "url": "https://arxiv.org/abs/2107.09636v1"
+          },
+          {
+            "id": "2305.12318v1",
+            "title": "The Federal Reserve's Response to the Global Financial Crisis and Its Long-Term Impact: An Interrupted Time-Series Natural Experimental Analysis",
+            "summary": "This paper examines the monetary policies the Federal Reserve implemented in response to the Global Financial Crisis. More specifically, it analyzes the Federal Reserve's quantitative easing (QE) programs, liquidity facilities, and forward guidance operations conducted from 2007 to 2018. The essay's detailed examination of these policies culminates in an interrupted time-series (ITS) analysis of the long-term causal effects of the QE programs on U.S. inflation and real GDP. The results of this formal design-based natural experimental approach show that the QE operations positively affected U.S. real GDP but did not significantly impact U.S. inflation. Specifically, it is found that, for the 2011Q2-2018Q4 post-QE period, real GDP per capita in the U.S. increased by an average of 231 dollars per quarter relative to how it would have changed had the QE programs not been conducted. Moreover, the results show that, in 2018Q4, ten years after the beginning of the QE programs, real GDP per capita in the U.S. was 14% higher relative to what it would have been during that quarter had there not been the QE programs. These findings contradict Williamson's (2017) informal natural experimental evidence and confirm the conclusions of VARs and new Keynesian DSGE models that the Federal Reserve's QE policies positively affected U.S. real GDP. The results suggest that the current U.S. and worldwide high inflation rates are likely not because of the QE programs implemented in response to the financial crisis that accompanied the COVID-19 pandemic. They are likely due to the unprecedentedly large fiscal stimulus packages used, the peculiar nature of the financial downturn itself, the negative supply shocks from the war in Ukraine, or a combination of these factors. This paper is the first study to measure the macroeconomic effects of QE using a design-based natural experimental approach.",
+            "published": "2023-05-21",
+            "authors": [
+              "Arnaud Cedric Kamkoum"
+            ],
+            "url": "https://arxiv.org/abs/2305.12318v1"
+          },
+          {
+            "id": "2106.06247v1",
+            "title": "FedNLP: An interpretable NLP System to Decode Federal Reserve Communications",
+            "summary": "The Federal Reserve System (the Fed) plays a significant role in affecting monetary policy and financial conditions worldwide. Although it is important to analyse the Fed's communications to extract useful information, it is generally long-form and complex due to the ambiguous and esoteric nature of content. In this paper, we present FedNLP, an interpretable multi-component Natural Language Processing system to decode Federal Reserve communications. This system is designed for end-users to explore how NLP techniques can assist their holistic understanding of the Fed's communications with NO coding. Behind the scenes, FedNLP uses multiple NLP models from traditional machine learning algorithms to deep neural network architectures in each downstream task. The demonstration shows multiple results at once including sentiment analysis, summary of the document, prediction of the Federal Funds Rate movement and visualization for interpreting the prediction model's result.",
+            "published": "2021-06-11",
+            "authors": [
+              "Jean Lee",
+              "Hoyoul Luis Youn",
+              "Nicholas Stevens",
+              "Josiah Poon",
+              "Soyeon Caren Han"
+            ],
+            "url": "https://arxiv.org/abs/2106.06247v1"
+          },
+          {
+            "id": "1805.07851v1",
+            "title": "A Text Analysis of Federal Reserve meeting minutes",
+            "summary": "Recent developments in monetary policy by the Federal Reserve has created a need for an objective method of communication analysis.Using methods developed for text analysis, we present a novel technique of analysis which creates a semantic space defined by various policymakers public comments and places the committee consensus in the appropriate location. Its then possible to determine which member of the committee is most closely aligned with the committee consensus over time and create a foundation for further actionable research.",
+            "published": "2018-05-21",
+            "authors": [
+              "Harish Gandhi Ramachandran",
+              "Dan DeRose"
+            ],
+            "url": "https://arxiv.org/abs/1805.07851v1"
+          },
+          {
+            "id": "2410.05306v1",
+            "title": "Towards Assuring EU AI Act Compliance and Adversarial Robustness of LLMs",
+            "summary": "Large language models are prone to misuse and vulnerable to security threats, raising significant safety and security concerns. The European Union's Artificial Intelligence Act seeks to enforce AI robustness in certain contexts, but faces implementation challenges due to the lack of standards, complexity of LLMs and emerging security vulnerabilities. Our research introduces a framework using ontologies, assurance cases, and factsheets to support engineers and stakeholders in understanding and documenting AI system compliance and security regarding adversarial robustness. This approach aims to ensure that LLMs adhere to regulatory standards and are equipped to counter potential threats.",
+            "published": "2024-10-04",
+            "authors": [
+              "Tomas Bueno Momcilovic",
+              "Beat Buesser",
+              "Giulio Zizzo",
+              "Mark Purcell",
+              "Dian Balta"
+            ],
+            "url": "https://arxiv.org/abs/2410.05306v1"
+          }
+        ],
+        "citation_ids": [
+          "arxiv:2107.09636v1",
+          "arxiv:2305.12318v1",
+          "arxiv:2106.06247v1",
+          "arxiv:1805.07851v1",
+          "arxiv:2410.05306v1"
+        ]
+      },
+      "error": null
+    },
+    {
+      "rationale": "The Wikipedia query was chosen because it is likely to provide a direct answer to the question, and the arXiv query was chosen because it may provide additional information or context. Still missing: The exact date of the Federal Reserve Act's signing into law, as the Wikipedia results only mention the date as December 23, 1913, but do not specify the time of day or the specific circumstances of the signing.",
+      "tool": "wikipedia",
+      "arguments": {
+        "query": "Federal Reserve Act signing into law"
+      },
+      "output": {
+        "query": "Federal Reserve Act signing into law",
+        "hits": [
+          {
+            "citation_id": "wiki:55742",
+            "source": "wikipedia",
+            "title": "Federal Reserve Act",
+            "text": "The Federal Reserve Act was passed by the 63rd United States Congress and signed into law by President Woodrow Wilson on December 23, 1913. The law created the Federal Reserve System, the central banking system of the United States.\nFollowing the 1912 elections, in which Democrats gained control of Congress and the presidency, President Wilson, Congressman Carter Glass, and Senator Robert Latham Owen introduced legislation to create a central bank. The proposal was shaped by debate between those who favored private control of a central bank, such as proponents of the earlier Aldrich Plan, and those who favored government control, including progressives like William Jennings Bryan. Wilson prioritized the bill as part of his New Freedom domestic agenda, and it passed Congress largely as introduced.\nThe Federal Reserve Act created the Federal Reserve System, consisting of twelve regional Federal Reserve Banks jointly responsible for managing the money supply, making loans and providing oversight to banks, and serving as a lender of last resort. It also established the Federal Reserve Board of Governors, members of which are appointed by the president. The 1933 Banking Act amended the Federal...",
+            "url": "https://en.wikipedia.org/wiki/Federal_Reserve_Act"
+          },
+          {
+            "citation_id": "wiki:1551612",
+            "source": "wikipedia",
+            "title": "Gold Reserve Act",
+            "text": "The United States Gold Reserve Act of January 30, 1934 required that all gold and gold certificates held by the Federal Reserve be surrendered and vested in the sole title of the United States Department of the Treasury. It also prohibited the Treasury and financial institutions from redeeming dollar bills for gold, established the Exchange Stabilization Fund under control of the Treasury to control the dollar's value without the assistance (or approval) of the Federal Reserve, and authorized the president to establish the gold value of the dollar by proclamation. A year earlier, in 1933, Executive Order 6102 had made it a criminal offense for U.S. citizens to own or trade gold anywhere in the world, with exceptions for some jewelry and collector's coins.\nImmediately following passage of the Act, the President, Franklin D. Roosevelt, changed the statutory price of gold from $20.67 per troy ounce to $35. This price change incentivized gold miners globally to expand production and foreigners to export their gold to the United States, while simultaneously devaluing the U.S. dollar by increasing inflation. The increase in gold reserves due to the price change resulted in a large accumulation...",
+            "url": "https://en.wikipedia.org/wiki/Gold_Reserve_Act"
+          }
+        ],
+        "citation_ids": [
+          "wiki:55742",
+          "wiki:1551612"
+        ]
+      },
+      "error": null
+    },
+    {
+      "rationale": "The Wikipedia query was chosen because it is likely to provide a direct answer to the question, and the arXiv query was chosen because it may provide additional information or context. Still missing: The exact date of the Federal Reserve Act's signing into law, as the Wikipedia results only mention the date as December 23, 1913, but do not specify the time of day or the specific circumstances of the signing.",
+      "tool": "arxiv",
+      "arguments": {
+        "query": "Federal Reserve Act history"
+      },
+      "output": {
+        "query": "Federal Reserve Act history",
+        "search_query": "all:Federal Reserve Act history",
+        "papers": [
+          {
+            "id": "1110.0625v1",
+            "title": "On the history of the isomorphism problem of dynamical systems with special regard to von Neumann's contribution",
+            "summary": "This paper reviews some major episodes in the history of the spatial isomorphism problem of dynamical systems theory (ergodic theory). In particular, by analysing, both systematically and in historical context, a hitherto unpublished letter written in 1941 by John von Neumann to Stanislaw Ulam, this paper clarifies von Neumann's contribution to discovering the relationship between spatial isomorphism and spectral isomorphism. The main message of the paper is that von Neumann's argument described in his letter to Ulam is the very first proof that spatial isomorphism and spectral isomorphism are not equivalent because spectral isomorphism is weaker than spatial isomorphism: von Neumann shows that spectrally isomorphic ergodic dynamical systems with mixed spectra need not be spatially isomorphic.",
+            "published": "2011-10-04",
+            "authors": [
+              "Miklos Redei",
+              "Charlotte Werndl"
+            ],
+            "url": "https://arxiv.org/abs/1110.0625v1"
+          },
+          {
+            "id": "1906.10635v1",
+            "title": "Widening Perspectives: The Intellectual and Social Benefits of Astrobiology, Big History, and the Exploration of Space",
+            "summary": "Astrobiology is the field of science devoted to searching for life elsewhere in the Universe. It is inherently interdisciplinary, integrating results from multiple fields of science, and in this respect has strong synergies with 'big history'. I argue that big history and astrobiology are both acting to widen human perspectives in intellectually and socially beneficial directions, especially by enhancing public awareness of cosmic and evolutionary worldviews. I will further argue that these perspectives have important implications for the social and political organisation of humanity, including the eventual political unification of our planet. Astrobiology and big history are also concerned with the future of humanity, and I will argue that this future will be culturally and intellectually enriched if it includes the exploration of the universe around us.",
+            "published": "2019-06-15",
+            "authors": [
+              "Ian Crawford"
+            ],
+            "url": "https://arxiv.org/abs/1906.10635v1"
+          },
+          {
+            "id": "2009.02331v3",
+            "title": "History entanglement entropy",
+            "summary": "A formalism is proposed to describe entangled quantum histories, and their entanglement entropy. We define a history vector, living in a tensor space with basis elements corresponding to the allowed histories, i.e. histories with nonvanishing amplitudes. The amplitudes are the components of the history vector, and contain the dynamical information. Probabilities of measurement sequences, and resulting collapse, are given by generalized Born rules: they are all expressed by means of projections and scalar products involving the history vector. Entangled history states are introduced, and a history density matrix is defined in terms of ensembles of history vectors. The corresponding history entropies (and history entanglement entropies for composite systems) are explicitly computed in two examples taken from quantum computation circuits.",
+            "published": "2020-09-04",
+            "authors": [
+              "Leonardo Castellani"
+            ],
+            "url": "https://arxiv.org/abs/2009.02331v3"
+          },
+          {
+            "id": "2306.17647v1",
+            "title": "A Brief History of Space VLBI",
+            "summary": "Space Very Long Baseline Interferometry is a radio astronomy technique distinguished by a record-high angular resolution reaching single-digit microseconds of arc. The paper provides a brief account of the history of developments of this technique over the period 1960s-2020s.",
+            "published": "2023-06-30",
+            "authors": [
+              "Leonid I. Gurvits"
+            ],
+            "url": "https://arxiv.org/abs/2306.17647v1"
+          },
+          {
+            "id": "2503.04313v1",
+            "title": "Episodes from the history of infinitesimals",
+            "summary": "Infinitesimals have seen ups and downs in their tumultuous history. In the 18th century, d'Alembert set the tone by describing infinitesimals as chimeras. Some adversaries of infinitesimals, including Moigno and Connes, picked up on the term. We highlight the work of Cauchy, No\u00ebl, Poisson and Riemann. We also chronicle reactions by Moigno, Lamarle and Cantor, and signal the start of a revival with Peano.",
+            "published": "2025-03-06",
+            "authors": [
+              "Mikhail G. Katz"
+            ],
+            "url": "https://arxiv.org/abs/2503.04313v1"
+          }
+        ],
+        "citation_ids": [
+          "arxiv:1110.0625v1",
+          "arxiv:1906.10635v1",
+          "arxiv:2009.02331v3",
+          "arxiv:2306.17647v1",
+          "arxiv:2503.04313v1"
+        ]
+      },
+      "error": null
+    }
+  ],
+  "evidence": [
+    {
+      "citation_id": "wiki:55742",
+      "source": "wikipedia",
+      "title": "Federal Reserve Act",
+      "text": "The Federal Reserve Act was passed by the 63rd United States Congress and signed into law by President Woodrow Wilson on December 23, 1913. The law created the Federal Reserve System, the central banking system of the United States.\nFollowing the 1912 elections, in which Democrats gained control of Congress and the presidency, President Wilson, Congressman Carter Glass, and Senator Robert Latham Owen introduced legislation to create a central bank. The proposal was shaped by debate between those who favored private control of a central bank, such as proponents of the earlier Aldrich Plan, and those who favored government control, including progressives like William Jennings Bryan. Wilson prioritized the bill as part of his New Freedom domestic agenda, and it passed Congress largely as introduced.\nThe Federal Reserve Act created the Federal Reserve System, consisting of twelve regional Federal Reserve Banks jointly responsible for managing the money supply, making loans and providing oversight to banks, and serving as a lender of last resort. It also established the Federal Reserve Board of Governors, members of which are appointed by the president. The 1933 Banking Act amended the Federal...",
+      "url": "https://en.wikipedia.org/wiki/Federal_Reserve_Act"
+    },
+    {
+      "citation_id": "wiki:10819",
+      "source": "wikipedia",
+      "title": "Federal Reserve",
+      "text": "The Federal Reserve System (often shortened to the Federal Reserve, or simply the Fed) is the central banking system of the United States. It was created on December 23, 1913, with the enactment of the Federal Reserve Act, after a series of financial panics led to the desire for central control of the American monetary system. Although an instrument of the U.S. government, the Federal Reserve System is considered an independent central bank due to its structural insulation from political interference. Over the years, events such as the Great Depression in the 1930s and the Great Recession during the 2000s have led to the expansion of central bank's remit.\nCongress established three key objectives for monetary policy in the Federal Reserve Act: maximizing employment, stabilizing prices, and moderating long-term interest rates. The first two objectives are sometimes referred to as the Federal Reserve's dual mandate. Its duties have expanded over the years, and include supervising and regulating banks, maintaining the stability of the financial system, and providing financial services to depository institutions, the U.S. government, and foreign official institutions. The Fed also conducts...",
+      "url": "https://en.wikipedia.org/wiki/Federal_Reserve"
+    },
+    {
+      "citation_id": "arxiv:2107.09636v1",
+      "source": "arxiv",
+      "title": "Co-optimization of Energy and Reserve with Incentives to Wind Generation: Case Study",
+      "text": "Co-optimization of Energy and Reserve with Incentives to Wind Generation: Case Study. 2021-07-03. Yves Smeers, Sebastian Martin, Jose A. Aguado. This case study presents an analysis and quantification of the impact of the lack of co-optimization of energy and reserve in the presence of high penetration of wind energy. The methodology is developed in a companion paper, Part I. Two models, with and without co-optimization are confronted. The modeling of reserve and the incentive to renewable as well as the calibration of the model are inspired by the Spanish market. A sensitivity analysis is performed on configurations that differ by generation capacity, ramping capability, and market parameters (available wind, Feed in Premium to wind, generators risk aversion, and reserve requirement). The models and the case study are purely illustrative but the methodology is general.",
+      "url": "https://arxiv.org/abs/2107.09636v1"
+    },
+    {
+      "citation_id": "arxiv:2305.12318v1",
+      "source": "arxiv",
+      "title": "The Federal Reserve's Response to the Global Financial Crisis and Its Long-Term Impact: An Interrupted Time-Series Natural Experimental Analysis",
+      "text": "The Federal Reserve's Response to the Global Financial Crisis and Its Long-Term Impact: An Interrupted Time-Series Natural Experimental Analysis. 2023-05-21. Arnaud Cedric Kamkoum. This paper examines the monetary policies the Federal Reserve implemented in response to the Global Financial Crisis. More specifically, it analyzes the Federal Reserve's quantitative easing (QE) programs, liquidity facilities, and forward guidance operations conducted from 2007 to 2018. The essay's detailed examination of these policies culminates in an interrupted time-series (ITS) analysis of the long-term causal effects of the QE programs on U.S. inflation and real GDP. The results of this formal design-based natural experimental approach show that the QE operations positively affected U.S. real GDP but did not significantly impact U.S. inflation. Specifically, it is found that, for the 2011Q2-2018Q4 post-QE period, real GDP per capita in the U.S. increased by an average of 231 dollars per quarter relative to how it would have changed had the QE programs not been conducted. Moreover, the results show that, in 2018Q4, ten years after the beginning of the QE programs, real GDP per capita in the U.S. was 14% higher relative to what it would have been during that quarter had there not been the QE programs. These findings contradict Williamson's (2017) informal natural experimental evidence and confirm the conclusions of VARs and new Keynesian DSGE models that the Federal Reserve's QE policies positively affected U.S. real GDP. The results suggest that the current U.S. and worldwide high inflation rates are likely not because of the QE programs implemented in response to the financial crisis that accompanied the COVID-19 pandemic. They are likely due to the unprecedentedly large fiscal stimulus packages used, the peculiar nature of the financial downturn itself, the negative supply shocks from the war in Ukraine, or a combination of these factors. This paper is the first study to measure the macroeconomic effects of QE using a design-based natural experimental approach.",
+      "url": "https://arxiv.org/abs/2305.12318v1"
+    },
+    {
+      "citation_id": "arxiv:2106.06247v1",
+      "source": "arxiv",
+      "title": "FedNLP: An interpretable NLP System to Decode Federal Reserve Communications",
+      "text": "FedNLP: An interpretable NLP System to Decode Federal Reserve Communications. 2021-06-11. Jean Lee, Hoyoul Luis Youn, Nicholas Stevens, Josiah Poon, Soyeon Caren Han. The Federal Reserve System (the Fed) plays a significant role in affecting monetary policy and financial conditions worldwide. Although it is important to analyse the Fed's communications to extract useful information, it is generally long-form and complex due to the ambiguous and esoteric nature of content. In this paper, we present FedNLP, an interpretable multi-component Natural Language Processing system to decode Federal Reserve communications. This system is designed for end-users to explore how NLP techniques can assist their holistic understanding of the Fed's communications with NO coding. Behind the scenes, FedNLP uses multiple NLP models from traditional machine learning algorithms to deep neural network architectures in each downstream task. The demonstration shows multiple results at once including sentiment analysis, summary of the document, prediction of the Federal Funds Rate movement and visualization for interpreting the prediction model's result.",
+      "url": "https://arxiv.org/abs/2106.06247v1"
+    },
+    {
+      "citation_id": "arxiv:1805.07851v1",
+      "source": "arxiv",
+      "title": "A Text Analysis of Federal Reserve meeting minutes",
+      "text": "A Text Analysis of Federal Reserve meeting minutes. 2018-05-21. Harish Gandhi Ramachandran, Dan DeRose. Recent developments in monetary policy by the Federal Reserve has created a need for an objective method of communication analysis.Using methods developed for text analysis, we present a novel technique of analysis which creates a semantic space defined by various policymakers public comments and places the committee consensus in the appropriate location. Its then possible to determine which member of the committee is most closely aligned with the committee consensus over time and create a foundation for further actionable research.",
+      "url": "https://arxiv.org/abs/1805.07851v1"
+    },
+    {
+      "citation_id": "arxiv:2410.05306v1",
+      "source": "arxiv",
+      "title": "Towards Assuring EU AI Act Compliance and Adversarial Robustness of LLMs",
+      "text": "Towards Assuring EU AI Act Compliance and Adversarial Robustness of LLMs. 2024-10-04. Tomas Bueno Momcilovic, Beat Buesser, Giulio Zizzo, Mark Purcell, Dian Balta. Large language models are prone to misuse and vulnerable to security threats, raising significant safety and security concerns. The European Union's Artificial Intelligence Act seeks to enforce AI robustness in certain contexts, but faces implementation challenges due to the lack of standards, complexity of LLMs and emerging security vulnerabilities. Our research introduces a framework using ontologies, assurance cases, and factsheets to support engineers and stakeholders in understanding and documenting AI system compliance and security regarding adversarial robustness. This approach aims to ensure that LLMs adhere to regulatory standards and are equipped to counter potential threats.",
+      "url": "https://arxiv.org/abs/2410.05306v1"
+    },
+    {
+      "citation_id": "wiki:55742",
+      "source": "wikipedia",
+      "title": "Federal Reserve Act",
+      "text": "The Federal Reserve Act was passed by the 63rd United States Congress and signed into law by President Woodrow Wilson on December 23, 1913. The law created the Federal Reserve System, the central banking system of the United States.\nFollowing the 1912 elections, in which Democrats gained control of Congress and the presidency, President Wilson, Congressman Carter Glass, and Senator Robert Latham Owen introduced legislation to create a central bank. The proposal was shaped by debate between those who favored private control of a central bank, such as proponents of the earlier Aldrich Plan, and those who favored government control, including progressives like William Jennings Bryan. Wilson prioritized the bill as part of his New Freedom domestic agenda, and it passed Congress largely as introduced.\nThe Federal Reserve Act created the Federal Reserve System, consisting of twelve regional Federal Reserve Banks jointly responsible for managing the money supply, making loans and providing oversight to banks, and serving as a lender of last resort. It also established the Federal Reserve Board of Governors, members of which are appointed by the president. The 1933 Banking Act amended the Federal...",
+      "url": "https://en.wikipedia.org/wiki/Federal_Reserve_Act"
+    },
+    {
+      "citation_id": "wiki:1551612",
+      "source": "wikipedia",
+      "title": "Gold Reserve Act",
+      "text": "The United States Gold Reserve Act of January 30, 1934 required that all gold and gold certificates held by the Federal Reserve be surrendered and vested in the sole title of the United States Department of the Treasury. It also prohibited the Treasury and financial institutions from redeeming dollar bills for gold, established the Exchange Stabilization Fund under control of the Treasury to control the dollar's value without the assistance (or approval) of the Federal Reserve, and authorized the president to establish the gold value of the dollar by proclamation. A year earlier, in 1933, Executive Order 6102 had made it a criminal offense for U.S. citizens to own or trade gold anywhere in the world, with exceptions for some jewelry and collector's coins.\nImmediately following passage of the Act, the President, Franklin D. Roosevelt, changed the statutory price of gold from $20.67 per troy ounce to $35. This price change incentivized gold miners globally to expand production and foreigners to export their gold to the United States, while simultaneously devaluing the U.S. dollar by increasing inflation. The increase in gold reserves due to the price change resulted in a large accumulation...",
+      "url": "https://en.wikipedia.org/wiki/Gold_Reserve_Act"
+    },
+    {
+      "citation_id": "arxiv:1110.0625v1",
+      "source": "arxiv",
+      "title": "On the history of the isomorphism problem of dynamical systems with special regard to von Neumann's contribution",
+      "text": "On the history of the isomorphism problem of dynamical systems with special regard to von Neumann's contribution. 2011-10-04. Miklos Redei, Charlotte Werndl. This paper reviews some major episodes in the history of the spatial isomorphism problem of dynamical systems theory (ergodic theory). In particular, by analysing, both systematically and in historical context, a hitherto unpublished letter written in 1941 by John von Neumann to Stanislaw Ulam, this paper clarifies von Neumann's contribution to discovering the relationship between spatial isomorphism and spectral isomorphism. The main message of the paper is that von Neumann's argument described in his letter to Ulam is the very first proof that spatial isomorphism and spectral isomorphism are not equivalent because spectral isomorphism is weaker than spatial isomorphism: von Neumann shows that spectrally isomorphic ergodic dynamical systems with mixed spectra need not be spatially isomorphic.",
+      "url": "https://arxiv.org/abs/1110.0625v1"
+    },
+    {
+      "citation_id": "arxiv:1906.10635v1",
+      "source": "arxiv",
+      "title": "Widening Perspectives: The Intellectual and Social Benefits of Astrobiology, Big History, and the Exploration of Space",
+      "text": "Widening Perspectives: The Intellectual and Social Benefits of Astrobiology, Big History, and the Exploration of Space. 2019-06-15. Ian Crawford. Astrobiology is the field of science devoted to searching for life elsewhere in the Universe. It is inherently interdisciplinary, integrating results from multiple fields of science, and in this respect has strong synergies with 'big history'. I argue that big history and astrobiology are both acting to widen human perspectives in intellectually and socially beneficial directions, especially by enhancing public awareness of cosmic and evolutionary worldviews. I will further argue that these perspectives have important implications for the social and political organisation of humanity, including the eventual political unification of our planet. Astrobiology and big history are also concerned with the future of humanity, and I will argue that this future will be culturally and intellectually enriched if it includes the exploration of the universe around us.",
+      "url": "https://arxiv.org/abs/1906.10635v1"
+    },
+    {
+      "citation_id": "arxiv:2009.02331v3",
+      "source": "arxiv",
+      "title": "History entanglement entropy",
+      "text": "History entanglement entropy. 2020-09-04. Leonardo Castellani. A formalism is proposed to describe entangled quantum histories, and their entanglement entropy. We define a history vector, living in a tensor space with basis elements corresponding to the allowed histories, i.e. histories with nonvanishing amplitudes. The amplitudes are the components of the history vector, and contain the dynamical information. Probabilities of measurement sequences, and resulting collapse, are given by generalized Born rules: they are all expressed by means of projections and scalar products involving the history vector. Entangled history states are introduced, and a history density matrix is defined in terms of ensembles of history vectors. The corresponding history entropies (and history entanglement entropies for composite systems) are explicitly computed in two examples taken from quantum computation circuits.",
+      "url": "https://arxiv.org/abs/2009.02331v3"
+    },
+    {
+      "citation_id": "arxiv:2306.17647v1",
+      "source": "arxiv",
+      "title": "A Brief History of Space VLBI",
+      "text": "A Brief History of Space VLBI. 2023-06-30. Leonid I. Gurvits. Space Very Long Baseline Interferometry is a radio astronomy technique distinguished by a record-high angular resolution reaching single-digit microseconds of arc. The paper provides a brief account of the history of developments of this technique over the period 1960s-2020s.",
+      "url": "https://arxiv.org/abs/2306.17647v1"
+    },
+    {
+      "citation_id": "arxiv:2503.04313v1",
+      "source": "arxiv",
+      "title": "Episodes from the history of infinitesimals",
+      "text": "Episodes from the history of infinitesimals. 2025-03-06. Mikhail G. Katz. Infinitesimals have seen ups and downs in their tumultuous history. In the 18th century, d'Alembert set the tone by describing infinitesimals as chimeras. Some adversaries of infinitesimals, including Moigno and Connes, picked up on the term. We highlight the work of Cauchy, No\u00ebl, Poisson and Riemann. We also chronicle reactions by Moigno, Lamarle and Cantor, and signal the start of a revival with Peano.",
+      "url": "https://arxiv.org/abs/2503.04313v1"
+    }
+  ],
+  "answer": {
+    "answer": "December 23, 1913",
+    "refused": false,
+    "facts": [
+      {
+        "text": "The Federal Reserve Act was passed by the 63rd United States Congress and signed into law by President Woodrow Wilson on December 23, 1913.",
+        "citation_ids": [
+          "wiki:55742"
+        ],
+        "reason": null
+      },
+      {
+        "text": "The Federal Reserve System (often shortened to the Federal Reserve, or simply the Fed) is the central banking system of the United States. It was created on December 23, 1913, with the enactment of the Federal Reserve Act, after a series of financial panics led to the desire for central control of the American monetary system.",
+        "citation_ids": [
+          "wiki:10819"
+        ],
+        "reason": null
+      }
+    ],
+    "inferences": [],
+    "unverified": [],
+    "citation_ids": [
+      "wiki:55742",
+      "wiki:10819"
+    ],
+    "dropped_citation_ids": []
+  }
+}

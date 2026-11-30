@@ -1,0 +1,144 @@
+[
+  {
+    "id": 4,
+    "question": "How did the Federal Reserve's monetary policy response to the 2008 financial crisis differ from its response to COVID-19?",
+    "multi": {
+      "trace": "/Users/mikeyang/code/titan/evals/outputs/20261130T160041Z.json",
+      "tools": [
+        "arxiv",
+        "wikipedia"
+      ],
+      "rounds": [
+        [
+          "arxiv"
+        ],
+        [
+          "wikipedia",
+          "wikipedia"
+        ],
+        [
+          "arxiv",
+          "wikipedia"
+        ],
+        [
+          "arxiv",
+          "wikipedia"
+        ]
+      ],
+      "evidence_ids": [
+        "arxiv:2007.15419v1",
+        "arxiv:2311.05883v4",
+        "arxiv:2601.09618v1",
+        "arxiv:1911.06206v3",
+        "arxiv:1805.07851v1",
+        "wiki:19380102",
+        "wiki:10819",
+        "wiki:10819",
+        "wiki:15513110",
+        "wiki:10819",
+        "wiki:32005855",
+        "arxiv:2007.15419v1",
+        "arxiv:2007.08223v1",
+        "arxiv:1505.02241v1",
+        "arxiv:2607.27147v1",
+        "arxiv:1305.4326v1"
+      ],
+      "refused": false,
+      "error": null
+    },
+    "single": {
+      "trace": "/Users/mikeyang/code/titan/evals/outputs/20261130T160710Z.json",
+      "tools": [
+        "arxiv"
+      ],
+      "rounds": [
+        [
+          "arxiv"
+        ]
+      ],
+      "evidence_ids": [
+        "arxiv:2007.15419v1",
+        "arxiv:2311.05883v4",
+        "arxiv:2601.09618v1",
+        "arxiv:1911.06206v3",
+        "arxiv:1805.07851v1"
+      ],
+      "refused": false,
+      "error": null
+    },
+    "multi_evidence_added_after_first_round": [
+      "wiki:19380102",
+      "wiki:10819",
+      "wiki:15513110",
+      "wiki:32005855",
+      "arxiv:2007.08223v1",
+      "arxiv:1505.02241v1",
+      "arxiv:2607.27147v1",
+      "arxiv:1305.4326v1"
+    ]
+  },
+  {
+    "id": 6,
+    "question": "Explain the relationship between yield curve inversions and recessions. Are there recent academic papers on this topic?",
+    "multi": {
+      "trace": "/Users/mikeyang/code/titan/evals/outputs/20261130T161116Z.json",
+      "tools": [
+        "wikipedia",
+        "arxiv"
+      ],
+      "rounds": [
+        [
+          "wikipedia",
+          "arxiv"
+        ],
+        [
+          "wikipedia",
+          "arxiv"
+        ],
+        [
+          "wikipedia",
+          "arxiv"
+        ],
+        [
+          "wikipedia",
+          "arxiv",
+          "wikipedia",
+          "arxiv"
+        ]
+      ],
+      "evidence_ids": [
+        "wiki:547742",
+        "wiki:4017931",
+        "arxiv:1807.11743v1",
+        "wiki:25382",
+        "wiki:168918"
+      ],
+      "refused": false,
+      "error": null
+    },
+    "single": {
+      "trace": "/Users/mikeyang/code/titan/evals/outputs/20261130T161132Z.json",
+      "tools": [
+        "wikipedia",
+        "arxiv"
+      ],
+      "rounds": [
+        [
+          "wikipedia",
+          "arxiv"
+        ]
+      ],
+      "evidence_ids": [
+        "wiki:547742",
+        "wiki:4017931",
+        "arxiv:1807.11743v1"
+      ],
+      "refused": false,
+      "error": null
+    },
+    "multi_evidence_added_after_first_round": [
+      "wiki:25382",
+      "wiki:168918"
+    ]
+  }
+]

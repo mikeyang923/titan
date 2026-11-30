@@ -1,0 +1,26 @@
+{
+  "question": "Which movie should I watch tonight?",
+  "mode": "multi",
+  "model": "llama3.1:8b",
+  "elapsed_ms": 4262,
+  "error": null,
+  "steps": [
+    {
+      "rationale": "This question is out of scope because it is a request for a consumer recommendation, which is not within the scope of the allowed tools. Still missing: The question still needs a clear definition of what type of movie is being sought, such as genre, director, or release year, to narrow down the search.",
+      "tool": null,
+      "arguments": null,
+      "output": null,
+      "error": null
+    }
+  ],
+  "evidence": [],
+  "answer": {
+    "answer": "Out of scope",
+    "refused": true,
+    "facts": [],
+    "inferences": [],
+    "unverified": [],
+    "citation_ids": [],
+    "dropped_citation_ids": []
+  }
+}

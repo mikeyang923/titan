@@ -1,0 +1,449 @@
+{
+  "question": "What recent arXiv papers discuss sparse attention mechanisms?",
+  "mode": "multi",
+  "model": "llama3.1:8b",
+  "elapsed_ms": 37336,
+  "error": null,
+  "steps": [
+    {
+      "rationale": "I chose the arxiv tool because it is a relevant source for searching recent papers on sparse attention mechanisms, and the query is a keyword phrase that should return relevant results. Still missing: The question still needs the actual arXiv paper titles, authors, and abstracts to determine the relevance and quality of the papers.",
+      "tool": "arxiv",
+      "arguments": {
+        "query": "sparse attention mechanism"
+      },
+      "output": {
+        "query": "sparse attention mechanism",
+        "search_query": "all:sparse attention mechanism",
+        "papers": [
+          {
+            "id": "2601.15305v1",
+            "title": "Gated Sparse Attention: Combining Computational Efficiency with Training Stability for Long-Context Language Models",
+            "summary": "The computational burden of attention in long-context language models has motivated two largely independent lines of work: sparse attention mechanisms that reduce complexity by attending to selected tokens, and gated attention variants that improve training sta-bility while mitigating the attention sink phenomenon. We observe that these approaches address complementary weaknesses and propose Gated Sparse Attention (GSA), an architecture that realizes the benefits of both. GSA incorporates a gated lightning indexer with sigmoid activations that produce bounded, interpretable selection scores, an adaptive sparsity controller that modulates the number of attended tokens based on local uncertainty, and dual gating at the value and output stages. We establish theoretical foundations for the approach, including complexity analysis, expressiveness results, and convergence guarantees. In experiments with 1.7B parameter models trained on 400B tokens, GSA matches the efficiency of sparse-only baselines (12-16x speedup at 128K context) while achieving the quality gains associated with gated attention: perplexity improves from 6.03 to 5.70, RULER scores at 128K context nearly double, and attention to the first token, a proxy for attention sinks, drops from 47% to under 4%. Training stability improves markedly, with loss spikes reduced by 98%.",
+            "published": "2026-01-12",
+            "authors": [
+              "Alfred Shen",
+              "Aaron Shen"
+            ],
+            "url": "https://arxiv.org/abs/2601.15305v1"
+          },
+          {
+            "id": "2512.07011v2",
+            "title": "Block Sparse Flash Attention",
+            "summary": "Modern large language models increasingly require long contexts for reasoning and multi-document tasks, but attention's quadratic complexity creates a severe computational bottleneck. We present Block Sparse Flash Attention (BSFA), a drop-in replacement that accelerates long-context inference while preserving model quality. Unlike methods that predict importance before computing scores, BSFA computes exact query-key similarities to select the top-k most important value blocks for each query. By comparing per-block maximum scores against calibrated thresholds, we skip approximately 50% of the computation and memory transfers for pruned blocks. Our training-free approach requires only a one-time threshold calibration on a small dataset to learn the per-layer and per-head attention score distributions. We provide a CUDA kernel implementation that can be used as a drop-in replacement for FlashAttention. On Llama-3.1-8B, BSFA achieves up to 1.13x end-to-end speedup on LongBench with only a 1.1% accuracy drop, and up to 1.24x on Needle-in-a-Haystack retrieval at a 1% accuracy drop. The attention kernel itself accelerates by up to 1.38x. We compare BSFA against five recent sparse attention baselines (SpargeAttention, MInference, FlexPrefill, XAttention, and BLASST), and verify the method on Qwen2.5-7B and on A6000 and H100 GPUs. The implementation is available at https://github.com/Danielohayon/Block-Sparse-Flash-Attention.",
+            "published": "2025-12-07",
+            "authors": [
+              "Daniel Ohayon",
+              "Itay Lamprecht",
+              "Itay Hubara",
+              "Israel Cohen",
+              "Daniel Soudry",
+              "Noam Elata"
+            ],
+            "url": "https://arxiv.org/abs/2512.07011v2"
+          },
+          {
+            "id": "2002.00741v1",
+            "title": "D\u00e9j\u00e0 vu: A Contextualized Temporal Attention Mechanism for Sequential Recommendation",
+            "summary": "Predicting users' preferences based on their sequential behaviors in history is challenging and crucial for modern recommender systems. Most existing sequential recommendation algorithms focus on transitional structure among the sequential actions, but largely ignore the temporal and context information, when modeling the influence of a historical event to current prediction. In this paper, we argue that the influence from the past events on a user's current action should vary over the course of time and under different context. Thus, we propose a Contextualized Temporal Attention Mechanism that learns to weigh historical actions' influence on not only what action it is, but also when and how the action took place. More specifically, to dynamically calibrate the relative input dependence from the self-attention mechanism, we deploy multiple parameterized kernel functions to learn various temporal dynamics, and then use the context information to determine which of these reweighing kernels to follow for each input. In empirical evaluations on two large public recommendation datasets, our model consistently outperformed an extensive set of state-of-the-art sequential recommendation methods.",
+            "published": "2020-01-29",
+            "authors": [
+              "Jibang Wu",
+              "Renqin Cai",
+              "Hongning Wang"
+            ],
+            "url": "https://arxiv.org/abs/2002.00741v1"
+          },
+          {
+            "id": "2502.18137v8",
+            "title": "SpargeAttention: Accurate and Training-free Sparse Attention Accelerating Any Model Inference",
+            "summary": "An efficient attention implementation is essential for large models due to its quadratic time complexity. Fortunately, attention commonly exhibits sparsity, i.e., many values in the attention map are near zero, allowing for the omission of corresponding computations. Many studies have utilized the sparse pattern to accelerate attention. However, most existing works focus on optimizing attention within specific models by exploiting certain sparse patterns of the attention map. A universal sparse attention that guarantees both the speedup and end-to-end performance of diverse models remains elusive. In this paper, we propose SpargeAttn, a universal sparse and quantized attention for any model. Our method uses a two-stage online filter: in the first stage, we rapidly and accurately predict the attention map, enabling the skip of some matrix multiplications in attention. In the second stage, we design an online softmax-aware filter that incurs no extra overhead and further skips some matrix multiplications. Experiments show that our method significantly accelerates diverse models, including language, image, and video generation, without sacrificing end-to-end metrics. The code is available at https://github.com/thu-ml/SpargeAttn.",
+            "published": "2025-02-25",
+            "authors": [
+              "Jintao Zhang",
+              "Chendong Xiang",
+              "Haofeng Huang",
+              "Jia Wei",
+              "Haocheng Xi",
+              "Jun Zhu",
+              "Jianfei Chen"
+            ],
+            "url": "https://arxiv.org/abs/2502.18137v8"
+          },
+          {
+            "id": "2411.09111v8",
+            "title": "Reducing Reasoning Costs: The Path of Optimization for Chain of Thought via Sparse Attention Mechanism",
+            "summary": "In order to address the chain of thought in the large language model inference cost surge, this research proposes to use a sparse attention mechanism that only focuses on a few relevant tokens. The researcher constructed a new attention mechanism and used GiantRabbit trained with custom GPTs as an experimental tool. The experiment tested and compared the reasoning time, correctness score and chain of thought length of this model and o1 Preview in solving the linear algebra test questions of MIT OpenCourseWare. The results show that GiantRabbit's reasoning time and chain of thought length are significantly lower than o1 Preview. It verifies the feasibility of sparse attention mechanism for optimizing chain of thought reasoning. Detailed architectural details and experimental process have been uploaded to Github, the link is:https://github.com/brucewang123456789/GeniusTrail.git.",
+            "published": "2024-11-14",
+            "authors": [
+              "Libo Wang"
+            ],
+            "url": "https://arxiv.org/abs/2411.09111v8"
+          }
+        ],
+        "citation_ids": [
+          "arxiv:2601.15305v1",
+          "arxiv:2512.07011v2",
+          "arxiv:2002.00741v1",
+          "arxiv:2502.18137v8",
+          "arxiv:2411.09111v8"
+        ]
+      },
+      "error": null
+    },
+    {
+      "rationale": "I chose the arXiv tool because it is a comprehensive database of electronic preprints (known as e-prints) in fields such as physics, mathematics, computer science, and related disciplines. I chose the query 'sparse attention mechanism' because it is a specific topic that is relevant to the question of what recent arXiv papers discuss sparse attention mechanisms. Still missing: The question still needs to identify the most recent and influential papers on sparse attention mechanisms, as well as their key findings and contributions. It would also be helpful to have more information on the experimental results and comparisons with other methods.",
+      "tool": "wikipedia",
+      "arguments": {
+        "query": "sparse attention mechanism"
+      },
+      "output": {
+        "query": "sparse attention mechanism",
+        "hits": [
+          {
+            "citation_id": "wiki:72970020",
+            "source": "wikipedia",
+            "title": "Generative pre-trained transformer",
+            "text": "A generative pre-trained transformer (GPT) is a type of large language model (LLM) that is widely used in generative artificial intelligence chatbots. GPTs are based on the transformer, a deep learning architecture. They are pre-trained on large datasets of unlabeled content, and are able to generate novel content.\nOpenAI was the first to apply generative pre-training to the transformer architecture, introducing the GPT-1 model in 2018. The chatbot ChatGPT, released in late 2022 (using GPT-3.5), was followed by many competitor chatbots using their own generative pre-trained transformers to generate text, such as Gemini, DeepSeek and Claude.\nGPTs are primarily used to generate text, but can be trained to generate other kinds of data. Multimodal GPTs can process or generate multiple types of data, such as text, images and audio. To improve performance on complex tasks, reasoning GPTs allocate more computation time analyzing the problem before generating an output.\n\n\n== Background ==\nDuring the 2010s, improved machine learning algorithms, more powerful computers, and an increase in the amount of digitized material allowed for an AI boom.\nSeparately, the concept of generative pre-training...",
+            "url": "https://en.wikipedia.org/wiki/Generative_pre-trained_transformer"
+          },
+          {
+            "citation_id": "wiki:61603971",
+            "source": "wikipedia",
+            "title": "Transformer (deep learning)",
+            "text": "In deep learning, the transformer is a family of artificial neural network architectures based on the multi-head attention mechanism, in which input data such as text, images, or audio is  converted to a sequence of numerical representations called tokens, and each token is converted into a vector through an embedding layer. At each layer, each token is then contextualized within the scope of the context window with other (unmasked) tokens via a parallel multi-head attention mechanism, allowing the signal for key tokens to be amplified and less important tokens to be diminished. Because self-attention alone is permutation-invariant, transformers inject positional information, typically through positional encodings or learned positional embeddings, so token order can affect the output.\nBecause transformers do not process tokens one at a time, their computations can be parallelized across sequence positions during training more readily than those of recurrent neural networks like long short-term memory (LSTM). Later variations have been widely adopted for training large language models (LLMs) on large (language) datasets.\n\nThe original version of the transformer architecture was proposed...",
+            "url": "https://en.wikipedia.org/wiki/Transformer_(deep_learning)"
+          }
+        ],
+        "citation_ids": [
+          "wiki:72970020",
+          "wiki:61603971"
+        ]
+      },
+      "error": null
+    },
+    {
+      "rationale": "I chose the arXiv tool because it is a comprehensive database of electronic preprints (known as e-prints) in fields such as physics, mathematics, computer science, and related disciplines. I chose the query 'sparse attention mechanism' because it is a specific topic that is relevant to the question of what recent arXiv papers discuss sparse attention mechanisms. Still missing: The question still needs to identify the most recent and influential papers on sparse attention mechanisms, as well as their key findings and contributions. It would also be helpful to have more information on the experimental results and comparisons with other methods.",
+      "tool": "arxiv",
+      "arguments": {
+        "query": "sparse attention mechanism"
+      },
+      "output": null,
+      "error": "duplicate query"
+    },
+    {
+      "rationale": "I chose the arXiv tool because it is a comprehensive database of electronic preprints (known as e-prints) in fields such as physics, mathematics, computer science, and related disciplines. I chose the query 'sparse attention mechanism' because it is a specific topic that is relevant to the question of what recent arXiv papers discuss sparse attention mechanisms. Still missing: The question still needs to identify the most recent and influential papers on sparse attention mechanisms, as well as their key findings and contributions. It would also be helpful to have more information on the experimental results and comparisons with other methods.",
+      "tool": "arxiv",
+      "arguments": {
+        "query": "sparse attention mechanism in natural language processing"
+      },
+      "output": {
+        "query": "sparse attention mechanism in natural language processing",
+        "search_query": "all:sparse attention mechanism in natural language processing",
+        "papers": [
+          {
+            "id": "2110.10780v3",
+            "title": "An Open Natural Language Processing Development Framework for EHR-based Clinical Research: A case demonstration using the National COVID Cohort Collaborative (N3C)",
+            "summary": "While we pay attention to the latest advances in clinical natural language processing (NLP), we can notice some resistance in the clinical and translational research community to adopt NLP models due to limited transparency, interpretability, and usability. In this study, we proposed an open natural language processing development framework. We evaluated it through the implementation of NLP algorithms for the National COVID Cohort Collaborative (N3C). Based on the interests in information extraction from COVID-19 related clinical notes, our work includes 1) an open data annotation process using COVID-19 signs and symptoms as the use case, 2) a community-driven ruleset composing platform, and 3) a synthetic text data generation workflow to generate texts for information extraction tasks without involving human subjects. The corpora were derived from texts from three different institutions (Mayo Clinic, University of Kentucky, University of Minnesota). The gold standard annotations were tested with a single institution's (Mayo) ruleset. This resulted in performances of 0.876, 0.706, and 0.694 in F-scores for Mayo, Minnesota, and Kentucky test datasets, respectively. The study as a consortium effort of the N3C NLP subgroup demonstrates the feasibility of creating a federated NLP algorithm development and benchmarking platform to enhance multi-institution clinical NLP study and adoption. Although we use COVID-19 as a use case in this effort, our framework is general enough to be applied to other domains of interest in clinical NLP.",
+            "published": "2021-10-20",
+            "authors": [
+              "Sijia Liu",
+              "Andrew Wen",
+              "Liwei Wang",
+              "Huan He",
+              "Sunyang Fu",
+              "Robert Miller",
+              "Andrew Williams",
+              "Daniel Harris"
+            ],
+            "url": "https://arxiv.org/abs/2110.10780v3"
+          },
+          {
+            "id": "2306.06371v1",
+            "title": "A Comprehensive Review of State-of-The-Art Methods for Java Code Generation from Natural Language Text",
+            "summary": "Java Code Generation consists in generating automatically Java code from a Natural Language Text. This NLP task helps in increasing programmers' productivity by providing them with immediate solutions to the simplest and most repetitive tasks. Code generation is a challenging task because of the hard syntactic rules and the necessity of a deep understanding of the semantic aspect of the programming language. Many works tried to tackle this task using either RNN-based, or Transformer-based models. The latter achieved remarkable advancement in the domain and they can be divided into three groups: (1) encoder-only models, (2) decoder-only models, and (3) encoder-decoder models. In this paper, we provide a comprehensive review of the evolution and progress of deep learning models in Java code generation task. We focus on the most important methods and present their merits and limitations, as well as the objective functions used by the community. In addition, we provide a detailed description of datasets and evaluation metrics used in the literature. Finally, we discuss results of different models on CONCODE dataset, then propose some future directions.",
+            "published": "2023-06-10",
+            "authors": [
+              "Jessica L\u00f3pez Espejel",
+              "Mahaman Sanoussi Yahaya Alassan",
+              "El Mehdi Chouham",
+              "Walid Dahhane",
+              "El Hassane Ettifouri"
+            ],
+            "url": "https://arxiv.org/abs/2306.06371v1"
+          },
+          {
+            "id": "2006.16212v1",
+            "title": "Towards the Study of Morphological Processing of the Tangkhul Language",
+            "summary": "There is no or little work on natural language processing of Tangkhul language. The current work is a humble beginning of morphological processing of this language using an unsupervised approach. We use a small corpus collected from different sources of text books, short stories and articles of other topics. Based on the experiments carried out, the morpheme identification task using morphessor gives reasonable and interesting output despite using a small corpus.",
+            "published": "2020-06-29",
+            "authors": [
+              "Mirinso Shadang",
+              "Navanath Saharia",
+              "Thoudam Doren Singh"
+            ],
+            "url": "https://arxiv.org/abs/2006.16212v1"
+          },
+          {
+            "id": "2103.14757v1",
+            "title": "An Automated Multiple-Choice Question Generation Using Natural Language Processing Techniques",
+            "summary": "Automatic multiple-choice question generation (MCQG) is a useful yet challenging task in Natural Language Processing (NLP). It is the task of automatic generation of correct and relevant questions from textual data. Despite its usefulness, manually creating sizeable, meaningful and relevant questions is a time-consuming and challenging task for teachers. In this paper, we present an NLP-based system for automatic MCQG for Computer-Based Testing Examination (CBTE).We used NLP technique to extract keywords that are important words in a given lesson material. To validate that the system is not perverse, five lesson materials were used to check the effectiveness and efficiency of the system. The manually extracted keywords by the teacher were compared to the auto-generated keywords and the result shows that the system was capable of extracting keywords from lesson materials in setting examinable questions. This outcome is presented in a user-friendly interface for easy accessibility.",
+            "published": "2021-03-26",
+            "authors": [
+              "Chidinma A. Nwafor",
+              "Ikechukwu E. Onyenwe"
+            ],
+            "url": "https://arxiv.org/abs/2103.14757v1"
+          },
+          {
+            "id": "2601.15305v1",
+            "title": "Gated Sparse Attention: Combining Computational Efficiency with Training Stability for Long-Context Language Models",
+            "summary": "The computational burden of attention in long-context language models has motivated two largely independent lines of work: sparse attention mechanisms that reduce complexity by attending to selected tokens, and gated attention variants that improve training sta-bility while mitigating the attention sink phenomenon. We observe that these approaches address complementary weaknesses and propose Gated Sparse Attention (GSA), an architecture that realizes the benefits of both. GSA incorporates a gated lightning indexer with sigmoid activations that produce bounded, interpretable selection scores, an adaptive sparsity controller that modulates the number of attended tokens based on local uncertainty, and dual gating at the value and output stages. We establish theoretical foundations for the approach, including complexity analysis, expressiveness results, and convergence guarantees. In experiments with 1.7B parameter models trained on 400B tokens, GSA matches the efficiency of sparse-only baselines (12-16x speedup at 128K context) while achieving the quality gains associated with gated attention: perplexity improves from 6.03 to 5.70, RULER scores at 128K context nearly double, and attention to the first token, a proxy for attention sinks, drops from 47% to under 4%. Training stability improves markedly, with loss spikes reduced by 98%.",
+            "published": "2026-01-12",
+            "authors": [
+              "Alfred Shen",
+              "Aaron Shen"
+            ],
+            "url": "https://arxiv.org/abs/2601.15305v1"
+          }
+        ],
+        "citation_ids": [
+          "arxiv:2110.10780v3",
+          "arxiv:2306.06371v1",
+          "arxiv:2006.16212v1",
+          "arxiv:2103.14757v1",
+          "arxiv:2601.15305v1"
+        ]
+      },
+      "error": null
+    },
+    {
+      "rationale": "I chose the arXiv tool because it is a comprehensive database of electronic preprints (known as e-prints) in fields such as physics, mathematics, computer science, and related disciplines. I chose the query 'sparse attention mechanism' because it is a specific topic that is relevant to the question of what recent arXiv papers discuss sparse attention mechanisms. Still missing: The question still needs to identify the most recent and influential papers on sparse attention mechanisms, as well as their key findings and contributions. It would also be helpful to have more information on the experimental results and comparisons with other methods.",
+      "tool": "arxiv",
+      "arguments": {
+        "query": "sparse attention mechanism for large language models"
+      },
+      "output": {
+        "query": "sparse attention mechanism for large language models",
+        "search_query": "all:sparse attention mechanism for large language models",
+        "papers": [
+          {
+            "id": "2601.15305v1",
+            "title": "Gated Sparse Attention: Combining Computational Efficiency with Training Stability for Long-Context Language Models",
+            "summary": "The computational burden of attention in long-context language models has motivated two largely independent lines of work: sparse attention mechanisms that reduce complexity by attending to selected tokens, and gated attention variants that improve training sta-bility while mitigating the attention sink phenomenon. We observe that these approaches address complementary weaknesses and propose Gated Sparse Attention (GSA), an architecture that realizes the benefits of both. GSA incorporates a gated lightning indexer with sigmoid activations that produce bounded, interpretable selection scores, an adaptive sparsity controller that modulates the number of attended tokens based on local uncertainty, and dual gating at the value and output stages. We establish theoretical foundations for the approach, including complexity analysis, expressiveness results, and convergence guarantees. In experiments with 1.7B parameter models trained on 400B tokens, GSA matches the efficiency of sparse-only baselines (12-16x speedup at 128K context) while achieving the quality gains associated with gated attention: perplexity improves from 6.03 to 5.70, RULER scores at 128K context nearly double, and attention to the first token, a proxy for attention sinks, drops from 47% to under 4%. Training stability improves markedly, with loss spikes reduced by 98%.",
+            "published": "2026-01-12",
+            "authors": [
+              "Alfred Shen",
+              "Aaron Shen"
+            ],
+            "url": "https://arxiv.org/abs/2601.15305v1"
+          },
+          {
+            "id": "2610.00223v1",
+            "title": "A Holistic Assessment of the Carbon Footprint of Noor, a Very Large Arabic Language Model",
+            "summary": "As ever larger language models grow more ubiquitous, it is crucial to consider their environmental impact. Characterised by extreme size and resource use, recent generations of models have been criticised for their voracious appetite for compute, and thus significant carbon footprint. Although reporting of carbon impact has grown more common in machine learning papers, this reporting is usually limited to compute resources used strictly for training. In this work, we propose a holistic assessment of the footprint of an extreme-scale language model, Noor. Noor is an ongoing project aiming to develop the largest multi-task Arabic language models -- with up to 13B parameters -- leveraging zero-shot generalisation to enable a wide range of downstream tasks via natural language instructions. We assess the total carbon bill of the entire project: starting with data collection and storage costs, including research and development budgets, pretraining costs, future serving estimates, and other exogenous costs necessary for this international cooperation. Notably, we find that inference costs and exogenous factors can have a significant impact on total budget. Finally, we discuss pathways to reduce the carbon footprint of extreme-scale models.",
+            "published": "2026-09-22",
+            "authors": [
+              "Imad Lakim",
+              "Ebtesam Almazrouei",
+              "Ibrahim Abu Alhaol",
+              "Merouane Debbah",
+              "Julien Launay"
+            ],
+            "url": "https://arxiv.org/abs/2610.00223v1"
+          },
+          {
+            "id": "2501.05032v2",
+            "title": "Enhancing Human-Like Responses in Large Language Models",
+            "summary": "This paper explores the advancements in making large language models (LLMs) more human-like. We focus on techniques that enhance natural language understanding, conversational coherence, and emotional intelligence in AI systems. The study evaluates various approaches, including fine-tuning with diverse datasets, incorporating psychological principles, and designing models that better mimic human reasoning patterns. Our findings demonstrate that these enhancements not only improve user interactions but also open new possibilities for AI applications across different domains. Future work will address the ethical implications and potential biases introduced by these human-like attributes.",
+            "published": "2025-01-09",
+            "authors": [
+              "Ethem Ya\u011f\u0131z \u00c7al\u0131k",
+              "Talha R\u00fczgar Akku\u015f"
+            ],
+            "url": "https://arxiv.org/abs/2501.05032v2"
+          },
+          {
+            "id": "2405.11357v3",
+            "title": "Large Language Models Lack Understanding of Character Composition of Words",
+            "summary": "Large language models (LLMs) have demonstrated remarkable performances on a wide range of natural language tasks. Yet, LLMs' successes have been largely restricted to tasks concerning words, sentences, or documents, and it remains questionable how much they understand the minimal units of text, namely characters. In this paper, we examine contemporary LLMs regarding their ability to understand character composition of words, and show that most of them fail to reliably carry out even the simple tasks that can be handled by humans with perfection. We analyze their behaviors with comparison to token level performances, and discuss the potential directions for future research.",
+            "published": "2024-05-18",
+            "authors": [
+              "Andrew Shin",
+              "Kunitake Kaneko"
+            ],
+            "url": "https://arxiv.org/abs/2405.11357v3"
+          },
+          {
+            "id": "2402.14679v2",
+            "title": "Is Self-knowledge and Action Consistent or Not: Investigating Large Language Model's Personality",
+            "summary": "In this study, we delve into the validity of conventional personality questionnaires in capturing the human-like personality traits of Large Language Models (LLMs). Our objective is to assess the congruence between the personality traits LLMs claim to possess and their demonstrated tendencies in real-world scenarios. By conducting an extensive examination of LLM outputs against observed human response patterns, we aim to understand the disjunction between self-knowledge and action in LLMs.",
+            "published": "2024-02-22",
+            "authors": [
+              "Yiming Ai",
+              "Zhiwei He",
+              "Ziyin Zhang",
+              "Wenhong Zhu",
+              "Hongkun Hao",
+              "Kai Yu",
+              "Lingjun Chen",
+              "Rui Wang"
+            ],
+            "url": "https://arxiv.org/abs/2402.14679v2"
+          }
+        ],
+        "citation_ids": [
+          "arxiv:2601.15305v1",
+          "arxiv:2610.00223v1",
+          "arxiv:2501.05032v2",
+          "arxiv:2405.11357v3",
+          "arxiv:2402.14679v2"
+        ]
+      },
+      "error": null
+    }
+  ],
+  "evidence": [
+    {
+      "citation_id": "arxiv:2601.15305v1",
+      "source": "arxiv",
+      "title": "Gated Sparse Attention: Combining Computational Efficiency with Training Stability for Long-Context Language Models",
+      "text": "Gated Sparse Attention: Combining Computational Efficiency with Training Stability for Long-Context Language Models. 2026-01-12. Alfred Shen, Aaron Shen. The computational burden of attention in long-context language models has motivated two largely independent lines of work: sparse attention mechanisms that reduce complexity by attending to selected tokens, and gated attention variants that improve training sta-bility while mitigating the attention sink phenomenon. We observe that these approaches address complementary weaknesses and propose Gated Sparse Attention (GSA), an architecture that realizes the benefits of both. GSA incorporates a gated lightning indexer with sigmoid activations that produce bounded, interpretable selection scores, an adaptive sparsity controller that modulates the number of attended tokens based on local uncertainty, and dual gating at the value and output stages. We establish theoretical foundations for the approach, including complexity analysis, expressiveness results, and convergence guarantees. In experiments with 1.7B parameter models trained on 400B tokens, GSA matches the efficiency of sparse-only baselines (12-16x speedup at 128K context) while achieving the quality gains associated with gated attention: perplexity improves from 6.03 to 5.70, RULER scores at 128K context nearly double, and attention to the first token, a proxy for attention sinks, drops from 47% to under 4%. Training stability improves markedly, with loss spikes reduced by 98%.",
+      "url": "https://arxiv.org/abs/2601.15305v1"
+    },
+    {
+      "citation_id": "arxiv:2512.07011v2",
+      "source": "arxiv",
+      "title": "Block Sparse Flash Attention",
+      "text": "Block Sparse Flash Attention. 2025-12-07. Daniel Ohayon, Itay Lamprecht, Itay Hubara, Israel Cohen, Daniel Soudry, Noam Elata. Modern large language models increasingly require long contexts for reasoning and multi-document tasks, but attention's quadratic complexity creates a severe computational bottleneck. We present Block Sparse Flash Attention (BSFA), a drop-in replacement that accelerates long-context inference while preserving model quality. Unlike methods that predict importance before computing scores, BSFA computes exact query-key similarities to select the top-k most important value blocks for each query. By comparing per-block maximum scores against calibrated thresholds, we skip approximately 50% of the computation and memory transfers for pruned blocks. Our training-free approach requires only a one-time threshold calibration on a small dataset to learn the per-layer and per-head attention score distributions. We provide a CUDA kernel implementation that can be used as a drop-in replacement for FlashAttention. On Llama-3.1-8B, BSFA achieves up to 1.13x end-to-end speedup on LongBench with only a 1.1% accuracy drop, and up to 1.24x on Needle-in-a-Haystack retrieval at a 1% accuracy drop. The attention kernel itself accelerates by up to 1.38x. We compare BSFA against five recent sparse attention baselines (SpargeAttention, MInference, FlexPrefill, XAttention, and BLASST), and verify the method on Qwen2.5-7B and on A6000 and H100 GPUs. The implementation is available at https://github.com/Danielohayon/Block-Sparse-Flash-Attention.",
+      "url": "https://arxiv.org/abs/2512.07011v2"
+    },
+    {
+      "citation_id": "arxiv:2002.00741v1",
+      "source": "arxiv",
+      "title": "D\u00e9j\u00e0 vu: A Contextualized Temporal Attention Mechanism for Sequential Recommendation",
+      "text": "D\u00e9j\u00e0 vu: A Contextualized Temporal Attention Mechanism for Sequential Recommendation. 2020-01-29. Jibang Wu, Renqin Cai, Hongning Wang. Predicting users' preferences based on their sequential behaviors in history is challenging and crucial for modern recommender systems. Most existing sequential recommendation algorithms focus on transitional structure among the sequential actions, but largely ignore the temporal and context information, when modeling the influence of a historical event to current prediction. In this paper, we argue that the influence from the past events on a user's current action should vary over the course of time and under different context. Thus, we propose a Contextualized Temporal Attention Mechanism that learns to weigh historical actions' influence on not only what action it is, but also when and how the action took place. More specifically, to dynamically calibrate the relative input dependence from the self-attention mechanism, we deploy multiple parameterized kernel functions to learn various temporal dynamics, and then use the context information to determine which of these reweighing kernels to follow for each input. In empirical evaluations on two large public recommendation datasets, our model consistently outperformed an extensive set of state-of-the-art sequential recommendation methods.",
+      "url": "https://arxiv.org/abs/2002.00741v1"
+    },
+    {
+      "citation_id": "arxiv:2502.18137v8",
+      "source": "arxiv",
+      "title": "SpargeAttention: Accurate and Training-free Sparse Attention Accelerating Any Model Inference",
+      "text": "SpargeAttention: Accurate and Training-free Sparse Attention Accelerating Any Model Inference. 2025-02-25. Jintao Zhang, Chendong Xiang, Haofeng Huang, Jia Wei, Haocheng Xi, Jun Zhu, Jianfei Chen. An efficient attention implementation is essential for large models due to its quadratic time complexity. Fortunately, attention commonly exhibits sparsity, i.e., many values in the attention map are near zero, allowing for the omission of corresponding computations. Many studies have utilized the sparse pattern to accelerate attention. However, most existing works focus on optimizing attention within specific models by exploiting certain sparse patterns of the attention map. A universal sparse attention that guarantees both the speedup and end-to-end performance of diverse models remains elusive. In this paper, we propose SpargeAttn, a universal sparse and quantized attention for any model. Our method uses a two-stage online filter: in the first stage, we rapidly and accurately predict the attention map, enabling the skip of some matrix multiplications in attention. In the second stage, we design an online softmax-aware filter that incurs no extra overhead and further skips some matrix multiplications. Experiments show that our method significantly accelerates diverse models, including language, image, and video generation, without sacrificing end-to-end metrics. The code is available at https://github.com/thu-ml/SpargeAttn.",
+      "url": "https://arxiv.org/abs/2502.18137v8"
+    },
+    {
+      "citation_id": "arxiv:2411.09111v8",
+      "source": "arxiv",
+      "title": "Reducing Reasoning Costs: The Path of Optimization for Chain of Thought via Sparse Attention Mechanism",
+      "text": "Reducing Reasoning Costs: The Path of Optimization for Chain of Thought via Sparse Attention Mechanism. 2024-11-14. Libo Wang. In order to address the chain of thought in the large language model inference cost surge, this research proposes to use a sparse attention mechanism that only focuses on a few relevant tokens. The researcher constructed a new attention mechanism and used GiantRabbit trained with custom GPTs as an experimental tool. The experiment tested and compared the reasoning time, correctness score and chain of thought length of this model and o1 Preview in solving the linear algebra test questions of MIT OpenCourseWare. The results show that GiantRabbit's reasoning time and chain of thought length are significantly lower than o1 Preview. It verifies the feasibility of sparse attention mechanism for optimizing chain of thought reasoning. Detailed architectural details and experimental process have been uploaded to Github, the link is:https://github.com/brucewang123456789/GeniusTrail.git.",
+      "url": "https://arxiv.org/abs/2411.09111v8"
+    },
+    {
+      "citation_id": "wiki:72970020",
+      "source": "wikipedia",
+      "title": "Generative pre-trained transformer",
+      "text": "A generative pre-trained transformer (GPT) is a type of large language model (LLM) that is widely used in generative artificial intelligence chatbots. GPTs are based on the transformer, a deep learning architecture. They are pre-trained on large datasets of unlabeled content, and are able to generate novel content.\nOpenAI was the first to apply generative pre-training to the transformer architecture, introducing the GPT-1 model in 2018. The chatbot ChatGPT, released in late 2022 (using GPT-3.5), was followed by many competitor chatbots using their own generative pre-trained transformers to generate text, such as Gemini, DeepSeek and Claude.\nGPTs are primarily used to generate text, but can be trained to generate other kinds of data. Multimodal GPTs can process or generate multiple types of data, such as text, images and audio. To improve performance on complex tasks, reasoning GPTs allocate more computation time analyzing the problem before generating an output.\n\n\n== Background ==\nDuring the 2010s, improved machine learning algorithms, more powerful computers, and an increase in the amount of digitized material allowed for an AI boom.\nSeparately, the concept of generative pre-training...",
+      "url": "https://en.wikipedia.org/wiki/Generative_pre-trained_transformer"
+    },
+    {
+      "citation_id": "wiki:61603971",
+      "source": "wikipedia",
+      "title": "Transformer (deep learning)",
+      "text": "In deep learning, the transformer is a family of artificial neural network architectures based on the multi-head attention mechanism, in which input data such as text, images, or audio is  converted to a sequence of numerical representations called tokens, and each token is converted into a vector through an embedding layer. At each layer, each token is then contextualized within the scope of the context window with other (unmasked) tokens via a parallel multi-head attention mechanism, allowing the signal for key tokens to be amplified and less important tokens to be diminished. Because self-attention alone is permutation-invariant, transformers inject positional information, typically through positional encodings or learned positional embeddings, so token order can affect the output.\nBecause transformers do not process tokens one at a time, their computations can be parallelized across sequence positions during training more readily than those of recurrent neural networks like long short-term memory (LSTM). Later variations have been widely adopted for training large language models (LLMs) on large (language) datasets.\n\nThe original version of the transformer architecture was proposed...",
+      "url": "https://en.wikipedia.org/wiki/Transformer_(deep_learning)"
+    },
+    {
+      "citation_id": "arxiv:2110.10780v3",
+      "source": "arxiv",
+      "title": "An Open Natural Language Processing Development Framework for EHR-based Clinical Research: A case demonstration using the National COVID Cohort Collaborative (N3C)",
+      "text": "An Open Natural Language Processing Development Framework for EHR-based Clinical Research: A case demonstration using the National COVID Cohort Collaborative (N3C). 2021-10-20. Sijia Liu, Andrew Wen, Liwei Wang, Huan He, Sunyang Fu, Robert Miller, Andrew Williams, Daniel Harris. While we pay attention to the latest advances in clinical natural language processing (NLP), we can notice some resistance in the clinical and translational research community to adopt NLP models due to limited transparency, interpretability, and usability. In this study, we proposed an open natural language processing development framework. We evaluated it through the implementation of NLP algorithms for the National COVID Cohort Collaborative (N3C). Based on the interests in information extraction from COVID-19 related clinical notes, our work includes 1) an open data annotation process using COVID-19 signs and symptoms as the use case, 2) a community-driven ruleset composing platform, and 3) a synthetic text data generation workflow to generate texts for information extraction tasks without involving human subjects. The corpora were derived from texts from three different institutions (Mayo Clinic, University of Kentucky, University of Minnesota). The gold standard annotations were tested with a single institution's (Mayo) ruleset. This resulted in performances of 0.876, 0.706, and 0.694 in F-scores for Mayo, Minnesota, and Kentucky test datasets, respectively. The study as a consortium effort of the N3C NLP subgroup demonstrates the feasibility of creating a federated NLP algorithm development and benchmarking platform to enhance multi-institution clinical NLP study and adoption. Although we use COVID-19 as a use case in this effort, our framework is general enough to be applied to other domains of interest in clinical NLP.",
+      "url": "https://arxiv.org/abs/2110.10780v3"
+    },
+    {
+      "citation_id": "arxiv:2306.06371v1",
+      "source": "arxiv",
+      "title": "A Comprehensive Review of State-of-The-Art Methods for Java Code Generation from Natural Language Text",
+      "text": "A Comprehensive Review of State-of-The-Art Methods for Java Code Generation from Natural Language Text. 2023-06-10. Jessica L\u00f3pez Espejel, Mahaman Sanoussi Yahaya Alassan, El Mehdi Chouham, Walid Dahhane, El Hassane Ettifouri. Java Code Generation consists in generating automatically Java code from a Natural Language Text. This NLP task helps in increasing programmers' productivity by providing them with immediate solutions to the simplest and most repetitive tasks. Code generation is a challenging task because of the hard syntactic rules and the necessity of a deep understanding of the semantic aspect of the programming language. Many works tried to tackle this task using either RNN-based, or Transformer-based models. The latter achieved remarkable advancement in the domain and they can be divided into three groups: (1) encoder-only models, (2) decoder-only models, and (3) encoder-decoder models. In this paper, we provide a comprehensive review of the evolution and progress of deep learning models in Java code generation task. We focus on the most important methods and present their merits and limitations, as well as the objective functions used by the community. In addition, we provide a detailed description of datasets and evaluation metrics used in the literature. Finally, we discuss results of different models on CONCODE dataset, then propose some future directions.",
+      "url": "https://arxiv.org/abs/2306.06371v1"
+    },
+    {
+      "citation_id": "arxiv:2006.16212v1",
+      "source": "arxiv",
+      "title": "Towards the Study of Morphological Processing of the Tangkhul Language",
+      "text": "Towards the Study of Morphological Processing of the Tangkhul Language. 2020-06-29. Mirinso Shadang, Navanath Saharia, Thoudam Doren Singh. There is no or little work on natural language processing of Tangkhul language. The current work is a humble beginning of morphological processing of this language using an unsupervised approach. We use a small corpus collected from different sources of text books, short stories and articles of other topics. Based on the experiments carried out, the morpheme identification task using morphessor gives reasonable and interesting output despite using a small corpus.",
+      "url": "https://arxiv.org/abs/2006.16212v1"
+    },
+    {
+      "citation_id": "arxiv:2103.14757v1",
+      "source": "arxiv",
+      "title": "An Automated Multiple-Choice Question Generation Using Natural Language Processing Techniques",
+      "text": "An Automated Multiple-Choice Question Generation Using Natural Language Processing Techniques. 2021-03-26. Chidinma A. Nwafor, Ikechukwu E. Onyenwe. Automatic multiple-choice question generation (MCQG) is a useful yet challenging task in Natural Language Processing (NLP). It is the task of automatic generation of correct and relevant questions from textual data. Despite its usefulness, manually creating sizeable, meaningful and relevant questions is a time-consuming and challenging task for teachers. In this paper, we present an NLP-based system for automatic MCQG for Computer-Based Testing Examination (CBTE).We used NLP technique to extract keywords that are important words in a given lesson material. To validate that the system is not perverse, five lesson materials were used to check the effectiveness and efficiency of the system. The manually extracted keywords by the teacher were compared to the auto-generated keywords and the result shows that the system was capable of extracting keywords from lesson materials in setting examinable questions. This outcome is presented in a user-friendly interface for easy accessibility.",
+      "url": "https://arxiv.org/abs/2103.14757v1"
+    },
+    {
+      "citation_id": "arxiv:2601.15305v1",
+      "source": "arxiv",
+      "title": "Gated Sparse Attention: Combining Computational Efficiency with Training Stability for Long-Context Language Models",
+      "text": "Gated Sparse Attention: Combining Computational Efficiency with Training Stability for Long-Context Language Models. 2026-01-12. Alfred Shen, Aaron Shen. The computational burden of attention in long-context language models has motivated two largely independent lines of work: sparse attention mechanisms that reduce complexity by attending to selected tokens, and gated attention variants that improve training sta-bility while mitigating the attention sink phenomenon. We observe that these approaches address complementary weaknesses and propose Gated Sparse Attention (GSA), an architecture that realizes the benefits of both. GSA incorporates a gated lightning indexer with sigmoid activations that produce bounded, interpretable selection scores, an adaptive sparsity controller that modulates the number of attended tokens based on local uncertainty, and dual gating at the value and output stages. We establish theoretical foundations for the approach, including complexity analysis, expressiveness results, and convergence guarantees. In experiments with 1.7B parameter models trained on 400B tokens, GSA matches the efficiency of sparse-only baselines (12-16x speedup at 128K context) while achieving the quality gains associated with gated attention: perplexity improves from 6.03 to 5.70, RULER scores at 128K context nearly double, and attention to the first token, a proxy for attention sinks, drops from 47% to under 4%. Training stability improves markedly, with loss spikes reduced by 98%.",
+      "url": "https://arxiv.org/abs/2601.15305v1"
+    },
+    {
+      "citation_id": "arxiv:2601.15305v1",
+      "source": "arxiv",
+      "title": "Gated Sparse Attention: Combining Computational Efficiency with Training Stability for Long-Context Language Models",
+      "text": "Gated Sparse Attention: Combining Computational Efficiency with Training Stability for Long-Context Language Models. 2026-01-12. Alfred Shen, Aaron Shen. The computational burden of attention in long-context language models has motivated two largely independent lines of work: sparse attention mechanisms that reduce complexity by attending to selected tokens, and gated attention variants that improve training sta-bility while mitigating the attention sink phenomenon. We observe that these approaches address complementary weaknesses and propose Gated Sparse Attention (GSA), an architecture that realizes the benefits of both. GSA incorporates a gated lightning indexer with sigmoid activations that produce bounded, interpretable selection scores, an adaptive sparsity controller that modulates the number of attended tokens based on local uncertainty, and dual gating at the value and output stages. We establish theoretical foundations for the approach, including complexity analysis, expressiveness results, and convergence guarantees. In experiments with 1.7B parameter models trained on 400B tokens, GSA matches the efficiency of sparse-only baselines (12-16x speedup at 128K context) while achieving the quality gains associated with gated attention: perplexity improves from 6.03 to 5.70, RULER scores at 128K context nearly double, and attention to the first token, a proxy for attention sinks, drops from 47% to under 4%. Training stability improves markedly, with loss spikes reduced by 98%.",
+      "url": "https://arxiv.org/abs/2601.15305v1"
+    },
+    {
+      "citation_id": "arxiv:2610.00223v1",
+      "source": "arxiv",
+      "title": "A Holistic Assessment of the Carbon Footprint of Noor, a Very Large Arabic Language Model",
+      "text": "A Holistic Assessment of the Carbon Footprint of Noor, a Very Large Arabic Language Model. 2026-09-22. Imad Lakim, Ebtesam Almazrouei, Ibrahim Abu Alhaol, Merouane Debbah, Julien Launay. As ever larger language models grow more ubiquitous, it is crucial to consider their environmental impact. Characterised by extreme size and resource use, recent generations of models have been criticised for their voracious appetite for compute, and thus significant carbon footprint. Although reporting of carbon impact has grown more common in machine learning papers, this reporting is usually limited to compute resources used strictly for training. In this work, we propose a holistic assessment of the footprint of an extreme-scale language model, Noor. Noor is an ongoing project aiming to develop the largest multi-task Arabic language models -- with up to 13B parameters -- leveraging zero-shot generalisation to enable a wide range of downstream tasks via natural language instructions. We assess the total carbon bill of the entire project: starting with data collection and storage costs, including research and development budgets, pretraining costs, future serving estimates, and other exogenous costs necessary for this international cooperation. Notably, we find that inference costs and exogenous factors can have a significant impact on total budget. Finally, we discuss pathways to reduce the carbon footprint of extreme-scale models.",
+      "url": "https://arxiv.org/abs/2610.00223v1"
+    },
+    {
+      "citation_id": "arxiv:2501.05032v2",
+      "source": "arxiv",
+      "title": "Enhancing Human-Like Responses in Large Language Models",
+      "text": "Enhancing Human-Like Responses in Large Language Models. 2025-01-09. Ethem Ya\u011f\u0131z \u00c7al\u0131k, Talha R\u00fczgar Akku\u015f. This paper explores the advancements in making large language models (LLMs) more human-like. We focus on techniques that enhance natural language understanding, conversational coherence, and emotional intelligence in AI systems. The study evaluates various approaches, including fine-tuning with diverse datasets, incorporating psychological principles, and designing models that better mimic human reasoning patterns. Our findings demonstrate that these enhancements not only improve user interactions but also open new possibilities for AI applications across different domains. Future work will address the ethical implications and potential biases introduced by these human-like attributes.",
+      "url": "https://arxiv.org/abs/2501.05032v2"
+    },
+    {
+      "citation_id": "arxiv:2405.11357v3",
+      "source": "arxiv",
+      "title": "Large Language Models Lack Understanding of Character Composition of Words",
+      "text": "Large Language Models Lack Understanding of Character Composition of Words. 2024-05-18. Andrew Shin, Kunitake Kaneko. Large language models (LLMs) have demonstrated remarkable performances on a wide range of natural language tasks. Yet, LLMs' successes have been largely restricted to tasks concerning words, sentences, or documents, and it remains questionable how much they understand the minimal units of text, namely characters. In this paper, we examine contemporary LLMs regarding their ability to understand character composition of words, and show that most of them fail to reliably carry out even the simple tasks that can be handled by humans with perfection. We analyze their behaviors with comparison to token level performances, and discuss the potential directions for future research.",
+      "url": "https://arxiv.org/abs/2405.11357v3"
+    },
+    {
+      "citation_id": "arxiv:2402.14679v2",
+      "source": "arxiv",
+      "title": "Is Self-knowledge and Action Consistent or Not: Investigating Large Language Model's Personality",
+      "text": "Is Self-knowledge and Action Consistent or Not: Investigating Large Language Model's Personality. 2024-02-22. Yiming Ai, Zhiwei He, Ziyin Zhang, Wenhong Zhu, Hongkun Hao, Kai Yu, Lingjun Chen, Rui Wang. In this study, we delve into the validity of conventional personality questionnaires in capturing the human-like personality traits of Large Language Models (LLMs). Our objective is to assess the congruence between the personality traits LLMs claim to possess and their demonstrated tendencies in real-world scenarios. By conducting an extensive examination of LLM outputs against observed human response patterns, we aim to understand the disjunction between self-knowledge and action in LLMs.",
+      "url": "https://arxiv.org/abs/2402.14679v2"
+    }
+  ],
+  "answer": {
+    "answer": "The following arXiv papers discuss sparse attention mechanisms: [arxiv:2601.15305v1], [arxiv:2512.07011v2], [arxiv:2502.18137v8], [arxiv:2411.09111v8], [arxiv:2002.00741v1] does not discuss sparse attention mechanisms, [arxiv:2306.06371v1] does not discuss sparse attention mechanisms, [arxiv:2006.16212v1] does not discuss sparse attention mechanisms, [arxiv:2103.14757v1] does not discuss sparse attention mechanisms, [arxiv:2601.15305v1] discusses sparse attention mechanisms, [arxiv:2610.00223v1] does not discuss sparse attention mechanisms, [arxiv:2501.05032v2] does not discuss sparse attention mechanisms, [arxiv:2405.11357v3] does not discuss sparse attention mechanisms, [arxiv:2402.14679v2] does not discuss sparse attention mechanisms.",
+    "refused": false,
+    "facts": [],
+    "inferences": [],
+    "unverified": [],
+    "citation_ids": [
+      "arxiv:2601.15305v1",
+      "arxiv:2512.07011v2",
+      "arxiv:2502.18137v8",
+      "arxiv:2411.09111v8",
+      "arxiv:2002.00741v1",
+      "arxiv:2306.06371v1",
+      "arxiv:2006.16212v1",
+      "arxiv:2103.14757v1",
+      "arxiv:2601.15305v1",
+      "arxiv:2610.00223v1",
+      "arxiv:2501.05032v2",
+      "arxiv:2405.11357v3",
+      "arxiv:2402.14679v2"
+    ],
+    "dropped_citation_ids": []
+  }
+}

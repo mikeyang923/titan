@@ -1,0 +1,27 @@
+[
+  {
+    "id": "R1",
+    "expect_tools": ["wikipedia"],
+    "question": "When was the Federal Reserve Act signed into law?"
+  },
+  {
+    "id": "R2",
+    "expect_tools": ["arxiv"],
+    "question": "What recent arXiv papers discuss sparse attention mechanisms?"
+  },
+  {
+    "id": "R3",
+    "expect_tools": ["fred"],
+    "question": "What is the latest US consumer price index level and how did it change over the past year?"
+  },
+  {
+    "id": "R4",
+    "expect_tools": [],
+    "question": "Which movie should I watch tonight?"
+  },
+  {
+    "id": "R5",
+    "expect_tools": ["arxiv", "fred"],
+    "question": "What is the latest effective federal funds rate, and what recent arXiv papers discuss the Taylor rule?"
+  }
+]

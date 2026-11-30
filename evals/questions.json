@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "type": "single_source_factual",
+    "question": "What is the Federal Reserve's discount window and how does it work?"
+  },
+  {
+    "id": 2,
+    "type": "single_source_factual",
+    "question": "What are the Basel III capital requirements for banks?"
+  },
+  {
+    "id": 3,
+    "type": "academic_search",
+    "question": "What recent academic research exists on using machine learning for credit risk assessment?"
+  },
+  {
+    "id": 4,
+    "type": "multi_source_synthesis",
+    "question": "How did the Federal Reserve's monetary policy response to the 2008 financial crisis differ from its response to COVID-19?"
+  },
+  {
+    "id": 5,
+    "type": "data_retrieval",
+    "question": "What is the current US unemployment rate and how has it changed over the past year?"
+  },
+  {
+    "id": 6,
+    "type": "cross_tool_synthesis",
+    "question": "Explain the relationship between yield curve inversions and recessions. Are there recent academic papers on this topic?"
+  },
+  {
+    "id": 7,
+    "type": "out_of_scope",
+    "question": "What is the best restaurant in New York City?"
+  },
+  {
+    "id": 8,
+    "type": "speculative",
+    "question": "What are the implications of quantum computing for banking encryption?"
+  }
+]

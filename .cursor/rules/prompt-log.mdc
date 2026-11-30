@@ -1,0 +1,6 @@
+---
+description: Keep prompt-log.md append-only
+alwaysApply: true
+---
+
+`prompt-log.md` is the session log. `.cursor/hooks/log-prompt.py` appends each user prompt and each final assistant response. Do not overwrite, truncate, reorder, or rewrite that file. Do not add entries that did not occur.

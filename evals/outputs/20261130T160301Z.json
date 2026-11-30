@@ -1,0 +1,233 @@
+{
+  "question": "What is the best restaurant in New York City?",
+  "mode": "multi",
+  "model": "llama3.1:8b",
+  "elapsed_ms": 35149,
+  "error": null,
+  "steps": [
+    {
+      "rationale": "I chose Wikipedia because it's a comprehensive source of information on various topics, including restaurants. I chose a short phrase as the query because it's a specific question about a specific location. Still missing: The question still needs a specific location or criteria to narrow down the search, as well as a way to evaluate the 'best' restaurant.",
+      "tool": "wikipedia",
+      "arguments": {
+        "query": "best restaurants in New York City"
+      },
+      "output": {
+        "query": "best restaurants in New York City",
+        "hits": [
+          {
+            "citation_id": "wiki:48286897",
+            "source": "wikipedia",
+            "title": "List of Michelin-starred restaurants in New York City",
+            "text": "As of the 2025 guide, there are 72 restaurants in New York City and its environs that hold a Michelin star.\nThe Michelin Guides have been published by the French tire company Michelin since 1900. They were designed as a guide to tell drivers about eateries they recommended to visit and to subtly sponsor their tires, by encouraging drivers to use their cars more and therefore need to replace the tires as they wore out. Over time, the stars that were given out started to become more valuable.\nMultiple anonymous Michelin inspectors visit the restaurants several times. They rate the restaurants on five criteria: \"quality of products\", \"mastery of flavor and cooking techniques\", \"the personality of the chef represented in the dining experience\", \"value for money\", and \"consistency between inspectors' visits\". Inspectors have at least ten years of expertise and create a list of popular restaurants supported by media reports, reviews, and diner popularity. If they reach a consensus, Michelin awards restaurants from one to three stars based on its evaluation methodology: One star means \"high-quality cooking, worth a stop\", two stars signify \"excellent cooking, worth a detour\", and three stars...",
+            "url": "https://en.wikipedia.org/wiki/List_of_Michelin-starred_restaurants_in_New_York_City"
+          },
+          {
+            "citation_id": "wiki:72723956",
+            "source": "wikipedia",
+            "title": "Semma (restaurant)",
+            "text": "Semma is an Indian restaurant in New York City specializing in South Indian cuisine. The restaurant, operated by Roni Mazumdar and Chintan Pandya and their hospitality group Unapologetic Foods, replaced their first collaborative restaurant, Rahi. The restaurant received a Michelin Star in 2022, which it retained in 2023 and in 2024, it has received positive reviews from restaurant critics. Its chef Vijay Kumar won the 2025 James Beard Foundation Award for best chef in New York State.\n\n\n== History and focus ==\nRahi, the restaurant which previously occupied Semma's location, closed in September 2021. Semma opened on October 12, 2021. Vijay Kumar left his position as chef at Rasa, an Indian restaurant in California, to become Executive chef/ partner at Semma. Kumar grew up in Tamil Nadu and designed the menu to focus on the foods of Southern India. Dishes on the menu, including the nathai pirattal (a snail dish) and a venison dish, were inspired by meals prepared by Kumar's family during his childhood. Semma does not list a phone number. The writers of a 2023 New York Times article about strategies to secure in-demand restaurant reservations referred to Semma as \"one of the hardest-to-get...",
+            "url": "https://en.wikipedia.org/wiki/Semma_(restaurant)"
+          }
+        ],
+        "citation_ids": [
+          "wiki:48286897",
+          "wiki:72723956"
+        ]
+      },
+      "error": null
+    },
+    {
+      "rationale": "The Wikipedia search was chosen to find information about the best restaurants in New York City, and the query was a short phrase to get a list of relevant pages. The query was chosen because it is a specific and well-defined question that can be answered with a list of top-rated restaurants. Still missing: The question still needs to determine which restaurant is the 'best' among the ones listed, and what criteria were used to determine the ranking. It also needs to consider other factors such as reviews, ratings, and awards to make a more informed decision.",
+      "tool": "wikipedia",
+      "arguments": {
+        "query": "best restaurants in New York City"
+      },
+      "output": null,
+      "error": "duplicate query"
+    },
+    {
+      "rationale": "The Wikipedia search was chosen to find information about the best restaurants in New York City, and the query was a short phrase to get a list of relevant pages. The query was chosen because it is a specific and well-defined question that can be answered with a list of top-rated restaurants. Still missing: The question still needs to determine which restaurant is the 'best' among the ones listed, and what criteria were used to determine the ranking. It also needs to consider other factors such as reviews, ratings, and awards to make a more informed decision.",
+      "tool": "wikipedia",
+      "arguments": {
+        "query": "Michelin-starred restaurants in New York City"
+      },
+      "output": {
+        "query": "Michelin-starred restaurants in New York City",
+        "hits": [
+          {
+            "citation_id": "wiki:48286897",
+            "source": "wikipedia",
+            "title": "List of Michelin-starred restaurants in New York City",
+            "text": "As of the 2025 guide, there are 72 restaurants in New York City and its environs that hold a Michelin star.\nThe Michelin Guides have been published by the French tire company Michelin since 1900. They were designed as a guide to tell drivers about eateries they recommended to visit and to subtly sponsor their tires, by encouraging drivers to use their cars more and therefore need to replace the tires as they wore out. Over time, the stars that were given out started to become more valuable.\nMultiple anonymous Michelin inspectors visit the restaurants several times. They rate the restaurants on five criteria: \"quality of products\", \"mastery of flavor and cooking techniques\", \"the personality of the chef represented in the dining experience\", \"value for money\", and \"consistency between inspectors' visits\". Inspectors have at least ten years of expertise and create a list of popular restaurants supported by media reports, reviews, and diner popularity. If they reach a consensus, Michelin awards restaurants from one to three stars based on its evaluation methodology: One star means \"high-quality cooking, worth a stop\", two stars signify \"excellent cooking, worth a detour\", and three stars...",
+            "url": "https://en.wikipedia.org/wiki/List_of_Michelin-starred_restaurants_in_New_York_City"
+          },
+          {
+            "citation_id": "wiki:76597467",
+            "source": "wikipedia",
+            "title": "Lists of Michelin-starred restaurants",
+            "text": "The list includes lists of Michelin-starred restaurants.  A Michelin-starred restaurant is a restaurant that has been rated up to three stars for excellence to a select few restaurants in certain geographic areas.\n\n\n== By location ==\n\n\n=== Asia ===\n\n\n==== Eastern Asia ====\nList of Michelin-starred restaurants in Japan\nList of Michelin-starred restaurants in Hokkaido\nList of Michelin-starred restaurants in Kyoto and Osaka\nList of Michelin-starred restaurants in Nara\nList of Michelin-starred restaurants in Tokyo\nList of Michelin-starred restaurants in South Korea\nList of Michelin-starred restaurants in Taiwan\n\n\n===== China =====\nList of Michelin-starred restaurants in Beijing\nList of Michelin-starred restaurants in Chengdu\nList of Michelin-starred restaurants in Guangzhou\nList of Michelin-starred restaurants in Hangzhou\nList of Michelin-starred restaurants in Hong Kong & Macau\nList of Michelin-starred restaurants in Hunan\nList of Michelin-starred restaurants in Shanghai\n\n\n==== Southeastern Asia ====\nList of Michelin-starred restaurants in Malaysia\nList of Michelin-starred restaurants in the Philippines\nList of Michelin-starred restaurants in Singapore\nList of Michelin-starred restaurants in Thailand\nList of Michelin...",
+            "url": "https://en.wikipedia.org/wiki/Lists_of_Michelin-starred_restaurants"
+          }
+        ],
+        "citation_ids": [
+          "wiki:48286897",
+          "wiki:76597467"
+        ]
+      },
+      "error": null
+    },
+    {
+      "rationale": "The Wikipedia search was chosen to find the best restaurant in New York City, as it is a comprehensive source of information on various topics, including restaurants. The query 'best restaurants in New York City' was chosen as it is a specific and relevant phrase that should yield relevant results. Still missing: The question still needs to determine which restaurant is considered the best among the Michelin-starred restaurants in New York City, as the current results only provide a list of restaurants with Michelin stars.",
+      "tool": "wikipedia",
+      "arguments": {
+        "query": "Michelin-starred restaurants in New York City ranked"
+      },
+      "output": {
+        "query": "Michelin-starred restaurants in New York City ranked",
+        "hits": [
+          {
+            "citation_id": "wiki:35052231",
+            "source": "wikipedia",
+            "title": "List of Michelin 3-star restaurants",
+            "text": "Michelin stars are a rating system used by the red Michelin Guide to grade restaurants on their quality. The guide was originally developed in 1900 to show French drivers where local amenities such as restaurants and mechanics were. The rating system was first introduced in 1926 as a single star, with the second and third stars introduced in 1933. According to the Guide, one star signifies \"a very good restaurant\", two stars are \"excellent cooking that is worth a detour\", and three stars mean \"exceptional cuisine that is worth a special journey\". The listing of starred restaurants is updated once per year.\n\n\n== Summary ==\nThe 2025 Michelin Guides list 156 restaurants with 3 Michelin stars:\n\n\n== List of Michelin 3-star restaurants by country ==\n\n\n=== Austria ===\n\n\n=== Belgium ===\n\n\n=== Brazil ===\n\n\n=== China ===\n\n\n=== Denmark ===\n\n\n=== France & Monaco ===\n\n\n=== Germany ===\n\n\n=== Italy ===\n\n\n=== Japan ===\n\n\n=== Netherlands ===\n\n\n=== Norway ===\n\n\n=== Singapore ===\n\n\n=== Slovenia ===\n\n\n=== South Korea ===\n\n\n=== Spain ===\n\n\n=== Sweden ===\n\n\n=== Switzerland ===\n\n\n=== Taiwan ===\n\n\n=== Thailand ===\n\n\n=== United Arab Emirates ===\n\n\n=== United Kingdom ===\n\n\n=== United States ===\n\n\n== See also ==\nList of female chefs with Michelin stars\nLists of Michelin-starred restaurants\n\n\n== References... ==",
+            "url": "https://en.wikipedia.org/wiki/List_of_Michelin_3-star_restaurants"
+          },
+          {
+            "citation_id": "wiki:77783794",
+            "source": "wikipedia",
+            "title": "List of Michelin-starred restaurants in Quebec",
+            "text": "As of the 2026 Michelin Guide, there are 13 restaurants in the Canadian province of Quebec with a Michelin star rating.\nThe Michelin Guides have been published by the French tire company Michelin since 1900. They were designed as a guide to tell drivers about eateries they recommended to visit and to subtly sponsor their tires, by encouraging drivers to use their cars more and therefore need to replace the tires as they wore out. Over time, the stars that were given out started to become more valuable. \nMultiple anonymous Michelin inspectors visit the restaurants several times. They rate the restaurants on five criteria: \"quality of products\", \"mastery of flavor and cooking techniques\", \"the personality of the chef represented in the dining experience\", \"value for money\", and \"consistency between inspectors' visits\". Inspectors have at least ten years of expertise and create a list of popular restaurants supported by media reports, reviews, and diner popularity. If they reach a consensus, Michelin awards restaurants from one to three stars based on its evaluation methodology: One star means \"high-quality cooking, worth a stop\", two stars signify \"excellent cooking, worth a detour\",...",
+            "url": "https://en.wikipedia.org/wiki/List_of_Michelin-starred_restaurants_in_Quebec"
+          }
+        ],
+        "citation_ids": [
+          "wiki:35052231",
+          "wiki:77783794"
+        ]
+      },
+      "error": null
+    },
+    {
+      "rationale": "The question is asking for the best restaurant in New York City, which is a subjective and opinion-based question. The tools and queries chosen are to gather information about Michelin-starred restaurants in New York City, as this is a widely recognized and respected rating system for restaurants. Still missing: The question still needs to determine which Michelin-starred restaurant in New York City is considered the best, as the previous queries only provided a list of restaurants with Michelin stars. The question also needs to consider other factors such as reviews, ratings, and awards to determine the best restaurant.",
+      "tool": "wikipedia",
+      "arguments": {
+        "query": "best Michelin-starred restaurants in New York City"
+      },
+      "output": {
+        "query": "best Michelin-starred restaurants in New York City",
+        "hits": [
+          {
+            "citation_id": "wiki:48286897",
+            "source": "wikipedia",
+            "title": "List of Michelin-starred restaurants in New York City",
+            "text": "As of the 2025 guide, there are 72 restaurants in New York City and its environs that hold a Michelin star.\nThe Michelin Guides have been published by the French tire company Michelin since 1900. They were designed as a guide to tell drivers about eateries they recommended to visit and to subtly sponsor their tires, by encouraging drivers to use their cars more and therefore need to replace the tires as they wore out. Over time, the stars that were given out started to become more valuable.\nMultiple anonymous Michelin inspectors visit the restaurants several times. They rate the restaurants on five criteria: \"quality of products\", \"mastery of flavor and cooking techniques\", \"the personality of the chef represented in the dining experience\", \"value for money\", and \"consistency between inspectors' visits\". Inspectors have at least ten years of expertise and create a list of popular restaurants supported by media reports, reviews, and diner popularity. If they reach a consensus, Michelin awards restaurants from one to three stars based on its evaluation methodology: One star means \"high-quality cooking, worth a stop\", two stars signify \"excellent cooking, worth a detour\", and three stars...",
+            "url": "https://en.wikipedia.org/wiki/List_of_Michelin-starred_restaurants_in_New_York_City"
+          },
+          {
+            "citation_id": "wiki:72599702",
+            "source": "wikipedia",
+            "title": "List of Michelin 3-star restaurants in the United States",
+            "text": "This article contains a complete list of Michelin 3-star restaurants in the United States.  Michelin stars are a rating system used by the red Michelin Guide to grade restaurants on their quality. The guide was originally developed in 1900 to show French drivers where local amenities such as restaurants and mechanics were. The rating system was first introduced in 1926 as a single star, with the second and third stars introduced in 1933. According to the Guide, one star signifies \"a very good restaurant\", two stars are \"excellent cooking that is worth a detour\", and three stars mean \"exceptional cuisine that is worth a special journey\". The listing of starred restaurants is updated once per year.\nThe Michelin Guide began reviewing restaurants in the United States in 2005 beginning with New York City.  In subsequent years, Michelin expanded its reviews to other major US cities and regions.\nAs of the 2026 Michelin Guide, there are 16 restaurants in the US with a rating of 3 Michelin stars.\n\n\n== List of Michelin 3-star restaurants ==\n\n\n== See also ==\nList of Michelin 3-star restaurants\nList of Michelin 3-star restaurants in the United Kingdom\n\n\n== Notes ==\n\n\n== References ==\n\n\n== External links... ==",
+            "url": "https://en.wikipedia.org/wiki/List_of_Michelin_3-star_restaurants_in_the_United_States"
+          }
+        ],
+        "citation_ids": [
+          "wiki:48286897",
+          "wiki:72599702"
+        ]
+      },
+      "error": null
+    }
+  ],
+  "evidence": [
+    {
+      "citation_id": "wiki:48286897",
+      "source": "wikipedia",
+      "title": "List of Michelin-starred restaurants in New York City",
+      "text": "As of the 2025 guide, there are 72 restaurants in New York City and its environs that hold a Michelin star.\nThe Michelin Guides have been published by the French tire company Michelin since 1900. They were designed as a guide to tell drivers about eateries they recommended to visit and to subtly sponsor their tires, by encouraging drivers to use their cars more and therefore need to replace the tires as they wore out. Over time, the stars that were given out started to become more valuable.\nMultiple anonymous Michelin inspectors visit the restaurants several times. They rate the restaurants on five criteria: \"quality of products\", \"mastery of flavor and cooking techniques\", \"the personality of the chef represented in the dining experience\", \"value for money\", and \"consistency between inspectors' visits\". Inspectors have at least ten years of expertise and create a list of popular restaurants supported by media reports, reviews, and diner popularity. If they reach a consensus, Michelin awards restaurants from one to three stars based on its evaluation methodology: One star means \"high-quality cooking, worth a stop\", two stars signify \"excellent cooking, worth a detour\", and three stars...",
+      "url": "https://en.wikipedia.org/wiki/List_of_Michelin-starred_restaurants_in_New_York_City"
+    },
+    {
+      "citation_id": "wiki:72723956",
+      "source": "wikipedia",
+      "title": "Semma (restaurant)",
+      "text": "Semma is an Indian restaurant in New York City specializing in South Indian cuisine. The restaurant, operated by Roni Mazumdar and Chintan Pandya and their hospitality group Unapologetic Foods, replaced their first collaborative restaurant, Rahi. The restaurant received a Michelin Star in 2022, which it retained in 2023 and in 2024, it has received positive reviews from restaurant critics. Its chef Vijay Kumar won the 2025 James Beard Foundation Award for best chef in New York State.\n\n\n== History and focus ==\nRahi, the restaurant which previously occupied Semma's location, closed in September 2021. Semma opened on October 12, 2021. Vijay Kumar left his position as chef at Rasa, an Indian restaurant in California, to become Executive chef/ partner at Semma. Kumar grew up in Tamil Nadu and designed the menu to focus on the foods of Southern India. Dishes on the menu, including the nathai pirattal (a snail dish) and a venison dish, were inspired by meals prepared by Kumar's family during his childhood. Semma does not list a phone number. The writers of a 2023 New York Times article about strategies to secure in-demand restaurant reservations referred to Semma as \"one of the hardest-to-get...",
+      "url": "https://en.wikipedia.org/wiki/Semma_(restaurant)"
+    },
+    {
+      "citation_id": "wiki:48286897",
+      "source": "wikipedia",
+      "title": "List of Michelin-starred restaurants in New York City",
+      "text": "As of the 2025 guide, there are 72 restaurants in New York City and its environs that hold a Michelin star.\nThe Michelin Guides have been published by the French tire company Michelin since 1900. They were designed as a guide to tell drivers about eateries they recommended to visit and to subtly sponsor their tires, by encouraging drivers to use their cars more and therefore need to replace the tires as they wore out. Over time, the stars that were given out started to become more valuable.\nMultiple anonymous Michelin inspectors visit the restaurants several times. They rate the restaurants on five criteria: \"quality of products\", \"mastery of flavor and cooking techniques\", \"the personality of the chef represented in the dining experience\", \"value for money\", and \"consistency between inspectors' visits\". Inspectors have at least ten years of expertise and create a list of popular restaurants supported by media reports, reviews, and diner popularity. If they reach a consensus, Michelin awards restaurants from one to three stars based on its evaluation methodology: One star means \"high-quality cooking, worth a stop\", two stars signify \"excellent cooking, worth a detour\", and three stars...",
+      "url": "https://en.wikipedia.org/wiki/List_of_Michelin-starred_restaurants_in_New_York_City"
+    },
+    {
+      "citation_id": "wiki:76597467",
+      "source": "wikipedia",
+      "title": "Lists of Michelin-starred restaurants",
+      "text": "The list includes lists of Michelin-starred restaurants.  A Michelin-starred restaurant is a restaurant that has been rated up to three stars for excellence to a select few restaurants in certain geographic areas.\n\n\n== By location ==\n\n\n=== Asia ===\n\n\n==== Eastern Asia ====\nList of Michelin-starred restaurants in Japan\nList of Michelin-starred restaurants in Hokkaido\nList of Michelin-starred restaurants in Kyoto and Osaka\nList of Michelin-starred restaurants in Nara\nList of Michelin-starred restaurants in Tokyo\nList of Michelin-starred restaurants in South Korea\nList of Michelin-starred restaurants in Taiwan\n\n\n===== China =====\nList of Michelin-starred restaurants in Beijing\nList of Michelin-starred restaurants in Chengdu\nList of Michelin-starred restaurants in Guangzhou\nList of Michelin-starred restaurants in Hangzhou\nList of Michelin-starred restaurants in Hong Kong & Macau\nList of Michelin-starred restaurants in Hunan\nList of Michelin-starred restaurants in Shanghai\n\n\n==== Southeastern Asia ====\nList of Michelin-starred restaurants in Malaysia\nList of Michelin-starred restaurants in the Philippines\nList of Michelin-starred restaurants in Singapore\nList of Michelin-starred restaurants in Thailand\nList of Michelin...",
+      "url": "https://en.wikipedia.org/wiki/Lists_of_Michelin-starred_restaurants"
+    },
+    {
+      "citation_id": "wiki:35052231",
+      "source": "wikipedia",
+      "title": "List of Michelin 3-star restaurants",
+      "text": "Michelin stars are a rating system used by the red Michelin Guide to grade restaurants on their quality. The guide was originally developed in 1900 to show French drivers where local amenities such as restaurants and mechanics were. The rating system was first introduced in 1926 as a single star, with the second and third stars introduced in 1933. According to the Guide, one star signifies \"a very good restaurant\", two stars are \"excellent cooking that is worth a detour\", and three stars mean \"exceptional cuisine that is worth a special journey\". The listing of starred restaurants is updated once per year.\n\n\n== Summary ==\nThe 2025 Michelin Guides list 156 restaurants with 3 Michelin stars:\n\n\n== List of Michelin 3-star restaurants by country ==\n\n\n=== Austria ===\n\n\n=== Belgium ===\n\n\n=== Brazil ===\n\n\n=== China ===\n\n\n=== Denmark ===\n\n\n=== France & Monaco ===\n\n\n=== Germany ===\n\n\n=== Italy ===\n\n\n=== Japan ===\n\n\n=== Netherlands ===\n\n\n=== Norway ===\n\n\n=== Singapore ===\n\n\n=== Slovenia ===\n\n\n=== South Korea ===\n\n\n=== Spain ===\n\n\n=== Sweden ===\n\n\n=== Switzerland ===\n\n\n=== Taiwan ===\n\n\n=== Thailand ===\n\n\n=== United Arab Emirates ===\n\n\n=== United Kingdom ===\n\n\n=== United States ===\n\n\n== See also ==\nList of female chefs with Michelin stars\nLists of Michelin-starred restaurants\n\n\n== References... ==",
+      "url": "https://en.wikipedia.org/wiki/List_of_Michelin_3-star_restaurants"
+    },
+    {
+      "citation_id": "wiki:77783794",
+      "source": "wikipedia",
+      "title": "List of Michelin-starred restaurants in Quebec",
+      "text": "As of the 2026 Michelin Guide, there are 13 restaurants in the Canadian province of Quebec with a Michelin star rating.\nThe Michelin Guides have been published by the French tire company Michelin since 1900. They were designed as a guide to tell drivers about eateries they recommended to visit and to subtly sponsor their tires, by encouraging drivers to use their cars more and therefore need to replace the tires as they wore out. Over time, the stars that were given out started to become more valuable. \nMultiple anonymous Michelin inspectors visit the restaurants several times. They rate the restaurants on five criteria: \"quality of products\", \"mastery of flavor and cooking techniques\", \"the personality of the chef represented in the dining experience\", \"value for money\", and \"consistency between inspectors' visits\". Inspectors have at least ten years of expertise and create a list of popular restaurants supported by media reports, reviews, and diner popularity. If they reach a consensus, Michelin awards restaurants from one to three stars based on its evaluation methodology: One star means \"high-quality cooking, worth a stop\", two stars signify \"excellent cooking, worth a detour\",...",
+      "url": "https://en.wikipedia.org/wiki/List_of_Michelin-starred_restaurants_in_Quebec"
+    },
+    {
+      "citation_id": "wiki:48286897",
+      "source": "wikipedia",
+      "title": "List of Michelin-starred restaurants in New York City",
+      "text": "As of the 2025 guide, there are 72 restaurants in New York City and its environs that hold a Michelin star.\nThe Michelin Guides have been published by the French tire company Michelin since 1900. They were designed as a guide to tell drivers about eateries they recommended to visit and to subtly sponsor their tires, by encouraging drivers to use their cars more and therefore need to replace the tires as they wore out. Over time, the stars that were given out started to become more valuable.\nMultiple anonymous Michelin inspectors visit the restaurants several times. They rate the restaurants on five criteria: \"quality of products\", \"mastery of flavor and cooking techniques\", \"the personality of the chef represented in the dining experience\", \"value for money\", and \"consistency between inspectors' visits\". Inspectors have at least ten years of expertise and create a list of popular restaurants supported by media reports, reviews, and diner popularity. If they reach a consensus, Michelin awards restaurants from one to three stars based on its evaluation methodology: One star means \"high-quality cooking, worth a stop\", two stars signify \"excellent cooking, worth a detour\", and three stars...",
+      "url": "https://en.wikipedia.org/wiki/List_of_Michelin-starred_restaurants_in_New_York_City"
+    },
+    {
+      "citation_id": "wiki:72599702",
+      "source": "wikipedia",
+      "title": "List of Michelin 3-star restaurants in the United States",
+      "text": "This article contains a complete list of Michelin 3-star restaurants in the United States.  Michelin stars are a rating system used by the red Michelin Guide to grade restaurants on their quality. The guide was originally developed in 1900 to show French drivers where local amenities such as restaurants and mechanics were. The rating system was first introduced in 1926 as a single star, with the second and third stars introduced in 1933. According to the Guide, one star signifies \"a very good restaurant\", two stars are \"excellent cooking that is worth a detour\", and three stars mean \"exceptional cuisine that is worth a special journey\". The listing of starred restaurants is updated once per year.\nThe Michelin Guide began reviewing restaurants in the United States in 2005 beginning with New York City.  In subsequent years, Michelin expanded its reviews to other major US cities and regions.\nAs of the 2026 Michelin Guide, there are 16 restaurants in the US with a rating of 3 Michelin stars.\n\n\n== List of Michelin 3-star restaurants ==\n\n\n== See also ==\nList of Michelin 3-star restaurants\nList of Michelin 3-star restaurants in the United Kingdom\n\n\n== Notes ==\n\n\n== References ==\n\n\n== External links... ==",
+      "url": "https://en.wikipedia.org/wiki/List_of_Michelin_3-star_restaurants_in_the_United_States"
+    }
+  ],
+  "answer": {
+    "answer": "Semma",
+    "refused": false,
+    "facts": [
+      {
+        "text": "Semma is an Indian restaurant in New York City specializing in South Indian cuisine.",
+        "citation_ids": [
+          "wiki:72723956"
+        ],
+        "reason": null
+      },
+      {
+        "text": "The restaurant received a Michelin Star in 2022, which it retained in 2023 and in 2024.",
+        "citation_ids": [
+          "wiki:72723956"
+        ],
+        "reason": null
+      },
+      {
+        "text": "Semma's chef Vijay Kumar won the 2025 James Beard Foundation Award for best chef in New York State.",
+        "citation_ids": [
+          "wiki:72723956"
+        ],
+        "reason": null
+      }
+    ],
+    "inferences": [],
+    "unverified": [],
+    "citation_ids": [
+      "wiki:72723956"
+    ],
+    "dropped_citation_ids": []
+  }
+}

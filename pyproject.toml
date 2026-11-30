@@ -1,0 +1,18 @@
+[project]
+name = "titan-research-agent"
+version = "0.1.0"
+description = "Local research agent with Wikipedia, arXiv, and FRED tools."
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+include = ["research_agent*"]
