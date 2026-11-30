@@ -3,14 +3,16 @@
     "id": 4,
     "question": "How did the Federal Reserve's monetary policy response to the 2008 financial crisis differ from its response to COVID-19?",
     "multi": {
-      "trace": "evals/outputs/20261130T163715Z.json",
+      "trace": "evals/outputs/20261130T165728Z.json",
       "tools": [
         "wikipedia",
         "arxiv"
       ],
       "rounds": [
         [
-          "wikipedia",
+          "wikipedia"
+        ],
+        [
           "arxiv"
         ],
         [
@@ -23,47 +25,47 @@
         ]
       ],
       "evidence_ids": [
+        "wiki:19380102",
         "wiki:10819",
-        "wiki:55742",
         "arxiv:2305.12318v1",
         "arxiv:2508.04830v1",
-        "wiki:7235622"
+        "arxiv:2312.16707v1",
+        "wiki:15513110"
       ],
-      "answer": "The Federal Reserve implemented quantitative easing (QE) programs, liquidity facilities, and forward guidance operations from 2007 to 2018 in response to the Global Financial Crisis. The QE operations positively affected U.S. real GDP but did not significantly impact U.S. inflation. The Federal Reserve's communication strategies during the COVID-19 pandemic were more reactive to the crisis than to previous crises. The Fed's communication during the COVID-19 crisis focused on financial stability, market volatility, social welfare, and unconventional monetary policy (UMP). Quantitative easing is a novel form of monetary policy that began in Japan and came into wide application in the US following the 2008 financial crisis. Inference: The Federal Reserve's monetary policy response to the 2008 financial crisis was more proactive than its response to COVID-19. The Fed's use of quantitative easing in response to the 2008 financial crisis was a key factor in its monetary policy response.",
+      "answer": "The Federal Reserve provided a 'blank cheque' for banks during the 2008 financial crisis, instead of providing liquidity and taking over. The Fed did not shut down or clean up most troubled banks during the 2008 financial crisis. The Federal Reserve's response to the 2008 financial crisis involved invoking emergency authority under the Federal Reserve Act of 1913 to authorize new broad-based programs and financial assistance to individual institutions. The Federal Reserve's response to the COVID-19 pandemic involved a more reactive approach, with a focus on financial stability, market volatility, social welfare, and unconventional monetary policy. The Federal Reserve's communication during the COVID-19 pandemic was characterized by notable contextual uncertainty, with a focus on financial stability, market volatility, social welfare, and unconventional monetary policy. Inference: The Federal Reserve's response to the 2008 financial crisis was more proactive than its response to the COVID-19 pandemic. The Federal Reserve's communication during the COVID-19 pandemic was more reactive than its communication during previous periods of economic stress.",
       "refused": false,
       "error": null
     },
     "single": {
-      "trace": "evals/outputs/20261130T163826Z.json",
+      "trace": "evals/outputs/20261130T165738Z.json",
       "tools": [
-        "wikipedia",
-        "arxiv"
+        "wikipedia"
       ],
       "rounds": [
         [
-          "wikipedia",
-          "arxiv"
+          "wikipedia"
         ]
       ],
       "evidence_ids": [
-        "wiki:10819",
-        "wiki:55742",
-        "arxiv:2305.12318v1",
-        "arxiv:2508.04830v1"
+        "wiki:19380102",
+        "wiki:10819"
       ],
-      "answer": "The Federal Reserve implemented quantitative easing (QE) programs, liquidity facilities, and forward guidance operations from 2007 to 2018 in response to the Global Financial Crisis. The QE operations positively affected U.S. real GDP but did not significantly impact U.S. inflation. The Federal Reserve's communication strategies during the COVID-19 pandemic focused on financial stability, market volatility, social welfare, and unconventional monetary policy (UMP). The Fed's communication during the COVID-19 crisis was more reactive than its responses during previous crises. The Federal Reserve's response to the COVID-19 pandemic was characterized by notable contextual uncertainty. Inference: The Federal Reserve's monetary policy response to the 2008 financial crisis was more proactive than its response to COVID-19. The Federal Reserve's communication strategies have adapted over time, with a greater focus on unconventional monetary policy (UMP) since the Global Financial Crisis.",
+      "answer": "The Federal Reserve provided a 'blank cheque' for banks in 2008. The Federal Reserve did not shut down or clean up most troubled banks in 2008. The Federal Reserve did not force out bank management or officials responsible for taking bad risks in 2008. The Federal Reserve's response to the 2008 financial crisis included invoking emergency authority under the Federal Reserve Act of 1913. Loans outstanding for emergency programs peaked at more than $1 trillion in late 2008. Inference: The Federal Reserve's response to COVID-19 did not involve providing a 'blank cheque' for banks. The Federal Reserve's response to COVID-19 may have involved taking steps to address troubled banks or bank officials.",
       "refused": false,
       "error": null
     },
     "multi_evidence_added_after_first_round": [
-      "wiki:7235622"
+      "arxiv:2305.12318v1",
+      "arxiv:2508.04830v1",
+      "arxiv:2312.16707v1",
+      "wiki:15513110"
     ]
   },
   {
     "id": 6,
     "question": "Explain the relationship between yield curve inversions and recessions. Are there recent academic papers on this topic?",
     "multi": {
-      "trace": "evals/outputs/20261130T163744Z.json",
+      "trace": "evals/outputs/20261130T165809Z.json",
       "tools": [
         "wikipedia",
         "arxiv"
@@ -74,21 +76,24 @@
           "arxiv"
         ],
         [
-          "wikipedia",
-          "arxiv"
+          "wikipedia"
+        ],
+        [
+          "wikipedia"
         ]
       ],
       "evidence_ids": [
         "wiki:547742",
         "wiki:4017931",
-        "arxiv:2501.06575v1"
+        "arxiv:2501.06575v1",
+        "wiki:31741"
       ],
-      "answer": "A sustained yield curve inversion has historically preceded U.S. recessions. An inverted yield curve is an unusual phenomenon where short-term debt instruments have a greater yield than longer-term bonds. The Federal Open Market Committee of the Federal Reserve causes the inverted yield curve by raising the Federal funds rate above the longer-term 10 and 30-year US Treasuries. The yield curve inversion mechanism shows that economic cycles are very sensitive to decreasing profitability of banks. There is no evidence that restoring bank profits will ensure a strong recovery. Inference: The inverted yield curve is a warning sign of an impending recession. The Federal Reserve's actions can cause the inverted yield curve, which can lead to a recession.",
+      "answer": "A sustained inversion has historically preceded U.S. recessions. An inverted yield curve is an unusual phenomenon where short-term debt instruments have a greater yield than longer-term bonds. The Federal Open Market Committee of the Federal Reserve sets the Federal funds rate, and when they raise it above the longer-term 10 and 30-year US Treasuries, it causes the inverted yield curve, leading to inflation and demand decrease, job market cooling, and unemployment rise. The unemployment rate is the number of people who are unemployed as a percentage of the labour force during the reference period. Unemployment can be influenced by a recession, among other factors. Inference: The relationship between yield curve inversions and recessions is that a sustained inversion has historically preceded U.S. recessions. The yield curve inversion mechanism shows that economic cycles are sensitive to decreasing profitability of banks.",
       "refused": false,
       "error": null
     },
     "single": {
-      "trace": "evals/outputs/20261130T163839Z.json",
+      "trace": "evals/outputs/20261130T165821Z.json",
       "tools": [
         "wikipedia",
         "arxiv"
@@ -104,10 +109,12 @@
         "wiki:4017931",
         "arxiv:2501.06575v1"
       ],
-      "answer": "A sustained yield curve inversion has historically preceded U.S. recessions. An inverted yield curve is an unusual phenomenon where short-term debt instruments have a greater yield than longer-term bonds. The Federal Open Market Committee of the Federal Reserve causes the inverted yield curve by raising the Federal funds rate above the longer-term 10 and 30-year US Treasuries. The yield curve inversion mechanism shows that economic cycles are very sensitive to decreasing profitability of banks. There is no evidence that restoring bank profits will ensure a strong recovery. Inference: The inverted yield curve is a warning sign of an impending recession. The Federal Reserve's actions can cause the inverted yield curve, which can lead to a recession.",
+      "answer": "A sustained inversion has historically preceded U.S. recessions. An inverted yield curve is an unusual phenomenon where short-term debt instruments have a greater yield than longer-term bonds. The Federal Open Market Committee of the Federal Reserve causes the inverted yield curve by raising the Federal funds rate above the longer-term 10 and 30-year US Treasuries. The yield curve inversion mechanism shows us that economic cycles are very sensitive to decreasing profitability of banks. There is no evidence that restoring their profits will ensure a strong recovery. Inference: The inverted yield curve is a sign of an impending recession. The Federal Reserve's actions can cause the inverted yield curve.",
       "refused": false,
       "error": null
     },
-    "multi_evidence_added_after_first_round": []
+    "multi_evidence_added_after_first_round": [
+      "wiki:31741"
+    ]
   }
 ]

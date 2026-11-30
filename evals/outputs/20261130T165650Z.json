@@ -1,0 +1,333 @@
+{
+  "question": "What recent academic research exists on using machine learning for credit risk assessment?",
+  "mode": "multi",
+  "model": "llama3.1:8b",
+  "elapsed_ms": 47831,
+  "error": null,
+  "steps": [
+    {
+      "rationale": "I will use arXiv to search for recent papers on machine learning for credit risk assessment because it is a specialized database for academic papers, and I will use the keyword phrase 'machine learning credit risk' to find relevant results. Still missing: methodologies",
+      "tool": "arxiv",
+      "arguments": {
+        "query": "ti:\"machine learning credit risk\" recent"
+      },
+      "output": {
+        "query": "ti:\"machine learning credit risk\" recent",
+        "search_query": "all:machine AND all:learning AND all:credit AND all:risk AND submittedDate:[20211130 TO 20261130]",
+        "papers": [
+          {
+            "id": "2303.05427v1",
+            "title": "The Impact of Feature Selection and Transformation on Machine Learning Methods in Determining the Credit Scoring",
+            "summary": "Banks utilize credit scoring as an important indicator of financial strength and eligibility for credit. Scoring models aim to assign statistical odds or probabilities for predicting if there is a risk of nonpayment in relation to many other factors which may be involved in. This paper aims to illustrate the beneficial use of the eight machine learning (ML) methods (Support Vector Machine, Gaussian Naive Bayes, Decision Trees, Random Forest, XGBoost, K-Nearest Neighbors, Multi-layer Perceptron Neural Networks) and Logistic Regression in finding the default risk as well as the features contributing to it. An extensive comparison is made in three aspects: (i) which ML models with and without its own wrapper feature selection performs the best; (ii) how feature selection combined with appropriate data scaling method influences the performance; (iii) which of the most successful combination (algorithm, feature selection, and scaling) delivers the best validation indicators such as accuracy rate, Type I and II errors and AUC. An open-access credit scoring default risk data sets on German and Australian cases are taken into account, for which we determine the best method, scaling, and features contributing to default risk best and compare our findings with the literature ones in related. We illustrate the positive contribution of the selection method and scaling on the performance indicators compared to the existing literature.",
+            "published": "2023-03-09",
+            "authors": [
+              "Oguz Koc",
+              "Omur Ugur",
+              "A. Sevtap Kestel"
+            ],
+            "url": "https://arxiv.org/abs/2303.05427v1"
+          },
+          {
+            "id": "2410.02846v3",
+            "title": "A Spatio-Temporal Machine Learning Model for Mortgage Credit Risk: Default Probabilities and Loan Portfolios",
+            "summary": "We introduce a novel machine learning model for credit risk by combining tree-boosting with a latent spatio-temporal Gaussian process model accounting for frailty correlation. This allows for modeling non-linearities and interactions among predictor variables in a flexible data-driven manner and for accounting for spatio-temporal variation that is not explained by observable predictor variables. We also show how estimation and prediction can be done in a computationally efficient manner. In an application to a large U.S. mortgage credit risk data set, we find that both predictive default probabilities for individual loans and predictive loan portfolio loss distributions obtained with our novel approach are more accurate compared to conventional independent linear hazard models and also linear spatio-temporal models. Using interpretability tools for machine learning models, we find that the likely reasons for this outperformance are strong interaction and non-linear effects in the predictor variables and the presence of spatio-temporal frailty effects.",
+            "published": "2024-10-03",
+            "authors": [
+              "Pascal K\u00fcndig",
+              "Fabio Sigrist"
+            ],
+            "url": "https://arxiv.org/abs/2410.02846v3"
+          },
+          {
+            "id": "2407.12044v1",
+            "title": "Credit Risk Assessment Model for UAE Commercial Banks: A Machine Learning Approach",
+            "summary": "Credit ratings are becoming one of the primary references for financial institutions of the country to assess credit risk in order to accurately predict the likelihood of business failure of an individual or an enterprise. Financial institutions, therefore, depend on credit rating tools and services to help them predict the ability of creditors to meet financial persuasions. Conventional credit rating is broadly categorized into two classes namely: good credit and bad credit. This approach lacks adequate precision to perform credit risk analysis in practice. Related studies have shown that data-driven machine learning algorithms outperform many conventional statistical approaches in solving this type of problem, both in terms of accuracy and efficiency. The purpose of this paper is to construct and validate a credit risk assessment model using Linear Discriminant Analysis as a dimensionality reduction technique to discriminate good creditors from bad ones and identify the best classifier for credit assessment of commercial banks based on real-world data. This will help commercial banks to avoid monetary losses and prevent financial crisis",
+            "published": "2024-07-02",
+            "authors": [
+              "Aditya Saxena",
+              "Dr Parizad Dungore"
+            ],
+            "url": "https://arxiv.org/abs/2407.12044v1"
+          },
+          {
+            "id": "2511.10964v1",
+            "title": "How Data Quality Affects Machine Learning Models for Credit Risk Assessment",
+            "summary": "Machine Learning (ML) models are being increasingly employed for credit risk evaluation, with their effectiveness largely hinging on the quality of the input data. In this paper we investigate the impact of several data quality issues, including missing values, noisy attributes, outliers, and label errors, on the predictive accuracy of the machine learning model used in credit risk assessment. Utilizing an open-source dataset, we introduce controlled data corruption using the Pucktrick library to assess the robustness of 10 frequently used models like Random Forest, SVM, and Logistic Regression and so on. Our experiments show significant differences in model robustness based on the nature and severity of the data degradation. Moreover, the proposed methodology and accompanying tools offer practical support for practitioners seeking to enhance data pipeline robustness, and provide researchers with a flexible framework for further experimentation in data-centric AI contexts.",
+            "published": "2025-11-14",
+            "authors": [
+              "Andrea Maurino"
+            ],
+            "url": "https://arxiv.org/abs/2511.10964v1"
+          },
+          {
+            "id": "2209.09362v1",
+            "title": "Analyzing Machine Learning Models for Credit Scoring with Explainable AI and Optimizing Investment Decisions",
+            "summary": "This paper examines two different yet related questions related to explainable AI (XAI) practices. Machine learning (ML) is increasingly important in financial services, such as pre-approval, credit underwriting, investments, and various front-end and back-end activities. Machine Learning can automatically detect non-linearities and interactions in training data, facilitating faster and more accurate credit decisions. However, machine learning models are opaque and hard to explain, which are critical elements needed for establishing a reliable technology. The study compares various machine learning models, including single classifiers (logistic regression, decision trees, LDA, QDA), heterogeneous ensembles (AdaBoost, Random Forest), and sequential neural networks. The results indicate that ensemble classifiers and neural networks outperform. In addition, two advanced post-hoc model agnostic explainability techniques - LIME and SHAP are utilized to assess ML-based credit scoring models using the open-access datasets offered by US-based P2P Lending Platform, Lending Club. For this study, we are also using machine learning algorithms to develop new investment models and explore portfolio strategies that can maximize profitability while minimizing risk.",
+            "published": "2022-09-19",
+            "authors": [
+              "Swati Tyagi"
+            ],
+            "url": "https://arxiv.org/abs/2209.09362v1"
+          }
+        ],
+        "citation_ids": [
+          "arxiv:2303.05427v1",
+          "arxiv:2410.02846v3",
+          "arxiv:2407.12044v1",
+          "arxiv:2511.10964v1",
+          "arxiv:2209.09362v1"
+        ]
+      },
+      "error": null
+    },
+    {
+      "rationale": "I'm using arXiv because it's a repository of electronic preprints (known as e-prints) and contains a large collection of academic papers, including those on machine learning and credit risk assessment. I'm searching for recent papers because the question specifically asks for recent research. Still missing: the impact of machine learning on credit risk assessment in different industries or countries",
+      "tool": "wikipedia",
+      "arguments": {
+        "query": "machine learning credit risk assessment industry comparison"
+      },
+      "output": {
+        "query": "machine learning credit risk assessment industry comparison",
+        "hits": [
+          {
+            "citation_id": "wiki:49082762",
+            "source": "wikipedia",
+            "title": "List of datasets for machine-learning research",
+            "text": "These datasets are used in machine learning (ML) research and have been cited in peer-reviewed academic journals. Datasets are an integral part of the field of machine learning. Major advances in this field can result from advances in learning algorithms (such as deep learning), computer hardware, and, less intuitively, the availability of high-quality training datasets. High-quality labeled training datasets for supervised and semi-supervised machine-learning algorithms are usually difficult and expensive to produce because of the large amount of time needed to label the data. Although they do not need to be labeled, high-quality unlabeled datasets for unsupervised learning can also be difficult and costly to produce.\nMany organizations, including governments, publish and share their datasets, often using common metadata formats (such as Croissant). The datasets are classified, based on the licenses, into two groups: open data and non-open data.\nThe datasets from various governmental-bodies are presented in List of open government data sites. The datasets are ported on open data portals. They are made available for searching, depositing and accessing through interfaces like Open API...",
+            "url": "https://en.wikipedia.org/wiki/List_of_datasets_for_machine-learning_research"
+          },
+          {
+            "citation_id": "wiki:233488",
+            "source": "wikipedia",
+            "title": "Machine learning",
+            "text": "Machine learning (ML) is a process in the field of artificial intelligence where a computer system uses statistical algorithms, often neural networks, to encode underlying patterns from data and becomes able to generalize to unseen data, thus able to perform tasks without explicit programming or instructions.\nStatistics and mathematical optimisation methods compose the foundations of machine learning. Data mining is a related field of study, focusing on exploratory data analysis (EDA) through unsupervised learning.\nFrom a theoretical viewpoint, probably approximately correct learning provides a mathematical and statistical framework for describing machine learning. Most traditional machine learning and deep learning algorithms can be described as empirical risk minimisation under this framework.\nAdvances in the field of deep learning have allowed neural networks, a class of statistical algorithms, to surpass many previous machine learning approaches in performance. The resulting dominance of machine learning within the field of AI from the late 2000s and early 2010s onwards was such that the terms \"machine learning\" and \"artificial intelligence\" are now often used interchangeably, even...",
+            "url": "https://en.wikipedia.org/wiki/Machine_learning"
+          }
+        ],
+        "citation_ids": [
+          "wiki:49082762",
+          "wiki:233488"
+        ]
+      },
+      "error": null
+    },
+    {
+      "rationale": "The arXiv query is used to find recent academic research on machine learning for credit risk assessment, as it is a comprehensive database of electronic preprints (known as e-prints) covering fields such as physics, mathematics, computer science, and related disciplines. The query is specific to the topic of machine learning and credit risk, and the 'recent' keyword ensures that only the most up-to-date research is included. The Wikipedia query is used to provide context and background information on the industry comparison of machine learning and credit risk assessment, which is relevant to the topic but not directly related to the research question. Still missing: Optimization techniques",
+      "tool": "arxiv",
+      "arguments": {
+        "query": "ti:\"machine learning credit risk\" optimization techniques recent"
+      },
+      "output": {
+        "query": "ti:\"machine learning credit risk\" optimization techniques recent",
+        "search_query": "all:machine AND all:learning AND all:credit AND all:risk AND all:optimization AND all:techniques AND submittedDate:[20211130 TO 20261130]",
+        "papers": [
+          {
+            "id": "2209.09362v1",
+            "title": "Analyzing Machine Learning Models for Credit Scoring with Explainable AI and Optimizing Investment Decisions",
+            "summary": "This paper examines two different yet related questions related to explainable AI (XAI) practices. Machine learning (ML) is increasingly important in financial services, such as pre-approval, credit underwriting, investments, and various front-end and back-end activities. Machine Learning can automatically detect non-linearities and interactions in training data, facilitating faster and more accurate credit decisions. However, machine learning models are opaque and hard to explain, which are critical elements needed for establishing a reliable technology. The study compares various machine learning models, including single classifiers (logistic regression, decision trees, LDA, QDA), heterogeneous ensembles (AdaBoost, Random Forest), and sequential neural networks. The results indicate that ensemble classifiers and neural networks outperform. In addition, two advanced post-hoc model agnostic explainability techniques - LIME and SHAP are utilized to assess ML-based credit scoring models using the open-access datasets offered by US-based P2P Lending Platform, Lending Club. For this study, we are also using machine learning algorithms to develop new investment models and explore portfolio strategies that can maximize profitability while minimizing risk.",
+            "published": "2022-09-19",
+            "authors": [
+              "Swati Tyagi"
+            ],
+            "url": "https://arxiv.org/abs/2209.09362v1"
+          },
+          {
+            "id": "2506.19383v1",
+            "title": "Explainable Artificial Intelligence Credit Risk Assessment using Machine Learning",
+            "summary": "This paper presents an intelligent and transparent AI-driven system for Credit Risk Assessment using three state-of-the-art ensemble machine learning models combined with Explainable AI (XAI) techniques. The system leverages XGBoost, LightGBM, and Random Forest algorithms for predictive analysis of loan default risks, addressing the challenges of model interpretability using SHAP and LIME. Preprocessing steps include custom imputation, one-hot encoding, and standardization. Class imbalance is managed using SMOTE, and hyperparameter tuning is performed with GridSearchCV. The model is evaluated on multiple performance metrics including ROC-AUC, precision, recall, and F1-score. LightGBM emerges as the most business-optimal model with the highest accuracy and best trade off between approval and default rates. Furthermore, the system generates applicant-specific XAI visual reports and business impact summaries to ensure transparent decision-making.",
+            "published": "2025-06-24",
+            "authors": [
+              "Shreya",
+              "Harsh Pathak"
+            ],
+            "url": "https://arxiv.org/abs/2506.19383v1"
+          },
+          {
+            "id": "2403.03785v1",
+            "title": "A machine learning workflow to address credit default prediction",
+            "summary": "Due to the recent increase in interest in Financial Technology (FinTech), applications like credit default prediction (CDP) are gaining significant industrial and academic attention. In this regard, CDP plays a crucial role in assessing the creditworthiness of individuals and businesses, enabling lenders to make informed decisions regarding loan approvals and risk management. In this paper, we propose a workflow-based approach to improve CDP, which refers to the task of assessing the probability that a borrower will default on his or her credit obligations. The workflow consists of multiple steps, each designed to leverage the strengths of different techniques featured in machine learning pipelines and, thus best solve the CDP task. We employ a comprehensive and systematic approach starting with data preprocessing using Weight of Evidence encoding, a technique that ensures in a single-shot data scaling by removing outliers, handling missing values, and making data uniform for models working with different data types. Next, we train several families of learning models, introducing ensemble techniques to build more robust models and hyperparameter optimization via multi-objective genetic algorithms to consider both predictive accuracy and financial aspects. Our research aims at contributing to the FinTech industry in providing a tool to move toward more accurate and reliable credit risk assessment, benefiting both lenders and borrowers.",
+            "published": "2024-03-06",
+            "authors": [
+              "Rambod Rahmani",
+              "Marco Parola",
+              "Mario G. C. A. Cimino"
+            ],
+            "url": "https://arxiv.org/abs/2403.03785v1"
+          },
+          {
+            "id": "2402.17941v1",
+            "title": "Neural Networks for Portfolio-Level Risk Management: Portfolio Compression, Static Hedging, Counterparty Credit Risk Exposures and Impact on Capital Requirement",
+            "summary": "In this paper, we present an artificial neural network framework for portfolio compression of a large portfolio of European options with varying maturities (target portfolio) by a significantly smaller portfolio of European options with shorter or same maturity (compressed portfolio), which also represents a self-replicating static hedge portfolio of the target portfolio. For the proposed machine learning architecture, which is consummately interpretable by choice of design, we also define the algorithm to learn model parameters by providing a parameter initialisation technique and leveraging the optimisation methodology proposed in Lokeshwar and Jain (2024), which was initially introduced to price Bermudan options. We demonstrate the convergence of errors and the iterative evolution of neural network parameters over the course of optimization process, using selected target portfolio samples for illustration. We demonstrate through numerical examples that the Exposure distributions and Exposure profiles (Expected Exposure and Potential Future Exposure) of the target portfolio and compressed portfolio align closely across future risk horizons under risk-neutral and real-world scenarios. Additionally, we benchmark the target portfolio's Financial Greeks (Delta, Gamma, and Vega) against the compressed portfolio at future time horizons across different market scenarios generated by Monte-Carlo simulations. Finally, we compare the regulatory capital requirement under the standardised approach for counterparty credit risk of the target portfolio against the compressed portfolio and highlight that the capital requirement for the compact portfolio substantially reduces.",
+            "published": "2024-02-27",
+            "authors": [
+              "Vikranth Lokeshwar Dhandapani",
+              "Shashi Jain"
+            ],
+            "url": "https://arxiv.org/abs/2402.17941v1"
+          },
+          {
+            "id": "2403.10652v1",
+            "title": "Improving Fairness in Credit Lending Models using Subgroup Threshold Optimization",
+            "summary": "In an effort to improve the accuracy of credit lending decisions, many financial intuitions are now using predictions from machine learning models. While such predictions enjoy many advantages, recent research has shown that the predictions have the potential to be biased and unfair towards certain subgroups of the population. To combat this, several techniques have been introduced to help remove the bias and improve the overall fairness of the predictions. We introduce a new fairness technique, called \\textit{Subgroup Threshold Optimizer} (\\textit{STO}), that does not require any alternations to the input training data nor does it require any changes to the underlying machine learning algorithm, and thus can be used with any existing machine learning pipeline. STO works by optimizing the classification thresholds for individual subgroups in order to minimize the overall discrimination score between them. Our experiments on a real-world credit lending dataset show that STO can reduce gender discrimination by over 90\\%.",
+            "published": "2024-03-15",
+            "authors": [
+              "Cecilia Ying",
+              "Stephen Thomas"
+            ],
+            "url": "https://arxiv.org/abs/2403.10652v1"
+          }
+        ],
+        "citation_ids": [
+          "arxiv:2209.09362v1",
+          "arxiv:2506.19383v1",
+          "arxiv:2403.03785v1",
+          "arxiv:2402.17941v1",
+          "arxiv:2403.10652v1"
+        ]
+      },
+      "error": null
+    },
+    {
+      "rationale": "I'm using arXiv to find recent research on machine learning for credit risk assessment because it's a specific and technical topic that requires up-to-date information. Wikipedia is used to provide a general overview of the industry comparison, but arXiv is the primary source for academic research. Still missing: Optimization techniques for machine learning in credit risk assessment",
+      "tool": "arxiv",
+      "arguments": {
+        "query": "ti:\"machine learning credit risk\" optimization techniques recent"
+      },
+      "output": null,
+      "error": "duplicate query"
+    }
+  ],
+  "evidence": [
+    {
+      "citation_id": "arxiv:2303.05427v1",
+      "source": "arxiv",
+      "title": "The Impact of Feature Selection and Transformation on Machine Learning Methods in Determining the Credit Scoring",
+      "text": "The Impact of Feature Selection and Transformation on Machine Learning Methods in Determining the Credit Scoring. 2023-03-09. Oguz Koc, Omur Ugur, A. Sevtap Kestel. Banks utilize credit scoring as an important indicator of financial strength and eligibility for credit. Scoring models aim to assign statistical odds or probabilities for predicting if there is a risk of nonpayment in relation to many other factors which may be involved in. This paper aims to illustrate the beneficial use of the eight machine learning (ML) methods (Support Vector Machine, Gaussian Naive Bayes, Decision Trees, Random Forest, XGBoost, K-Nearest Neighbors, Multi-layer Perceptron Neural Networks) and Logistic Regression in finding the default risk as well as the features contributing to it. An extensive comparison is made in three aspects: (i) which ML models with and without its own wrapper feature selection performs the best; (ii) how feature selection combined with appropriate data scaling method influences the performance; (iii) which of the most successful combination (algorithm, feature selection, and scaling) delivers the best validation indicators such as accuracy rate, Type I and II errors and AUC. An open-access credit scoring default risk data sets on German and Australian cases are taken into account, for which we determine the best method, scaling, and features contributing to default risk best and compare our findings with the literature ones in related. We illustrate the positive contribution of the selection method and scaling on the performance indicators compared to the existing literature.",
+      "url": "https://arxiv.org/abs/2303.05427v1"
+    },
+    {
+      "citation_id": "arxiv:2410.02846v3",
+      "source": "arxiv",
+      "title": "A Spatio-Temporal Machine Learning Model for Mortgage Credit Risk: Default Probabilities and Loan Portfolios",
+      "text": "A Spatio-Temporal Machine Learning Model for Mortgage Credit Risk: Default Probabilities and Loan Portfolios. 2024-10-03. Pascal K\u00fcndig, Fabio Sigrist. We introduce a novel machine learning model for credit risk by combining tree-boosting with a latent spatio-temporal Gaussian process model accounting for frailty correlation. This allows for modeling non-linearities and interactions among predictor variables in a flexible data-driven manner and for accounting for spatio-temporal variation that is not explained by observable predictor variables. We also show how estimation and prediction can be done in a computationally efficient manner. In an application to a large U.S. mortgage credit risk data set, we find that both predictive default probabilities for individual loans and predictive loan portfolio loss distributions obtained with our novel approach are more accurate compared to conventional independent linear hazard models and also linear spatio-temporal models. Using interpretability tools for machine learning models, we find that the likely reasons for this outperformance are strong interaction and non-linear effects in the predictor variables and the presence of spatio-temporal frailty effects.",
+      "url": "https://arxiv.org/abs/2410.02846v3"
+    },
+    {
+      "citation_id": "arxiv:2407.12044v1",
+      "source": "arxiv",
+      "title": "Credit Risk Assessment Model for UAE Commercial Banks: A Machine Learning Approach",
+      "text": "Credit Risk Assessment Model for UAE Commercial Banks: A Machine Learning Approach. 2024-07-02. Aditya Saxena, Dr Parizad Dungore. Credit ratings are becoming one of the primary references for financial institutions of the country to assess credit risk in order to accurately predict the likelihood of business failure of an individual or an enterprise. Financial institutions, therefore, depend on credit rating tools and services to help them predict the ability of creditors to meet financial persuasions. Conventional credit rating is broadly categorized into two classes namely: good credit and bad credit. This approach lacks adequate precision to perform credit risk analysis in practice. Related studies have shown that data-driven machine learning algorithms outperform many conventional statistical approaches in solving this type of problem, both in terms of accuracy and efficiency. The purpose of this paper is to construct and validate a credit risk assessment model using Linear Discriminant Analysis as a dimensionality reduction technique to discriminate good creditors from bad ones and identify the best classifier for credit assessment of commercial banks based on real-world data. This will help commercial banks to avoid monetary losses and prevent financial crisis",
+      "url": "https://arxiv.org/abs/2407.12044v1"
+    },
+    {
+      "citation_id": "arxiv:2511.10964v1",
+      "source": "arxiv",
+      "title": "How Data Quality Affects Machine Learning Models for Credit Risk Assessment",
+      "text": "How Data Quality Affects Machine Learning Models for Credit Risk Assessment. 2025-11-14. Andrea Maurino. Machine Learning (ML) models are being increasingly employed for credit risk evaluation, with their effectiveness largely hinging on the quality of the input data. In this paper we investigate the impact of several data quality issues, including missing values, noisy attributes, outliers, and label errors, on the predictive accuracy of the machine learning model used in credit risk assessment. Utilizing an open-source dataset, we introduce controlled data corruption using the Pucktrick library to assess the robustness of 10 frequently used models like Random Forest, SVM, and Logistic Regression and so on. Our experiments show significant differences in model robustness based on the nature and severity of the data degradation. Moreover, the proposed methodology and accompanying tools offer practical support for practitioners seeking to enhance data pipeline robustness, and provide researchers with a flexible framework for further experimentation in data-centric AI contexts.",
+      "url": "https://arxiv.org/abs/2511.10964v1"
+    },
+    {
+      "citation_id": "arxiv:2209.09362v1",
+      "source": "arxiv",
+      "title": "Analyzing Machine Learning Models for Credit Scoring with Explainable AI and Optimizing Investment Decisions",
+      "text": "Analyzing Machine Learning Models for Credit Scoring with Explainable AI and Optimizing Investment Decisions. 2022-09-19. Swati Tyagi. This paper examines two different yet related questions related to explainable AI (XAI) practices. Machine learning (ML) is increasingly important in financial services, such as pre-approval, credit underwriting, investments, and various front-end and back-end activities. Machine Learning can automatically detect non-linearities and interactions in training data, facilitating faster and more accurate credit decisions. However, machine learning models are opaque and hard to explain, which are critical elements needed for establishing a reliable technology. The study compares various machine learning models, including single classifiers (logistic regression, decision trees, LDA, QDA), heterogeneous ensembles (AdaBoost, Random Forest), and sequential neural networks. The results indicate that ensemble classifiers and neural networks outperform. In addition, two advanced post-hoc model agnostic explainability techniques - LIME and SHAP are utilized to assess ML-based credit scoring models using the open-access datasets offered by US-based P2P Lending Platform, Lending Club. For this study, we are also using machine learning algorithms to develop new investment models and explore portfolio strategies that can maximize profitability while minimizing risk.",
+      "url": "https://arxiv.org/abs/2209.09362v1"
+    },
+    {
+      "citation_id": "wiki:49082762",
+      "source": "wikipedia",
+      "title": "List of datasets for machine-learning research",
+      "text": "These datasets are used in machine learning (ML) research and have been cited in peer-reviewed academic journals. Datasets are an integral part of the field of machine learning. Major advances in this field can result from advances in learning algorithms (such as deep learning), computer hardware, and, less intuitively, the availability of high-quality training datasets. High-quality labeled training datasets for supervised and semi-supervised machine-learning algorithms are usually difficult and expensive to produce because of the large amount of time needed to label the data. Although they do not need to be labeled, high-quality unlabeled datasets for unsupervised learning can also be difficult and costly to produce.\nMany organizations, including governments, publish and share their datasets, often using common metadata formats (such as Croissant). The datasets are classified, based on the licenses, into two groups: open data and non-open data.\nThe datasets from various governmental-bodies are presented in List of open government data sites. The datasets are ported on open data portals. They are made available for searching, depositing and accessing through interfaces like Open API...",
+      "url": "https://en.wikipedia.org/wiki/List_of_datasets_for_machine-learning_research"
+    },
+    {
+      "citation_id": "wiki:233488",
+      "source": "wikipedia",
+      "title": "Machine learning",
+      "text": "Machine learning (ML) is a process in the field of artificial intelligence where a computer system uses statistical algorithms, often neural networks, to encode underlying patterns from data and becomes able to generalize to unseen data, thus able to perform tasks without explicit programming or instructions.\nStatistics and mathematical optimisation methods compose the foundations of machine learning. Data mining is a related field of study, focusing on exploratory data analysis (EDA) through unsupervised learning.\nFrom a theoretical viewpoint, probably approximately correct learning provides a mathematical and statistical framework for describing machine learning. Most traditional machine learning and deep learning algorithms can be described as empirical risk minimisation under this framework.\nAdvances in the field of deep learning have allowed neural networks, a class of statistical algorithms, to surpass many previous machine learning approaches in performance. The resulting dominance of machine learning within the field of AI from the late 2000s and early 2010s onwards was such that the terms \"machine learning\" and \"artificial intelligence\" are now often used interchangeably, even...",
+      "url": "https://en.wikipedia.org/wiki/Machine_learning"
+    },
+    {
+      "citation_id": "arxiv:2506.19383v1",
+      "source": "arxiv",
+      "title": "Explainable Artificial Intelligence Credit Risk Assessment using Machine Learning",
+      "text": "Explainable Artificial Intelligence Credit Risk Assessment using Machine Learning. 2025-06-24. Shreya, Harsh Pathak. This paper presents an intelligent and transparent AI-driven system for Credit Risk Assessment using three state-of-the-art ensemble machine learning models combined with Explainable AI (XAI) techniques. The system leverages XGBoost, LightGBM, and Random Forest algorithms for predictive analysis of loan default risks, addressing the challenges of model interpretability using SHAP and LIME. Preprocessing steps include custom imputation, one-hot encoding, and standardization. Class imbalance is managed using SMOTE, and hyperparameter tuning is performed with GridSearchCV. The model is evaluated on multiple performance metrics including ROC-AUC, precision, recall, and F1-score. LightGBM emerges as the most business-optimal model with the highest accuracy and best trade off between approval and default rates. Furthermore, the system generates applicant-specific XAI visual reports and business impact summaries to ensure transparent decision-making.",
+      "url": "https://arxiv.org/abs/2506.19383v1"
+    },
+    {
+      "citation_id": "arxiv:2403.03785v1",
+      "source": "arxiv",
+      "title": "A machine learning workflow to address credit default prediction",
+      "text": "A machine learning workflow to address credit default prediction. 2024-03-06. Rambod Rahmani, Marco Parola, Mario G. C. A. Cimino. Due to the recent increase in interest in Financial Technology (FinTech), applications like credit default prediction (CDP) are gaining significant industrial and academic attention. In this regard, CDP plays a crucial role in assessing the creditworthiness of individuals and businesses, enabling lenders to make informed decisions regarding loan approvals and risk management. In this paper, we propose a workflow-based approach to improve CDP, which refers to the task of assessing the probability that a borrower will default on his or her credit obligations. The workflow consists of multiple steps, each designed to leverage the strengths of different techniques featured in machine learning pipelines and, thus best solve the CDP task. We employ a comprehensive and systematic approach starting with data preprocessing using Weight of Evidence encoding, a technique that ensures in a single-shot data scaling by removing outliers, handling missing values, and making data uniform for models working with different data types. Next, we train several families of learning models, introducing ensemble techniques to build more robust models and hyperparameter optimization via multi-objective genetic algorithms to consider both predictive accuracy and financial aspects. Our research aims at contributing to the FinTech industry in providing a tool to move toward more accurate and reliable credit risk assessment, benefiting both lenders and borrowers.",
+      "url": "https://arxiv.org/abs/2403.03785v1"
+    },
+    {
+      "citation_id": "arxiv:2402.17941v1",
+      "source": "arxiv",
+      "title": "Neural Networks for Portfolio-Level Risk Management: Portfolio Compression, Static Hedging, Counterparty Credit Risk Exposures and Impact on Capital Requirement",
+      "text": "Neural Networks for Portfolio-Level Risk Management: Portfolio Compression, Static Hedging, Counterparty Credit Risk Exposures and Impact on Capital Requirement. 2024-02-27. Vikranth Lokeshwar Dhandapani, Shashi Jain. In this paper, we present an artificial neural network framework for portfolio compression of a large portfolio of European options with varying maturities (target portfolio) by a significantly smaller portfolio of European options with shorter or same maturity (compressed portfolio), which also represents a self-replicating static hedge portfolio of the target portfolio. For the proposed machine learning architecture, which is consummately interpretable by choice of design, we also define the algorithm to learn model parameters by providing a parameter initialisation technique and leveraging the optimisation methodology proposed in Lokeshwar and Jain (2024), which was initially introduced to price Bermudan options. We demonstrate the convergence of errors and the iterative evolution of neural network parameters over the course of optimization process, using selected target portfolio samples for illustration. We demonstrate through numerical examples that the Exposure distributions and Exposure profiles (Expected Exposure and Potential Future Exposure) of the target portfolio and compressed portfolio align closely across future risk horizons under risk-neutral and real-world scenarios. Additionally, we benchmark the target portfolio's Financial Greeks (Delta, Gamma, and Vega) against the compressed portfolio at future time horizons across different market scenarios generated by Monte-Carlo simulations. Finally, we compare the regulatory capital requirement under the standardised approach for counterparty credit risk of the target portfolio against the compressed portfolio and highlight that the capital requirement for the compact portfolio substantially reduces.",
+      "url": "https://arxiv.org/abs/2402.17941v1"
+    },
+    {
+      "citation_id": "arxiv:2403.10652v1",
+      "source": "arxiv",
+      "title": "Improving Fairness in Credit Lending Models using Subgroup Threshold Optimization",
+      "text": "Improving Fairness in Credit Lending Models using Subgroup Threshold Optimization. 2024-03-15. Cecilia Ying, Stephen Thomas. In an effort to improve the accuracy of credit lending decisions, many financial intuitions are now using predictions from machine learning models. While such predictions enjoy many advantages, recent research has shown that the predictions have the potential to be biased and unfair towards certain subgroups of the population. To combat this, several techniques have been introduced to help remove the bias and improve the overall fairness of the predictions. We introduce a new fairness technique, called \\textit{Subgroup Threshold Optimizer} (\\textit{STO}), that does not require any alternations to the input training data nor does it require any changes to the underlying machine learning algorithm, and thus can be used with any existing machine learning pipeline. STO works by optimizing the classification thresholds for individual subgroups in order to minimize the overall discrimination score between them. Our experiments on a real-world credit lending dataset show that STO can reduce gender discrimination by over 90\\%.",
+      "url": "https://arxiv.org/abs/2403.10652v1"
+    }
+  ],
+  "answer": {
+    "answer": "The paper [arxiv:2303.05427v1] aims to illustrate the beneficial use of eight machine learning methods in finding the default risk as well as the features contributing to it. The paper [arxiv:2410.02846v3] introduces a novel machine learning model for credit risk by combining tree-boosting with a latent spatio-temporal Gaussian process model. The paper [arxiv:2407.12044v1] constructs and validates a credit risk assessment model using Linear Discriminant Analysis as a dimensionality reduction technique. The paper [arxiv:2511.10964v1] investigates the impact of several data quality issues on the predictive accuracy of machine learning models for credit risk assessment. The paper [arxiv:2209.09362v1] examines the use of explainable AI and optimizing investment decisions in machine learning models for credit scoring. Inference: Recent academic research exists on using machine learning for credit risk assessment. Machine learning models can be used to improve the accuracy of credit lending decisions and reduce bias and unfairness towards certain subgroups of the population.",
+    "refused": false,
+    "facts": [
+      {
+        "text": "The paper [arxiv:2303.05427v1] aims to illustrate the beneficial use of eight machine learning methods in finding the default risk as well as the features contributing to it.",
+        "citation_ids": [
+          "arxiv:2303.05427v1"
+        ],
+        "reason": null
+      },
+      {
+        "text": "The paper [arxiv:2410.02846v3] introduces a novel machine learning model for credit risk by combining tree-boosting with a latent spatio-temporal Gaussian process model.",
+        "citation_ids": [
+          "arxiv:2410.02846v3"
+        ],
+        "reason": null
+      },
+      {
+        "text": "The paper [arxiv:2407.12044v1] constructs and validates a credit risk assessment model using Linear Discriminant Analysis as a dimensionality reduction technique.",
+        "citation_ids": [
+          "arxiv:2407.12044v1"
+        ],
+        "reason": null
+      },
+      {
+        "text": "The paper [arxiv:2511.10964v1] investigates the impact of several data quality issues on the predictive accuracy of machine learning models for credit risk assessment.",
+        "citation_ids": [
+          "arxiv:2511.10964v1"
+        ],
+        "reason": null
+      },
+      {
+        "text": "The paper [arxiv:2209.09362v1] examines the use of explainable AI and optimizing investment decisions in machine learning models for credit scoring.",
+        "citation_ids": [
+          "arxiv:2209.09362v1"
+        ],
+        "reason": null
+      }
+    ],
+    "inferences": [
+      "Recent academic research exists on using machine learning for credit risk assessment.",
+      "Machine learning models can be used to improve the accuracy of credit lending decisions and reduce bias and unfairness towards certain subgroups of the population."
+    ],
+    "unverified": [],
+    "citation_ids": [
+      "arxiv:2303.05427v1",
+      "arxiv:2410.02846v3",
+      "arxiv:2407.12044v1",
+      "arxiv:2511.10964v1",
+      "arxiv:2209.09362v1"
+    ],
+    "dropped_citation_ids": []
+  }
+}

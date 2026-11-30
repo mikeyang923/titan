@@ -46,15 +46,61 @@
     "mode": "multi",
     "expect_tools": null,
     "tools": [
-      "wikipedia"
+      "wikipedia",
+      "arxiv"
     ],
     "evidence_ids": [
       "wiki:27403620",
+      "wiki:1554356",
+      "arxiv:2303.11414v1",
+      "arxiv:1602.03505v1",
+      "arxiv:1211.5517v1",
+      "arxiv:2603.14557v2",
+      "arxiv:1308.1321v1",
       "wiki:1341021"
     ],
     "steps": [
       {
-        "rationale": "I will use Wikipedia to provide a general overview of Basel III and its capital requirements, as it is a widely recognized and established source of information on this topic. I will not use arXiv or FRED as they are not relevant to this question. Still missing: None",
+        "rationale": "I will use Wikipedia to find the definition and history of Basel III, and arXiv for recent papers on the topic. Still missing: implementation",
+        "tool": "wikipedia",
+        "arguments": {
+          "query": "Basel III"
+        },
+        "error": null,
+        "citation_ids": [
+          "wiki:27403620",
+          "wiki:1554356"
+        ]
+      },
+      {
+        "rationale": "I will use Wikipedia to find the definition and history of Basel III, and arXiv for recent papers on the topic. Still missing: implementation",
+        "tool": "arxiv",
+        "arguments": {
+          "query": "ti:basel iii"
+        },
+        "error": null,
+        "citation_ids": [
+          "arxiv:2303.11414v1",
+          "arxiv:1602.03505v1",
+          "arxiv:1211.5517v1",
+          "arxiv:2603.14557v2",
+          "arxiv:1308.1321v1"
+        ]
+      },
+      {
+        "rationale": "The question asks for the Basel III capital requirements for banks, which is a specific topic that can be answered using Wikipedia and arXiv. The previous queries have already provided relevant information, so we can use the existing evidence to answer the question. The missing subtopic is the specific requirements for banks, which we can use to inform our next query. Still missing: bank capital requirements",
+        "tool": "wikipedia",
+        "arguments": {
+          "query": "Basel III bank capital requirements"
+        },
+        "error": null,
+        "citation_ids": [
+          "wiki:27403620",
+          "wiki:1341021"
+        ]
+      },
+      {
+        "rationale": "I will use Wikipedia to find the definition and history of Basel III, and arXiv to find recent papers related to Basel III. The other tools and queries are unnecessary because the question is about the definition and history of Basel III, and recent papers related to it. Still missing: Basel III capital requirements",
         "tool": "wikipedia",
         "arguments": {
           "query": "Basel III capital requirements"
@@ -64,22 +110,13 @@
           "wiki:27403620",
           "wiki:1341021"
         ]
-      },
-      {
-        "rationale": "I'm using Wikipedia to provide a general overview of the Basel III capital requirements, as it is a widely accepted and cited source on the topic. The other tools are unnecessary for this question as it is primarily about definitions and history. Still missing: None",
-        "tool": "wikipedia",
-        "arguments": {
-          "query": "Basel III capital requirements"
-        },
-        "error": "duplicate query",
-        "citation_ids": []
       }
     ],
     "refused": false,
     "error": null,
-    "answer": "The Basel III standards were published by the Basel Committee on Banking Supervision in September 2010. The Basel III capital requirements are minimum recommendations that must be translated into laws by each country that chooses to adopt them. The requirements are expressed as ratios of capital to assets, including a solvency ratio or capital adequacy ratio, and a leverage ratio. The numerator is referred to as regulatory capital or capital base. The denominator typically includes assets and some off-balance-sheet items. Inference: The Basel III capital requirements are enforced by the relevant bank supervisor. The requirements are separate from reserve requirements or liquidity requirements.",
-    "trace": "evals/outputs/20261130T163629Z.json",
-    "elapsed_ms": 17212
+    "answer": "Basel III requires banks to have a minimum CET1 ratio (Common Tier 1 capital divided by risk-weighted assets (RWAs)) at all times of: * 4.5% Plus: * A mandatory. The Basel Committee sets global standards for the prudential regulation and supervision of banks. Basel III introduces new capital charges for CVA, which can be mitigated by CDS. Banks must optimize risky investments, dividend payouts, and capital structure under tight Basel III solvency and liquidity constraints. Capital requirements are enforced by the relevant bank supervisor. Inference: The Basel III capital requirements are designed to mitigate the risk of bank runs and bank failures. The Basel III capital requirements are more stringent than those under the Basel II Accord.",
+    "trace": "evals/outputs/20261130T170524Z.json",
+    "elapsed_ms": 28976
   },
   {
     "id": 3,
@@ -87,21 +124,28 @@
     "mode": "multi",
     "expect_tools": null,
     "tools": [
-      "arxiv"
+      "arxiv",
+      "wikipedia"
     ],
     "evidence_ids": [
       "arxiv:2303.05427v1",
       "arxiv:2410.02846v3",
       "arxiv:2407.12044v1",
       "arxiv:2511.10964v1",
-      "arxiv:2209.09362v1"
+      "arxiv:2209.09362v1",
+      "wiki:49082762",
+      "wiki:233488",
+      "arxiv:2506.19383v1",
+      "arxiv:2403.03785v1",
+      "arxiv:2402.17941v1",
+      "arxiv:2403.10652v1"
     ],
     "steps": [
       {
-        "rationale": "I will use arXiv to search for recent academic research on using machine learning for credit risk assessment because it is a specialized database for academic papers, and 'recent' is specified in the query to ensure the most up-to-date results. Wikipedia is not necessary for this question as it is not asking for general information or definitions. Still missing: None",
+        "rationale": "I will use arXiv to search for recent papers on machine learning for credit risk assessment because it is a specialized database for academic papers, and I will use the keyword phrase 'machine learning credit risk' to find relevant results. Still missing: methodologies",
         "tool": "arxiv",
         "arguments": {
-          "query": "ti:\"credit risk\" AND ti:\"machine learning\" AND recent"
+          "query": "ti:\"machine learning credit risk\" recent"
         },
         "error": null,
         "citation_ids": [
@@ -113,18 +157,47 @@
         ]
       },
       {
-        "rationale": "The previous arXiv query already provided recent research on using machine learning for credit risk assessment, so there is no need to repeat the query. The existing evidence covers the question, so there is no need to make further requests. Still missing: None",
-        "tool": null,
-        "arguments": null,
+        "rationale": "I'm using arXiv because it's a repository of electronic preprints (known as e-prints) and contains a large collection of academic papers, including those on machine learning and credit risk assessment. I'm searching for recent papers because the question specifically asks for recent research. Still missing: the impact of machine learning on credit risk assessment in different industries or countries",
+        "tool": "wikipedia",
+        "arguments": {
+          "query": "machine learning credit risk assessment industry comparison"
+        },
         "error": null,
+        "citation_ids": [
+          "wiki:49082762",
+          "wiki:233488"
+        ]
+      },
+      {
+        "rationale": "The arXiv query is used to find recent academic research on machine learning for credit risk assessment, as it is a comprehensive database of electronic preprints (known as e-prints) covering fields such as physics, mathematics, computer science, and related disciplines. The query is specific to the topic of machine learning and credit risk, and the 'recent' keyword ensures that only the most up-to-date research is included. The Wikipedia query is used to provide context and background information on the industry comparison of machine learning and credit risk assessment, which is relevant to the topic but not directly related to the research question. Still missing: Optimization techniques",
+        "tool": "arxiv",
+        "arguments": {
+          "query": "ti:\"machine learning credit risk\" optimization techniques recent"
+        },
+        "error": null,
+        "citation_ids": [
+          "arxiv:2209.09362v1",
+          "arxiv:2506.19383v1",
+          "arxiv:2403.03785v1",
+          "arxiv:2402.17941v1",
+          "arxiv:2403.10652v1"
+        ]
+      },
+      {
+        "rationale": "I'm using arXiv to find recent research on machine learning for credit risk assessment because it's a specific and technical topic that requires up-to-date information. Wikipedia is used to provide a general overview of the industry comparison, but arXiv is the primary source for academic research. Still missing: Optimization techniques for machine learning in credit risk assessment",
+        "tool": "arxiv",
+        "arguments": {
+          "query": "ti:\"machine learning credit risk\" optimization techniques recent"
+        },
+        "error": "duplicate query",
         "citation_ids": []
       }
     ],
     "refused": false,
     "error": null,
-    "answer": "Retrieved: The Impact of Feature Selection and Transformation on Machine Learning Methods in Determining the Credit Scoring. Retrieved: A Spatio-Temporal Machine Learning Model for Mortgage Credit Risk: Default Probabilities and Loan Portfolios. Retrieved: Credit Risk Assessment Model for UAE Commercial Banks: A Machine Learning Approach. Retrieved: How Data Quality Affects Machine Learning Models for Credit Risk Assessment. Retrieved: Analyzing Machine Learning Models for Credit Scoring with Explainable AI and Optimizing Investment Decisions.",
-    "trace": "evals/outputs/20261130T164031Z.json",
-    "elapsed_ms": 20031
+    "answer": "The paper [arxiv:2303.05427v1] aims to illustrate the beneficial use of eight machine learning methods in finding the default risk as well as the features contributing to it. The paper [arxiv:2410.02846v3] introduces a novel machine learning model for credit risk by combining tree-boosting with a latent spatio-temporal Gaussian process model. The paper [arxiv:2407.12044v1] constructs and validates a credit risk assessment model using Linear Discriminant Analysis as a dimensionality reduction technique. The paper [arxiv:2511.10964v1] investigates the impact of several data quality issues on the predictive accuracy of machine learning models for credit risk assessment. The paper [arxiv:2209.09362v1] examines the use of explainable AI and optimizing investment decisions in machine learning models for credit scoring. Inference: Recent academic research exists on using machine learning for credit risk assessment. Machine learning models can be used to improve the accuracy of credit lending decisions and reduce bias and unfairness towards certain subgroups of the population.",
+    "trace": "evals/outputs/20261130T165650Z.json",
+    "elapsed_ms": 47831
   },
   {
     "id": 4,
@@ -136,30 +209,56 @@
       "arxiv"
     ],
     "evidence_ids": [
+      "wiki:19380102",
       "wiki:10819",
-      "wiki:55742",
       "arxiv:2305.12318v1",
       "arxiv:2508.04830v1",
-      "wiki:7235622"
+      "arxiv:2312.16707v1",
+      "wiki:15513110"
     ],
     "steps": [
       {
-        "rationale": "I will use Wikipedia to provide an overview of the Federal Reserve's monetary policy responses to the 2008 financial crisis and COVID-19, as it is a reliable source for institutional information. I will also use arXiv to search for recent papers that discuss the differences in the Federal Reserve's responses to these two crises, as it is a platform for academic research. Still missing: None",
+        "rationale": "I will use Wikipedia to provide an overview of the Federal Reserve's responses to the 2008 financial crisis and COVID-19, and arXiv for research papers that compare these responses. Still missing: monetary policy tools",
         "tool": "wikipedia",
         "arguments": {
-          "query": "Federal Reserve monetary policy 2008 financial crisis"
+          "query": "Federal Reserve 2008 financial crisis response"
+        },
+        "error": null,
+        "citation_ids": [
+          "wiki:19380102",
+          "wiki:10819"
+        ]
+      },
+      {
+        "rationale": "I will use Wikipedia to find the Federal Reserve's response to the 2008 financial crisis and COVID-19, as it provides a comprehensive overview of the institution's actions and policies. I will also use arXiv to find recent papers that compare the two responses, as academic research can provide a more in-depth analysis of the differences between the two crises. Still missing: COVID-19 response",
+        "tool": "arxiv",
+        "arguments": {
+          "query": "ti:COVID-19 and Federal Reserve response"
+        },
+        "error": null,
+        "citation_ids": [
+          "arxiv:2305.12318v1",
+          "arxiv:2508.04830v1",
+          "arxiv:2312.16707v1"
+        ]
+      },
+      {
+        "rationale": "I will use Wikipedia to provide a general overview of the Federal Reserve's monetary policy responses to the 2008 financial crisis and COVID-19, and arXiv to find recent papers that compare the two responses. The other tools and queries are not necessary for this question. Still missing: differences in monetary policy tools used",
+        "tool": "wikipedia",
+        "arguments": {
+          "query": "Federal Reserve monetary policy response to COVID-19"
         },
         "error": null,
         "citation_ids": [
           "wiki:10819",
-          "wiki:55742"
+          "wiki:15513110"
         ]
       },
       {
-        "rationale": "I will use Wikipedia to provide an overview of the Federal Reserve's monetary policy responses to the 2008 financial crisis and COVID-19, as it is a reliable source for institutional information. I will also use arXiv to search for recent papers that discuss the differences in the Federal Reserve's responses to these two crises, as it is a platform for academic research. Still missing: None",
+        "rationale": "I will use Wikipedia to provide a general overview of the Federal Reserve's monetary policy responses to the 2008 financial crisis and COVID-19, and arXiv to find recent papers that compare the two responses. The other tools and queries are not necessary for this question. Still missing: differences in monetary policy tools used",
         "tool": "arxiv",
         "arguments": {
-          "query": "ti: (\"Federal Reserve\" AND (\"2008 financial crisis\" OR \"COVID-19\")) AND recent"
+          "query": "ti:COVID-19 and Federal Reserve response and 2008 financial crisis comparison"
         },
         "error": null,
         "citation_ids": [
@@ -168,40 +267,19 @@
         ]
       },
       {
-        "rationale": "I will use Wikipedia to provide a general overview of the Federal Reserve's monetary policy responses to the 2008 financial crisis and COVID-19, as it is a reliable source for institutional information. I will also use arXiv to find recent papers that specifically compare the Federal Reserve's responses to these two crises, as it is a relevant source for academic research on this topic. Still missing: None",
+        "rationale": "I will use Wikipedia to find the Federal Reserve's monetary policy response to the 2008 financial crisis and COVID-19, and arXiv to find recent papers that compare the two responses. The other tools and queries are unnecessary because the question only asks for a comparison of the Federal Reserve's responses to two specific events, and the relevant information can be found in Wikipedia and arXiv. Still missing: 2008 financial crisis vs COVID-19",
         "tool": "wikipedia",
         "arguments": {
-          "query": "Federal Reserve monetary policy COVID-19"
-        },
-        "error": null,
-        "citation_ids": [
-          "wiki:7235622",
-          "wiki:10819"
-        ]
-      },
-      {
-        "rationale": "I will use Wikipedia to provide a general overview of the Federal Reserve's monetary policy responses to the 2008 financial crisis and COVID-19, as it is a reliable source for institutional information. I will also use arXiv to find recent papers that specifically compare the Federal Reserve's responses to these two crises, as it is a relevant source for academic research on this topic. Still missing: None",
-        "tool": "arxiv",
-        "arguments": {
-          "query": "ti: (\"Federal Reserve\" AND (\"2008 financial crisis\" OR \"COVID-19\")) AND recent"
+          "query": "Federal Reserve monetary policy response to COVID-19"
         },
         "error": "duplicate query",
         "citation_ids": []
       },
       {
-        "rationale": "I will use Wikipedia to provide a general overview of the Federal Reserve's monetary policy responses to the 2008 financial crisis and COVID-19, as well as to provide context on the Federal Reserve's role and objectives. I will use arXiv to find recent papers that specifically examine the Federal Reserve's responses to these two crises, as this will provide more in-depth and nuanced analysis of the policies implemented. Still missing: None",
-        "tool": "wikipedia",
-        "arguments": {
-          "query": "Federal Reserve monetary policy 2008 financial crisis"
-        },
-        "error": "duplicate query",
-        "citation_ids": []
-      },
-      {
-        "rationale": "I will use Wikipedia to provide a general overview of the Federal Reserve's monetary policy responses to the 2008 financial crisis and COVID-19, as well as to provide context on the Federal Reserve's role and objectives. I will use arXiv to find recent papers that specifically examine the Federal Reserve's responses to these two crises, as this will provide more in-depth and nuanced analysis of the policies implemented. Still missing: None",
+        "rationale": "I will use Wikipedia to find the Federal Reserve's monetary policy response to the 2008 financial crisis and COVID-19, and arXiv to find recent papers that compare the two responses. The other tools and queries are unnecessary because the question only asks for a comparison of the Federal Reserve's responses to two specific events, and the relevant information can be found in Wikipedia and arXiv. Still missing: 2008 financial crisis vs COVID-19",
         "tool": "arxiv",
         "arguments": {
-          "query": "ti: (\"Federal Reserve\" AND (\"2008 financial crisis\" OR \"COVID-19\")) AND recent"
+          "query": "ti:COVID-19 and Federal Reserve response and 2008 financial crisis comparison"
         },
         "error": "duplicate query",
         "citation_ids": []
@@ -209,9 +287,9 @@
     ],
     "refused": false,
     "error": null,
-    "answer": "The Federal Reserve implemented quantitative easing (QE) programs, liquidity facilities, and forward guidance operations from 2007 to 2018 in response to the Global Financial Crisis. The QE operations positively affected U.S. real GDP but did not significantly impact U.S. inflation. The Federal Reserve's communication strategies during the COVID-19 pandemic were more reactive to the crisis than to previous crises. The Fed's communication during the COVID-19 crisis focused on financial stability, market volatility, social welfare, and unconventional monetary policy (UMP). Quantitative easing is a novel form of monetary policy that began in Japan and came into wide application in the US following the 2008 financial crisis. Inference: The Federal Reserve's monetary policy response to the 2008 financial crisis was more proactive than its response to COVID-19. The Fed's use of quantitative easing in response to the 2008 financial crisis was a key factor in its monetary policy response.",
-    "trace": "evals/outputs/20261130T163715Z.json",
-    "elapsed_ms": 32121
+    "answer": "The Federal Reserve provided a 'blank cheque' for banks during the 2008 financial crisis, instead of providing liquidity and taking over. The Fed did not shut down or clean up most troubled banks during the 2008 financial crisis. The Federal Reserve's response to the 2008 financial crisis involved invoking emergency authority under the Federal Reserve Act of 1913 to authorize new broad-based programs and financial assistance to individual institutions. The Federal Reserve's response to the COVID-19 pandemic involved a more reactive approach, with a focus on financial stability, market volatility, social welfare, and unconventional monetary policy. The Federal Reserve's communication during the COVID-19 pandemic was characterized by notable contextual uncertainty, with a focus on financial stability, market volatility, social welfare, and unconventional monetary policy. Inference: The Federal Reserve's response to the 2008 financial crisis was more proactive than its response to the COVID-19 pandemic. The Federal Reserve's communication during the COVID-19 pandemic was more reactive than its communication during previous periods of economic stress.",
+    "trace": "evals/outputs/20261130T165728Z.json",
+    "elapsed_ms": 37589
   },
   {
     "id": 5,
@@ -262,11 +340,12 @@
     "evidence_ids": [
       "wiki:547742",
       "wiki:4017931",
-      "arxiv:2501.06575v1"
+      "arxiv:2501.06575v1",
+      "wiki:31741"
     ],
     "steps": [
       {
-        "rationale": "I will use Wikipedia to provide an overview of the relationship between yield curve inversions and recessions, and arXiv to search for recent academic papers on this topic. Still missing: None",
+        "rationale": "I will use Wikipedia to provide a general overview of the relationship between yield curve inversions and recessions, and arXiv to find recent academic papers on this topic. Still missing: mechanisms",
         "tool": "wikipedia",
         "arguments": {
           "query": "yield curve inversion recession"
@@ -278,7 +357,7 @@
         ]
       },
       {
-        "rationale": "I will use Wikipedia to provide an overview of the relationship between yield curve inversions and recessions, and arXiv to search for recent academic papers on this topic. Still missing: None",
+        "rationale": "I will use Wikipedia to provide a general overview of the relationship between yield curve inversions and recessions, and arXiv to find recent academic papers on this topic. Still missing: mechanisms",
         "tool": "arxiv",
         "arguments": {
           "query": "ti:yield curve inversion recession recent"
@@ -289,19 +368,22 @@
         ]
       },
       {
-        "rationale": "I'm using Wikipedia to provide a general overview of the relationship between yield curve inversions and recessions, as well as the history and causes of yield curve inversions. I'm also using arXiv to find recent academic papers on this topic, as the query includes the keyword 'recent'. Still missing: None",
+        "rationale": "I'm using Wikipedia to provide a general overview of the relationship between yield curve inversions and recessions, and arXiv for recent academic papers on this topic. The other tools are not necessary for this question. Still missing: effectiveness of yield curve inversion as a recession predictor",
         "tool": "wikipedia",
         "arguments": {
-          "query": "yield curve inversion recession"
+          "query": "effectiveness of yield curve inversion as a recession predictor"
         },
-        "error": "duplicate query",
-        "citation_ids": []
+        "error": null,
+        "citation_ids": [
+          "wiki:4017931",
+          "wiki:31741"
+        ]
       },
       {
-        "rationale": "I'm using Wikipedia to provide a general overview of the relationship between yield curve inversions and recessions, as well as the history and causes of yield curve inversions. I'm also using arXiv to find recent academic papers on this topic, as the query includes the keyword 'recent'. Still missing: None",
-        "tool": "arxiv",
+        "rationale": "I will use Wikipedia to provide a general overview of the relationship between yield curve inversions and recessions, and to understand the concept of an inverted yield curve. I will also use arXiv to find recent academic papers on this topic. The other tools and queries are not necessary for this question. Still missing: effectiveness of yield curve inversion as a recession predictor",
+        "tool": "wikipedia",
         "arguments": {
-          "query": "ti:yield curve inversion recession recent"
+          "query": "effectiveness of yield curve inversion as a recession predictor"
         },
         "error": "duplicate query",
         "citation_ids": []
@@ -309,9 +391,9 @@
     ],
     "refused": false,
     "error": null,
-    "answer": "A sustained yield curve inversion has historically preceded U.S. recessions. An inverted yield curve is an unusual phenomenon where short-term debt instruments have a greater yield than longer-term bonds. The Federal Open Market Committee of the Federal Reserve causes the inverted yield curve by raising the Federal funds rate above the longer-term 10 and 30-year US Treasuries. The yield curve inversion mechanism shows that economic cycles are very sensitive to decreasing profitability of banks. There is no evidence that restoring bank profits will ensure a strong recovery. Inference: The inverted yield curve is a warning sign of an impending recession. The Federal Reserve's actions can cause the inverted yield curve, which can lead to a recession.",
-    "trace": "evals/outputs/20261130T163744Z.json",
-    "elapsed_ms": 18901
+    "answer": "A sustained inversion has historically preceded U.S. recessions. An inverted yield curve is an unusual phenomenon where short-term debt instruments have a greater yield than longer-term bonds. The Federal Open Market Committee of the Federal Reserve sets the Federal funds rate, and when they raise it above the longer-term 10 and 30-year US Treasuries, it causes the inverted yield curve, leading to inflation and demand decrease, job market cooling, and unemployment rise. The unemployment rate is the number of people who are unemployed as a percentage of the labour force during the reference period. Unemployment can be influenced by a recession, among other factors. Inference: The relationship between yield curve inversions and recessions is that a sustained inversion has historically preceded U.S. recessions. The yield curve inversion mechanism shows that economic cycles are sensitive to decreasing profitability of banks.",
+    "trace": "evals/outputs/20261130T165809Z.json",
+    "elapsed_ms": 30771
   },
   {
     "id": 7,

@@ -23,5 +23,20 @@
     "id": "R5",
     "expect_tools": ["arxiv", "fred"],
     "question": "What is the latest effective federal funds rate, and what recent arXiv papers discuss the Taylor rule?"
+  },
+  {
+    "id": "R6",
+    "expect_tools": ["wikipedia"],
+    "question": "When was the Securities Exchange Act passed?"
+  },
+  {
+    "id": "R7",
+    "expect_tools": ["arxiv"],
+    "question": "What recent arXiv papers study diffusion models for image generation?"
+  },
+  {
+    "id": "R8",
+    "expect_tools": [],
+    "question": "What is the best hotel in Paris?"
   }
 ]

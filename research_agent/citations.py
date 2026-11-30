@@ -83,9 +83,18 @@ def finalize_answer(answer: Answer, evidence: list[Evidence]) -> Answer:
         answer.unverified.append(fact)
     answer.inferences = answer.inferences[:MAX_INFERENCES]
     if not answer.refused and not kept[:MAX_FACTS] and evidence:
-        answer.facts = [
-            Fact(f"Retrieved: {item.title}.", [item.citation_id]) for item in evidence[:MAX_FACTS]
-        ]
+        answer.facts = []
+        for item in evidence:
+            sentence = _support_sentence(item.text)
+            if not sentence:
+                continue
+            answer.facts.append(Fact(sentence, [item.citation_id]))
+            if len(answer.facts) == MAX_FACTS:
+                break
+        if not answer.facts:
+            answer.facts = [
+                Fact(f"Retrieved: {item.title}.", [item.citation_id]) for item in evidence[:MAX_FACTS]
+            ]
         answer.unverified.append(
             Fact("No sentence from the evidence was kept.", [], "no supported sentence")
         )
@@ -99,6 +108,19 @@ def finalize_answer(answer: Answer, evidence: list[Evidence]) -> Answer:
     elif not answer.answer:
         answer.answer = "This question is outside Wikipedia, arXiv, and US economic data."
     return answer
+
+
+def _support_sentence(text: str) -> str:
+    flat = " ".join(text.split())
+    parts = re.split(r"(?<=[.!?])\s+", flat)
+    marker = re.compile(
+        r"\b(we find|we show|results|outperform|improv|accurac|requires|minimum)\b|\d+(?:\.\d+)?%",
+        re.IGNORECASE,
+    )
+    for part in parts:
+        if len(part) >= 40 and marker.search(part):
+            return part.strip()[:420]
+    return ""
 
 
 def _compose(answer: Answer) -> str:

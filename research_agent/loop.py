@@ -49,7 +49,8 @@ SYNTH_INSTRUCTIONS = (
     "Do not name a winner. Set refused to true for those questions and for anything else outside Wikipedia, arXiv, and US economic data. "
     "If the evidence answers an in-scope question, set refused to false. "
     "Write at most 5 facts and 2 inferences. Do not contradict a fact you cite. "
-    "The displayed answer is built only from facts and inferences."
+    "The displayed answer is built only from facts and inferences. "
+    "For a paper, each fact is one result sentence from the abstract, not the title."
 )
 
 SYNTH_SCHEMA = {
@@ -205,6 +206,14 @@ def research(
             steps.append(StepRecord(rationale, name, {"query": query}, result.raw, result.error))
             for item in result.evidence:
                 if item.citation_id in seen_ids:
+                    for existing in evidence:
+                        if existing.citation_id != item.citation_id:
+                            continue
+                        if item.text.count("%") > existing.text.count("%") or (
+                            len(item.text) > len(existing.text) and item.text.count("%") >= existing.text.count("%")
+                        ):
+                            existing.text = item.text
+                            added += 1
                     continue
                 seen_ids.add(item.citation_id)
                 evidence.append(item)
@@ -274,7 +283,9 @@ def _plan_messages(question, registry, evidence, steps) -> list[dict]:
                 "Use two tools only when the question asks for two of those kinds of evidence. "
                 "If the question says recent papers, include the word recent in the arXiv query and do not add a year range. "
                 "why must be two sentences: why these tools and queries, and why the others are unnecessary. "
-                "missing is empty when the evidence already covers the question. "
+                "missing names one subtopic the evidence does not yet answer, in a few words. "
+                "The next query must use that subtopic and must not repeat a previous query. "
+                "missing is empty only when every part of the question is already answered. "
                 "Do not finish while Evidence is None. "
                 "Set action to \"tool\" and list the calls; naming a tool only in why does not run it. "
                 "Use action \"finish\" and an empty calls list only after evidence is sufficient, "

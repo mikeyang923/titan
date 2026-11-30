@@ -1,0 +1,277 @@
+{
+  "question": "How did the Federal Reserve's monetary policy response to the 2008 financial crisis differ from its response to COVID-19?",
+  "mode": "multi",
+  "model": "llama3.1:8b",
+  "elapsed_ms": 37589,
+  "error": null,
+  "steps": [
+    {
+      "rationale": "I will use Wikipedia to provide an overview of the Federal Reserve's responses to the 2008 financial crisis and COVID-19, and arXiv for research papers that compare these responses. Still missing: monetary policy tools",
+      "tool": "wikipedia",
+      "arguments": {
+        "query": "Federal Reserve 2008 financial crisis response"
+      },
+      "output": {
+        "query": "Federal Reserve 2008 financial crisis response",
+        "hits": [
+          {
+            "citation_id": "wiki:19380102",
+            "source": "wikipedia",
+            "title": "Federal Reserve responses to the subprime crisis",
+            "text": "The U.S. central banking system, the Federal Reserve, in partnership with central banks around the world, took several steps to address the subprime mortgage crisis.  Federal Reserve Chairman Ben Bernanke stated in early 2008: \"Broadly, the Federal Reserve\u2019s response has followed two tracks: efforts to support market liquidity and functioning and the pursuit of our macroeconomic objectives through monetary policy.\" A 2011 study by the Government Accountability Office found that \"on numerous occasions in 2008 and 2009, the Federal Reserve Board invoked emergency authority under the Federal Reserve Act of 1913 to authorize new broad-based programs and financial assistance to individual institutions to stabilize financial markets. Loans outstanding for the emergency programs peaked at more than $1 (~$1.00 in 2025) trillion in late 2008.\"\nBroadly stated, the Fed chose to provide a \"blank cheque\" for the banks, instead of providing liquidity and taking over. It did not shut down or clean up most troubled banks; and did not force out bank management or any bank officials responsible for taking bad risks, despite the fact that most of them had major roles in driving to disaster their institutions...",
+            "url": "https://en.wikipedia.org/wiki/Federal_Reserve_responses_to_the_subprime_crisis"
+          },
+          {
+            "citation_id": "wiki:10819",
+            "source": "wikipedia",
+            "title": "Federal Reserve",
+            "text": "The Federal Reserve System (often shortened to the Federal Reserve, or simply the Fed) is the central banking system of the United States. It was created on December 23, 1913, with the enactment of the Federal Reserve Act, after a series of financial panics led to the desire for central control of the American monetary system. Although an instrument of the U.S. government, the Federal Reserve System is considered an independent central bank due to its structural insulation from political interference. Over the years, events such as the Great Depression in the 1930s and the Great Recession during the 2000s have led to the expansion of central bank's remit.\nCongress established three key objectives for monetary policy in the Federal Reserve Act: maximizing employment, stabilizing prices, and moderating long-term interest rates. The first two objectives are sometimes referred to as the Federal Reserve's dual mandate. Its duties have expanded over the years, and include supervising and regulating banks, maintaining the stability of the financial system, and providing financial services to depository institutions, the U.S. government, and foreign official institutions. The Fed also conducts...",
+            "url": "https://en.wikipedia.org/wiki/Federal_Reserve"
+          }
+        ],
+        "citation_ids": [
+          "wiki:19380102",
+          "wiki:10819"
+        ]
+      },
+      "error": null
+    },
+    {
+      "rationale": "I will use Wikipedia to find the Federal Reserve's response to the 2008 financial crisis and COVID-19, as it provides a comprehensive overview of the institution's actions and policies. I will also use arXiv to find recent papers that compare the two responses, as academic research can provide a more in-depth analysis of the differences between the two crises. Still missing: COVID-19 response",
+      "tool": "arxiv",
+      "arguments": {
+        "query": "ti:COVID-19 and Federal Reserve response"
+      },
+      "output": {
+        "query": "ti:COVID-19 and Federal Reserve response",
+        "search_query": "all:covid- AND all:federal AND all:reserve AND all:response",
+        "papers": [
+          {
+            "id": "2305.12318v1",
+            "title": "The Federal Reserve's Response to the Global Financial Crisis and Its Long-Term Impact: An Interrupted Time-Series Natural Experimental Analysis",
+            "summary": "This paper examines the monetary policies the Federal Reserve implemented in response to the Global Financial Crisis. More specifically, it analyzes the Federal Reserve's quantitative easing (QE) programs, liquidity facilities, and forward guidance operations conducted from 2007 to 2018. The essay's detailed examination of these policies culminates in an interrupted time-series (ITS) analysis of the long-term causal effects of the QE programs on U.S. inflation and real GDP. The results of this formal design-based natural experimental approach show that the QE operations positively affected U.S. real GDP but did not significantly impact U.S. inflation. Specifically, it is found that, for the 2011Q2-2018Q4 post-QE period, real GDP per capita in the U.S. increased by an average of 231 dollars per quarter relative to how it would have changed had the QE programs not been conducted. Moreover, the results show that, in 2018Q4, ten years after the beginning of the QE programs, real GDP per capita in the U.S. was 14% higher relative to what it would have been during that quarter had there not been the QE programs. These findings contradict Williamson's (2017) informal natural experimental evidence and confirm the conclusions of VARs and new Keynesian DSGE models that the Federal Reserve's QE policies positively affected U.S. real GDP. The results suggest that the current U.S. and worldwide high inflation rates are likely not because of the QE programs implemented in response to the financial crisis that accompanied the COVID-19 pandemic. They are likely due to the unprecedentedly large fiscal stimulus packages used, the peculiar nature of the financial downturn itself, the negative supply shocks from the war in Ukraine, or a combination of these factors. This paper is the first study to measure the macroeconomic effects of QE using a design-based natural experimental approach.",
+            "published": "2023-05-21",
+            "authors": [
+              "Arnaud Cedric Kamkoum"
+            ],
+            "url": "https://arxiv.org/abs/2305.12318v1"
+          },
+          {
+            "id": "2508.04830v1",
+            "title": "Federal Reserve Communication and the COVID-19 Pandemic",
+            "summary": "In this study, we examine the Federal Reserve's communication strategies during the COVID-19 pandemic, comparing them with communication during previous periods of economic stress. Using specialized dictionaries tailored to COVID-19, unconventional monetary policy (UMP), and financial stability, combined with sentiment analysis and topic modeling techniques, we identify a distinct focus in Fed communication during the pandemic on financial stability, market volatility, social welfare, and UMP, characterized by notable contextual uncertainty. Through comparative analysis, we juxtapose the Fed's communication during the COVID-19 crisis with its responses during the dot-com and global financial crises, examining content, sentiment, and timing dimensions. Our findings reveal that Fed communication and policy actions were more reactive to the COVID-19 crisis than to previous crises. Additionally, declining sentiment related to financial stability in interest rate announcements and minutes anticipated subsequent accommodative monetary policy decisions. We further document that communicating about UMP has become the \"new normal\" for the Fed's Federal Open Market Committee meeting minutes and Chairman's speeches since the Global Financial Crisis, reflecting an institutional adaptation in communication strategy following periods of economic distress. These findings contribute to our understanding of how central bank communication evolves during crises and how communication strategies adapt to exceptional economic circumstances.",
+            "published": "2025-08-06",
+            "authors": [
+              "Jonathan Benchimol",
+              "Sophia Kazinnik",
+              "Yossi Saadon"
+            ],
+            "url": "https://arxiv.org/abs/2508.04830v1"
+          },
+          {
+            "id": "2312.16707v1",
+            "title": "Modeling Systemic Risk: A Time-Varying Nonparametric Causal Inference Framework",
+            "summary": "We propose a nonparametric and time-varying directed information graph (TV-DIG) framework to estimate the evolving causal structure in time series networks, thereby addressing the limitations of traditional econometric models in capturing high-dimensional, nonlinear, and time-varying interconnections among series. This framework employs an information-theoretic measure rooted in a generalized version of Granger-causality, which is applicable to both linear and nonlinear dynamics. Our framework offers advancements in measuring systemic risk and establishes meaningful connections with established econometric models, including vector autoregression and switching models. We evaluate the efficacy of our proposed model through simulation experiments and empirical analysis, reporting promising results in recovering simulated time-varying networks with nonlinear and multivariate structures. We apply this framework to identify and monitor the evolution of interconnectedness and systemic risk among major assets and industrial sectors within the financial network. We focus on cryptocurrencies' potential systemic risks to financial stability, including spillover effects on other sectors during crises like the COVID-19 pandemic and the Federal Reserve's 2020 emergency response. Our findings reveals significant, previously underrecognized pre-2020 influences of cryptocurrencies on certain financial sectors, highlighting their potential systemic risks and offering a systematic approach in tracking evolving cross-sector interactions within financial networks.",
+            "published": "2023-12-27",
+            "authors": [
+              "Jalal Etesami",
+              "Ali Habibnia",
+              "Negar Kiyavash"
+            ],
+            "url": "https://arxiv.org/abs/2312.16707v1"
+          }
+        ],
+        "citation_ids": [
+          "arxiv:2305.12318v1",
+          "arxiv:2508.04830v1",
+          "arxiv:2312.16707v1"
+        ]
+      },
+      "error": null
+    },
+    {
+      "rationale": "I will use Wikipedia to provide a general overview of the Federal Reserve's monetary policy responses to the 2008 financial crisis and COVID-19, and arXiv to find recent papers that compare the two responses. The other tools and queries are not necessary for this question. Still missing: differences in monetary policy tools used",
+      "tool": "wikipedia",
+      "arguments": {
+        "query": "Federal Reserve monetary policy response to COVID-19"
+      },
+      "output": {
+        "query": "Federal Reserve monetary policy response to COVID-19",
+        "hits": [
+          {
+            "citation_id": "wiki:10819",
+            "source": "wikipedia",
+            "title": "Federal Reserve",
+            "text": "The Federal Reserve System (often shortened to the Federal Reserve, or simply the Fed) is the central banking system of the United States. It was created on December 23, 1913, with the enactment of the Federal Reserve Act, after a series of financial panics led to the desire for central control of the American monetary system. Although an instrument of the U.S. government, the Federal Reserve System is considered an independent central bank due to its structural insulation from political interference. Over the years, events such as the Great Depression in the 1930s and the Great Recession during the 2000s have led to the expansion of central bank's remit.\nCongress established three key objectives for monetary policy in the Federal Reserve Act: maximizing employment, stabilizing prices, and moderating long-term interest rates. The first two objectives are sometimes referred to as the Federal Reserve's dual mandate. Its duties have expanded over the years, and include supervising and regulating banks, maintaining the stability of the financial system, and providing financial services to depository institutions, the U.S. government, and foreign official institutions. The Fed also conducts...\nFederal Reserve Banks upright=1.8|right|thumb|Map of the 12 Federal Reserve Districts, with the 12 Federal Reserve Banks marked as black squares, and all Branches within each district (24 total) marked as red circles. The Washington, DC, headquarters is marked with a star. (Also, a 25th branch in Buffalo, NY, was closed in 2008.) thumb|upright=1.8|The 12 Reserve Banks buildings in 1936 There are 12 Federal Reserve Banks, each of which is responsible for member banks located in its district. They are located in Boston, New York, Philadelphia, Cleveland, Richmond, Atlanta, Chicago, St. Louis, Minneapolis, Kansas City, Dallas, and San Francisco. The size of each district was set based upon the population distribution of the United States when the Federal Reserve Act was passed. The charter and organization of each bank is established by law and cannot be altered by the member banks. Each regional bank has a president, who is the chief executive officer of their bank. Each president is nominated by their bank's board of directors, but the nomination is contingent upon approval by the board of governors. Presidents serve five-year terms and may be reappointed. thumb|Plaque marking a bank as a member",
+            "url": "https://en.wikipedia.org/wiki/Federal_Reserve"
+          },
+          {
+            "citation_id": "wiki:15513110",
+            "source": "wikipedia",
+            "title": "History of Federal Open Market Committee actions",
+            "text": "This is a list of historical rate actions by the United States Federal Open Market Committee (FOMC). The FOMC controls the supply of credit to banks and the sale of treasury securities.\nThe Federal Open Market Committee meets every two months during the fiscal year. At scheduled meetings, the FOMC meets and makes any changes it sees as necessary, notably to the federal funds rate and the discount rate.  The committee may also take actions with a less firm target, such as an increasing liquidity by the sale of a set amount of Treasury bonds, or affecting the price of currencies both foreign and domestic by selling dollar reserves (such as during the Mexican peso bailout in 1994).\nKevin Warsh is the current chairperson of the Federal Reserve and the FOMC.\n\n\n== Famous actions ==\n\n\n=== Operation Twist (1961) ===\nThe Federal Open Market Committee action known as Operation Twist (named for the twist dance craze of the time) began in 1961. The intent was to flatten the yield curve in order to promote capital inflows and strengthen the dollar. The Fed utilized open market operations to shorten the maturity of public debt in the open market. It performs the 'twist' by selling some of the short term...",
+            "url": "https://en.wikipedia.org/wiki/History_of_Federal_Open_Market_Committee_actions"
+          }
+        ],
+        "citation_ids": [
+          "wiki:10819",
+          "wiki:15513110"
+        ]
+      },
+      "error": null
+    },
+    {
+      "rationale": "I will use Wikipedia to provide a general overview of the Federal Reserve's monetary policy responses to the 2008 financial crisis and COVID-19, and arXiv to find recent papers that compare the two responses. The other tools and queries are not necessary for this question. Still missing: differences in monetary policy tools used",
+      "tool": "arxiv",
+      "arguments": {
+        "query": "ti:COVID-19 and Federal Reserve response and 2008 financial crisis comparison"
+      },
+      "output": {
+        "query": "ti:COVID-19 and Federal Reserve response and 2008 financial crisis comparison",
+        "search_query": "all:covid- AND all:federal AND all:reserve AND all:response AND all:financial AND all:crisis AND submittedDate:[20211130 TO 20261130]",
+        "papers": [
+          {
+            "id": "2305.12318v1",
+            "title": "The Federal Reserve's Response to the Global Financial Crisis and Its Long-Term Impact: An Interrupted Time-Series Natural Experimental Analysis",
+            "summary": "This paper examines the monetary policies the Federal Reserve implemented in response to the Global Financial Crisis. More specifically, it analyzes the Federal Reserve's quantitative easing (QE) programs, liquidity facilities, and forward guidance operations conducted from 2007 to 2018. The essay's detailed examination of these policies culminates in an interrupted time-series (ITS) analysis of the long-term causal effects of the QE programs on U.S. inflation and real GDP. The results of this formal design-based natural experimental approach show that the QE operations positively affected U.S. real GDP but did not significantly impact U.S. inflation. Specifically, it is found that, for the 2011Q2-2018Q4 post-QE period, real GDP per capita in the U.S. increased by an average of 231 dollars per quarter relative to how it would have changed had the QE programs not been conducted. Moreover, the results show that, in 2018Q4, ten years after the beginning of the QE programs, real GDP per capita in the U.S. was 14% higher relative to what it would have been during that quarter had there not been the QE programs. These findings contradict Williamson's (2017) informal natural experimental evidence and confirm the conclusions of VARs and new Keynesian DSGE models that the Federal Reserve's QE policies positively affected U.S. real GDP. The results suggest that the current U.S. and worldwide high inflation rates are likely not because of the QE programs implemented in response to the financial crisis that accompanied the COVID-19 pandemic. They are likely due to the unprecedentedly large fiscal stimulus packages used, the peculiar nature of the financial downturn itself, the negative supply shocks from the war in Ukraine, or a combination of these factors. This paper is the first study to measure the macroeconomic effects of QE using a design-based natural experimental approach.",
+            "published": "2023-05-21",
+            "authors": [
+              "Arnaud Cedric Kamkoum"
+            ],
+            "url": "https://arxiv.org/abs/2305.12318v1"
+          },
+          {
+            "id": "2508.04830v1",
+            "title": "Federal Reserve Communication and the COVID-19 Pandemic",
+            "summary": "In this study, we examine the Federal Reserve's communication strategies during the COVID-19 pandemic, comparing them with communication during previous periods of economic stress. Using specialized dictionaries tailored to COVID-19, unconventional monetary policy (UMP), and financial stability, combined with sentiment analysis and topic modeling techniques, we identify a distinct focus in Fed communication during the pandemic on financial stability, market volatility, social welfare, and UMP, characterized by notable contextual uncertainty. Through comparative analysis, we juxtapose the Fed's communication during the COVID-19 crisis with its responses during the dot-com and global financial crises, examining content, sentiment, and timing dimensions. Our findings reveal that Fed communication and policy actions were more reactive to the COVID-19 crisis than to previous crises. Additionally, declining sentiment related to financial stability in interest rate announcements and minutes anticipated subsequent accommodative monetary policy decisions. We further document that communicating about UMP has become the \"new normal\" for the Fed's Federal Open Market Committee meeting minutes and Chairman's speeches since the Global Financial Crisis, reflecting an institutional adaptation in communication strategy following periods of economic distress. These findings contribute to our understanding of how central bank communication evolves during crises and how communication strategies adapt to exceptional economic circumstances.",
+            "published": "2025-08-06",
+            "authors": [
+              "Jonathan Benchimol",
+              "Sophia Kazinnik",
+              "Yossi Saadon"
+            ],
+            "url": "https://arxiv.org/abs/2508.04830v1"
+          }
+        ],
+        "citation_ids": [
+          "arxiv:2305.12318v1",
+          "arxiv:2508.04830v1"
+        ]
+      },
+      "error": null
+    },
+    {
+      "rationale": "I will use Wikipedia to find the Federal Reserve's monetary policy response to the 2008 financial crisis and COVID-19, and arXiv to find recent papers that compare the two responses. The other tools and queries are unnecessary because the question only asks for a comparison of the Federal Reserve's responses to two specific events, and the relevant information can be found in Wikipedia and arXiv. Still missing: 2008 financial crisis vs COVID-19",
+      "tool": "wikipedia",
+      "arguments": {
+        "query": "Federal Reserve monetary policy response to COVID-19"
+      },
+      "output": null,
+      "error": "duplicate query"
+    },
+    {
+      "rationale": "I will use Wikipedia to find the Federal Reserve's monetary policy response to the 2008 financial crisis and COVID-19, and arXiv to find recent papers that compare the two responses. The other tools and queries are unnecessary because the question only asks for a comparison of the Federal Reserve's responses to two specific events, and the relevant information can be found in Wikipedia and arXiv. Still missing: 2008 financial crisis vs COVID-19",
+      "tool": "arxiv",
+      "arguments": {
+        "query": "ti:COVID-19 and Federal Reserve response and 2008 financial crisis comparison"
+      },
+      "output": null,
+      "error": "duplicate query"
+    }
+  ],
+  "evidence": [
+    {
+      "citation_id": "wiki:19380102",
+      "source": "wikipedia",
+      "title": "Federal Reserve responses to the subprime crisis",
+      "text": "The U.S. central banking system, the Federal Reserve, in partnership with central banks around the world, took several steps to address the subprime mortgage crisis.  Federal Reserve Chairman Ben Bernanke stated in early 2008: \"Broadly, the Federal Reserve\u2019s response has followed two tracks: efforts to support market liquidity and functioning and the pursuit of our macroeconomic objectives through monetary policy.\" A 2011 study by the Government Accountability Office found that \"on numerous occasions in 2008 and 2009, the Federal Reserve Board invoked emergency authority under the Federal Reserve Act of 1913 to authorize new broad-based programs and financial assistance to individual institutions to stabilize financial markets. Loans outstanding for the emergency programs peaked at more than $1 (~$1.00 in 2025) trillion in late 2008.\"\nBroadly stated, the Fed chose to provide a \"blank cheque\" for the banks, instead of providing liquidity and taking over. It did not shut down or clean up most troubled banks; and did not force out bank management or any bank officials responsible for taking bad risks, despite the fact that most of them had major roles in driving to disaster their institutions...",
+      "url": "https://en.wikipedia.org/wiki/Federal_Reserve_responses_to_the_subprime_crisis"
+    },
+    {
+      "citation_id": "wiki:10819",
+      "source": "wikipedia",
+      "title": "Federal Reserve",
+      "text": "The Federal Reserve System (often shortened to the Federal Reserve, or simply the Fed) is the central banking system of the United States. It was created on December 23, 1913, with the enactment of the Federal Reserve Act, after a series of financial panics led to the desire for central control of the American monetary system. Although an instrument of the U.S. government, the Federal Reserve System is considered an independent central bank due to its structural insulation from political interference. Over the years, events such as the Great Depression in the 1930s and the Great Recession during the 2000s have led to the expansion of central bank's remit.\nCongress established three key objectives for monetary policy in the Federal Reserve Act: maximizing employment, stabilizing prices, and moderating long-term interest rates. The first two objectives are sometimes referred to as the Federal Reserve's dual mandate. Its duties have expanded over the years, and include supervising and regulating banks, maintaining the stability of the financial system, and providing financial services to depository institutions, the U.S. government, and foreign official institutions. The Fed also conducts...",
+      "url": "https://en.wikipedia.org/wiki/Federal_Reserve"
+    },
+    {
+      "citation_id": "arxiv:2305.12318v1",
+      "source": "arxiv",
+      "title": "The Federal Reserve's Response to the Global Financial Crisis and Its Long-Term Impact: An Interrupted Time-Series Natural Experimental Analysis",
+      "text": "The Federal Reserve's Response to the Global Financial Crisis and Its Long-Term Impact: An Interrupted Time-Series Natural Experimental Analysis. 2023-05-21. Arnaud Cedric Kamkoum. This paper examines the monetary policies the Federal Reserve implemented in response to the Global Financial Crisis. More specifically, it analyzes the Federal Reserve's quantitative easing (QE) programs, liquidity facilities, and forward guidance operations conducted from 2007 to 2018. The essay's detailed examination of these policies culminates in an interrupted time-series (ITS) analysis of the long-term causal effects of the QE programs on U.S. inflation and real GDP. The results of this formal design-based natural experimental approach show that the QE operations positively affected U.S. real GDP but did not significantly impact U.S. inflation. Specifically, it is found that, for the 2011Q2-2018Q4 post-QE period, real GDP per capita in the U.S. increased by an average of 231 dollars per quarter relative to how it would have changed had the QE programs not been conducted. Moreover, the results show that, in 2018Q4, ten years after the beginning of the QE programs, real GDP per capita in the U.S. was 14% higher relative to what it would have been during that quarter had there not been the QE programs. These findings contradict Williamson's (2017) informal natural experimental evidence and confirm the conclusions of VARs and new Keynesian DSGE models that the Federal Reserve's QE policies positively affected U.S. real GDP. The results suggest that the current U.S. and worldwide high inflation rates are likely not because of the QE programs implemented in response to the financial crisis that accompanied the COVID-19 pandemic. They are likely due to the unprecedentedly large fiscal stimulus packages used, the peculiar nature of the financial downturn itself, the negative supply shocks from the war in Ukraine, or a combination of these factors. This paper is the first study to measure the macroeconomic effects of QE using a design-based natural experimental approach.",
+      "url": "https://arxiv.org/abs/2305.12318v1"
+    },
+    {
+      "citation_id": "arxiv:2508.04830v1",
+      "source": "arxiv",
+      "title": "Federal Reserve Communication and the COVID-19 Pandemic",
+      "text": "Federal Reserve Communication and the COVID-19 Pandemic. 2025-08-06. Jonathan Benchimol, Sophia Kazinnik, Yossi Saadon. In this study, we examine the Federal Reserve's communication strategies during the COVID-19 pandemic, comparing them with communication during previous periods of economic stress. Using specialized dictionaries tailored to COVID-19, unconventional monetary policy (UMP), and financial stability, combined with sentiment analysis and topic modeling techniques, we identify a distinct focus in Fed communication during the pandemic on financial stability, market volatility, social welfare, and UMP, characterized by notable contextual uncertainty. Through comparative analysis, we juxtapose the Fed's communication during the COVID-19 crisis with its responses during the dot-com and global financial crises, examining content, sentiment, and timing dimensions. Our findings reveal that Fed communication and policy actions were more reactive to the COVID-19 crisis than to previous crises. Additionally, declining sentiment related to financial stability in interest rate announcements and minutes anticipated subsequent accommodative monetary policy decisions. We further document that communicating about UMP has become the \"new normal\" for the Fed's Federal Open Market Committee meeting minutes and Chairman's speeches since the Global Financial Crisis, reflecting an institutional adaptation in communication strategy following periods of economic distress. These findings contribute to our understanding of how central bank communication evolves during crises and how communication strategies adapt to exceptional economic circumstances.",
+      "url": "https://arxiv.org/abs/2508.04830v1"
+    },
+    {
+      "citation_id": "arxiv:2312.16707v1",
+      "source": "arxiv",
+      "title": "Modeling Systemic Risk: A Time-Varying Nonparametric Causal Inference Framework",
+      "text": "Modeling Systemic Risk: A Time-Varying Nonparametric Causal Inference Framework. 2023-12-27. Jalal Etesami, Ali Habibnia, Negar Kiyavash. We propose a nonparametric and time-varying directed information graph (TV-DIG) framework to estimate the evolving causal structure in time series networks, thereby addressing the limitations of traditional econometric models in capturing high-dimensional, nonlinear, and time-varying interconnections among series. This framework employs an information-theoretic measure rooted in a generalized version of Granger-causality, which is applicable to both linear and nonlinear dynamics. Our framework offers advancements in measuring systemic risk and establishes meaningful connections with established econometric models, including vector autoregression and switching models. We evaluate the efficacy of our proposed model through simulation experiments and empirical analysis, reporting promising results in recovering simulated time-varying networks with nonlinear and multivariate structures. We apply this framework to identify and monitor the evolution of interconnectedness and systemic risk among major assets and industrial sectors within the financial network. We focus on cryptocurrencies' potential systemic risks to financial stability, including spillover effects on other sectors during crises like the COVID-19 pandemic and the Federal Reserve's 2020 emergency response. Our findings reveals significant, previously underrecognized pre-2020 influences of cryptocurrencies on certain financial sectors, highlighting their potential systemic risks and offering a systematic approach in tracking evolving cross-sector interactions within financial networks.",
+      "url": "https://arxiv.org/abs/2312.16707v1"
+    },
+    {
+      "citation_id": "wiki:15513110",
+      "source": "wikipedia",
+      "title": "History of Federal Open Market Committee actions",
+      "text": "This is a list of historical rate actions by the United States Federal Open Market Committee (FOMC). The FOMC controls the supply of credit to banks and the sale of treasury securities.\nThe Federal Open Market Committee meets every two months during the fiscal year. At scheduled meetings, the FOMC meets and makes any changes it sees as necessary, notably to the federal funds rate and the discount rate.  The committee may also take actions with a less firm target, such as an increasing liquidity by the sale of a set amount of Treasury bonds, or affecting the price of currencies both foreign and domestic by selling dollar reserves (such as during the Mexican peso bailout in 1994).\nKevin Warsh is the current chairperson of the Federal Reserve and the FOMC.\n\n\n== Famous actions ==\n\n\n=== Operation Twist (1961) ===\nThe Federal Open Market Committee action known as Operation Twist (named for the twist dance craze of the time) began in 1961. The intent was to flatten the yield curve in order to promote capital inflows and strengthen the dollar. The Fed utilized open market operations to shorten the maturity of public debt in the open market. It performs the 'twist' by selling some of the short term...",
+      "url": "https://en.wikipedia.org/wiki/History_of_Federal_Open_Market_Committee_actions"
+    }
+  ],
+  "answer": {
+    "answer": "The Federal Reserve provided a 'blank cheque' for banks during the 2008 financial crisis, instead of providing liquidity and taking over. The Fed did not shut down or clean up most troubled banks during the 2008 financial crisis. The Federal Reserve's response to the 2008 financial crisis involved invoking emergency authority under the Federal Reserve Act of 1913 to authorize new broad-based programs and financial assistance to individual institutions. The Federal Reserve's response to the COVID-19 pandemic involved a more reactive approach, with a focus on financial stability, market volatility, social welfare, and unconventional monetary policy. The Federal Reserve's communication during the COVID-19 pandemic was characterized by notable contextual uncertainty, with a focus on financial stability, market volatility, social welfare, and unconventional monetary policy. Inference: The Federal Reserve's response to the 2008 financial crisis was more proactive than its response to the COVID-19 pandemic. The Federal Reserve's communication during the COVID-19 pandemic was more reactive than its communication during previous periods of economic stress.",
+    "refused": false,
+    "facts": [
+      {
+        "text": "The Federal Reserve provided a 'blank cheque' for banks during the 2008 financial crisis, instead of providing liquidity and taking over.",
+        "citation_ids": [
+          "wiki:19380102"
+        ],
+        "reason": null
+      },
+      {
+        "text": "The Fed did not shut down or clean up most troubled banks during the 2008 financial crisis.",
+        "citation_ids": [
+          "wiki:19380102"
+        ],
+        "reason": null
+      },
+      {
+        "text": "The Federal Reserve's response to the 2008 financial crisis involved invoking emergency authority under the Federal Reserve Act of 1913 to authorize new broad-based programs and financial assistance to individual institutions.",
+        "citation_ids": [
+          "wiki:19380102"
+        ],
+        "reason": null
+      },
+      {
+        "text": "The Federal Reserve's response to the COVID-19 pandemic involved a more reactive approach, with a focus on financial stability, market volatility, social welfare, and unconventional monetary policy.",
+        "citation_ids": [
+          "arxiv:2508.04830v1"
+        ],
+        "reason": null
+      },
+      {
+        "text": "The Federal Reserve's communication during the COVID-19 pandemic was characterized by notable contextual uncertainty, with a focus on financial stability, market volatility, social welfare, and unconventional monetary policy.",
+        "citation_ids": [
+          "arxiv:2508.04830v1"
+        ],
+        "reason": null
+      }
+    ],
+    "inferences": [
+      "The Federal Reserve's response to the 2008 financial crisis was more proactive than its response to the COVID-19 pandemic.",
+      "The Federal Reserve's communication during the COVID-19 pandemic was more reactive than its communication during previous periods of economic stress."
+    ],
+    "unverified": [],
+    "citation_ids": [
+      "wiki:19380102",
+      "arxiv:2508.04830v1"
+    ],
+    "dropped_citation_ids": []
+  }
+}

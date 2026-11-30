@@ -6,6 +6,9 @@ from research_agent.models import Evidence, ToolResult
 
 API = "https://en.wikipedia.org/w/api.php"
 TAG = re.compile(r"<[^>]+>")
+_TOKEN = re.compile(r"[a-z0-9]{4,}")
+_LINK = re.compile(r"\[\[(?:[^|\]]*\|)?([^\]]+)\]\]")
+_TEMPLATE = re.compile(r"\{\{[^{}]*\}\}")
 
 
 def strip_html(text: str) -> str:
@@ -54,6 +57,8 @@ class WikipediaTool:
             if not pageid or not title:
                 continue
             extract = self._extract(pageid) or strip_html(hit.get("snippet") or "")
+            if len(evidence) == 0:
+                extract = (extract + "\n" + self._matching_section(title, query)).strip()
             url = "https://en.wikipedia.org/wiki/" + quote(title.replace(" ", "_"), safe="()'")
             item = Evidence(
                 citation_id=f"wiki:{pageid}",
@@ -86,3 +91,43 @@ class WikipediaTool:
             return ""
         page = payload.get("query", {}).get("pages", {}).get(str(pageid), {})
         return (page.get("extract") or "").strip()
+
+    def _matching_section(self, title: str, query: str) -> str:
+        """The lead extract omits later sections. Ratios for Basel III are one example."""
+        wanted = {token for token in _TOKEN.findall(query.lower()) if token not in {"what", "when", "with", "from", "that", "this", "have"}}
+        if not wanted:
+            return ""
+        try:
+            listed = json.loads(self.http.get(API + "?" + urlencode({
+                "action": "parse", "page": title, "prop": "sections", "format": "json",
+            })))
+        except Exception:
+            return ""
+        best_index = ""
+        best_score = 0
+        for section in listed.get("parse", {}).get("sections", []):
+            if int(section.get("toclevel") or 9) > 2:
+                continue
+            score = sum(token in section.get("line", "").lower() for token in wanted)
+            if score > best_score:
+                best_score = score
+                best_index = section.get("index") or ""
+        if best_score == 0 or not best_index:
+            return ""
+        try:
+            parsed = json.loads(self.http.get(API + "?" + urlencode({
+                "action": "parse", "page": title, "prop": "wikitext", "section": best_index, "format": "json",
+            })))
+        except Exception:
+            return ""
+        wikitext = parsed.get("parse", {}).get("wikitext", {})
+        raw = wikitext.get("*", "") if isinstance(wikitext, dict) else ""
+        return _plain_wiki(raw)[:1500]
+
+
+def _plain_wiki(raw: str) -> str:
+    text = _TEMPLATE.sub(" ", raw)
+    text = _LINK.sub(r"\1", text)
+    text = re.sub(r"'''?|==+", " ", text)
+    text = TAG.sub(" ", text)
+    return " ".join(text.split())

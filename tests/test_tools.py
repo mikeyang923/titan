@@ -63,6 +63,21 @@ def test_wikipedia_search_and_extract():
     assert result.evidence[0].url.endswith("Discount_window")
 
 
+def test_wikipedia_includes_a_section_that_matches_the_query():
+    http = MapHttp(
+        {
+            "list=search": json.dumps(WIKI_SEARCH),
+            "prop=extracts": json.dumps(WIKI_EXTRACT),
+            "prop=sections": json.dumps({"parse": {"sections": [
+                {"index": "3", "toclevel": 2, "line": "CET1 capital requirements"},
+            ]}}),
+            "prop=wikitext": json.dumps({"parse": {"wikitext": {"*": "Banks must hold a minimum CET1 ratio of 4.5%."}}}),
+        }
+    )
+    result = WikipediaTool(http).run("Basel III capital requirements")
+    assert "4.5%" in result.evidence[0].text
+
+
 def test_arxiv_parser_and_tool():
     papers = parse_arxiv(ARXIV_XML)
     assert papers[0]["id"] == "2401.00001v2"

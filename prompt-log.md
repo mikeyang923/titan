@@ -402,3 +402,37 @@ pls commit the code changes now
 Committed as `3f06f31` on `main`: **Ground answers in retrieved sources and replace the eval traces.**
 
 The commit includes the answer-quality changes, the README, the current eval traces, and `prompt-log.md`. The working tree is clean. The branch is one commit ahead of `origin/main` and has not been pushed.
+
+## 2026-11-30 11:52:39 EST — user
+
+It's much better. The main remaining gap is Tier 2: we need 2 examples where multi-step actually produces a better answer than single-pass, not just more sources.
+
+Pls focus on the following:
+- Q2 should include actual capital requirement percentages if supported by evidence.
+- Q3 should summarize the papers' findings, not just list titles.
+- Q4 and Q6 need better coverage of the question. Have the planner identify missing subtopics and refine searches accordingly. Don't hardcode the reference questions.
+- Add a few fresh routing questions to check generalization beyond the previous 5.
+
+Check whether retrieval quality, context truncation or the 8B model is the main bottleneck before changing the architecture.
+
+Rerun affected evaluations and tests, update README with actual results. Also verify setup instructions work from a clean checkout, including Linux.
+
+Keep changes minimal. No major refactoring or new features. Report remaining issues honestly. 
+MAKE SURE all things are completed within 15 minutes (hard-limit).
+
+## 2026-11-30 12:10:14 EST — assistant
+
+The weak answers were not one bottleneck. Basel III’s lead extract is about 1,200 characters and has no CET1 ratio; **4.5%** is in a later section. The credit-risk abstracts already contain result sentences inside the 1,500 characters sent to the model, and the 8B model still summarized the setup. For Q4 and Q6, the planner was repeating the first query instead of naming the missing part.
+
+`uv run pytest` passed **40 tests**. Two multi-step answers are actually better than single-pass:
+
+- **Q2.** Multi-step states the minimum CET1 ratio of **4.5%** of risk-weighted assets. Single-pass never states a ratio. The saved multi-step sentence still has wiki list markers (`* 4.5% Plus: * A mandatory`). Trace: `evals/outputs/20261130T170524Z.json`.
+- **Q4.** Single-pass stays on 2008 (a “blank cheque,” no cleanup of troubled banks, emergency loans above $1 trillion in late 2008). Its COVID lines are inferences. Multi-step adds papers and says the COVID response was more reactive and focused on financial stability, market volatility, social welfare, and unconventional policy. The “more proactive in 2008” line is still an inference.
+
+**Q3** now describes the papers: eight methods for default risk, a tree-boosting plus spatio-temporal model for mortgage default, linear discriminant analysis, and the effect of missing values, noise, outliers, and label errors. It does not use the sharper abstract lines (“we find that … are more accurate”).
+
+**Q6** multi-step is not better. Both modes give the same inversion definition. The extra round adds a generic unemployment definition and drops the paper’s point that restoring bank profits is not shown to ensure a recovery.
+
+Routing on eight questions, including three new ones (Securities Exchange Act, diffusion models, best hotel in Paris), is **8/8 exact, mean precision 1, mean recall 1**.
+
+Linux: this machine has no Docker, so the checkout was not executed in a Linux container. The README now gives `brew install ollama` on macOS and `curl -fsSL https://ollama.com/install.sh | sh` on Linux. After that, `uv` and `pytest` are the same. `uv run pytest` was run here on macOS.

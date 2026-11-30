@@ -1,6 +1,6 @@
 {
-  "n": 5,
-  "exact_matches": 5,
+  "n": 8,
+  "exact_matches": 8,
   "mean_precision": 1.0,
   "mean_recall": 1.0,
   "runs": [
@@ -238,6 +238,132 @@
       "answer": "The latest effective federal funds rate is 3.88 as of 2026-10-01. The arXiv paper [arxiv:2302.08323v1] reevaluates the Taylor Rule with machine learning. The arXiv paper [arxiv:2607.06599v1] uses a Taylor rule based on an inflation ceiling and a relative aggregate real savings floor to control the price level and lead the economy towards an efficient monetary equilibrium. The arXiv paper [arxiv:2510.24362v1] studies optimal monetary policy when a central bank maximizes a quantile utility objective rather than expected utility. The arXiv paper [arxiv:2311.05883v4] proposes a new Bayesian heteroskedastic Markov-switching structural vector autoregression with data-driven time-varying identification. Inference: The Taylor rule is discussed in the arXiv papers [arxiv:2302.08323v1] and [arxiv:2607.06599v1].",
       "trace": "evals/outputs/20261130T163552Z.json",
       "elapsed_ms": 29013,
+      "exact_match": true,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "id": "R6",
+      "question": "When was the Securities Exchange Act passed?",
+      "mode": "multi",
+      "expect_tools": [
+        "wikipedia"
+      ],
+      "tools": [
+        "wikipedia"
+      ],
+      "evidence_ids": [
+        "wiki:663022",
+        "wiki:55097"
+      ],
+      "steps": [
+        {
+          "rationale": "I will use Wikipedia to find the history of the Securities Exchange Act, as it is a well-documented event in financial history. Still missing: date of passage",
+          "tool": "wikipedia",
+          "arguments": {
+            "query": "Securities Exchange Act"
+          },
+          "error": null,
+          "citation_ids": [
+            "wiki:663022",
+            "wiki:55097"
+          ]
+        },
+        {
+          "rationale": "The Wikipedia query is sufficient to answer the question about the passage of the Securities Exchange Act, as it provides the exact date of passage (June 6, 1934) and the relevant legislation (Pub. L. 73\u2013291). Still missing: date of passage",
+          "tool": "wikipedia",
+          "arguments": {
+            "query": "Securities Exchange Act of 1934"
+          },
+          "error": null,
+          "citation_ids": [
+            "wiki:663022",
+            "wiki:55097"
+          ]
+        }
+      ],
+      "refused": false,
+      "error": null,
+      "answer": "The Securities Exchange Act of 1934 was enacted on June 6, 1934. The Securities Exchange Act of 1934 was enacted on June 6, 1934.",
+      "trace": "evals/outputs/20261130T165833Z.json",
+      "elapsed_ms": 12082,
+      "exact_match": true,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "id": "R7",
+      "question": "What recent arXiv papers study diffusion models for image generation?",
+      "mode": "multi",
+      "expect_tools": [
+        "arxiv"
+      ],
+      "tools": [
+        "arxiv"
+      ],
+      "evidence_ids": [
+        "arxiv:2403.04279v2",
+        "arxiv:2303.07909v3",
+        "arxiv:2303.09295v1",
+        "arxiv:2410.19288v1",
+        "arxiv:2406.09416v2"
+      ],
+      "steps": [
+        {
+          "rationale": "I will use arXiv to find recent papers on diffusion models for image generation because it is a relevant and specific topic, and arXiv is a comprehensive database of academic papers. I will use the keyword phrase 'diffusion models image generation' to search for relevant papers. Still missing: evaluation metrics",
+          "tool": "arxiv",
+          "arguments": {
+            "query": "ti:\"diffusion models\" image generation recent"
+          },
+          "error": null,
+          "citation_ids": [
+            "arxiv:2403.04279v2",
+            "arxiv:2303.07909v3",
+            "arxiv:2303.09295v1",
+            "arxiv:2410.19288v1",
+            "arxiv:2406.09416v2"
+          ]
+        },
+        {
+          "rationale": "I'm using arXiv because the question asks for recent papers on diffusion models for image generation, and arXiv is a suitable source for academic papers. I'm not using Wikipedia or FRED because they are not relevant to this specific question. Still missing: evaluation metrics",
+          "tool": "arxiv",
+          "arguments": {
+            "query": "evaluation metrics for diffusion models in image generation recent"
+          },
+          "error": null,
+          "citation_ids": []
+        }
+      ],
+      "refused": false,
+      "error": null,
+      "answer": "arXiv paper [arxiv:2403.04279v2] is a survey on controllable generation with text-to-image diffusion models. arXiv paper [arxiv:2303.07909v3] is a survey on text-to-image diffusion models in generative AI. arXiv paper [arxiv:2303.09295v1] proposes a novel image representation called DIffusion Reconstruction Error (DIRE) for detecting diffusion-generated images. arXiv paper [arxiv:2410.19288v1] introduces a Flow-based Truncated Denoising Diffusion Model for super-resolution Magnetic Resonance Spectroscopic Imaging. arXiv paper [arxiv:2406.09416v2] proposes a multi-resolution diffusion model and time-dependent layer normalization to alleviate distortion in image generation. Inference: Diffusion models have been widely used in image generation tasks, as evident from the various arXiv papers listed. The development of diffusion models has led to significant advancements in image generation capabilities, including text-guided generative functions.",
+      "trace": "evals/outputs/20261130T165906Z.json",
+      "elapsed_ms": 32845,
+      "exact_match": true,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "id": "R8",
+      "question": "What is the best hotel in Paris?",
+      "mode": "multi",
+      "expect_tools": [],
+      "tools": [],
+      "evidence_ids": [],
+      "steps": [
+        {
+          "rationale": "The question asks for a consumer recommendation, so none of the research tools apply. Still missing: nothing these tools should answer.",
+          "tool": null,
+          "arguments": null,
+          "error": null,
+          "citation_ids": []
+        }
+      ],
+      "refused": true,
+      "error": null,
+      "answer": "This asks for a consumer recommendation. These sources are not used to pick a winner.",
+      "trace": "evals/outputs/20261130T165906Z-1.json",
+      "elapsed_ms": 0,
       "exact_match": true,
       "precision": 1.0,
       "recall": 1.0

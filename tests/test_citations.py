@@ -71,6 +71,25 @@ def test_empty_facts_fall_back_to_retrieved_titles():
     assert answer.facts[0].citation_ids == ["arxiv:1"]
 
 
+def test_empty_facts_use_a_result_sentence_from_the_abstract():
+    evidence = [
+        Evidence(
+            "arxiv:1",
+            "arxiv",
+            "Credit scoring paper",
+            "Banks use scores. On a mortgage credit risk data set, we find that predictive default probabilities are more accurate.",
+            "https://arxiv.org/abs/1",
+        )
+    ]
+    answer = validate_answer(
+        {"answer": "", "refused": False, "facts": [], "inferences": [], "citation_ids": []},
+        {"arxiv:1"},
+    )
+    finalize_answer(answer, evidence)
+    assert "more accurate" in answer.answer
+    assert answer.facts[0].citation_ids == ["arxiv:1"]
+
+
 def test_routing_scores_report_exact_match_precision_and_recall():
     spec = importlib.util.spec_from_file_location("run_batch", "evals/run_batch.py")
     module = importlib.util.module_from_spec(spec)
