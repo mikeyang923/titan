@@ -2,7 +2,7 @@
 
 Approved changes now in the code: `prompt-log.md` and `evals/outputs/` are tracked. Logging failures are printed and shown on prompt submit. Single-pass runs every tool call from the one planning round. Facts with invalid citations are marked unverified, not moved to inferences. Every run writes a JSON trace. FRED series ids are read from the public CSV without an API key; `FRED_API_KEY` adds phrase search. The eight questions are in `evals/questions.json`.
 
-Status: M1–M3 are implemented. The eight-question multi-step run and the Q4/Q6 comparison are produced by `evals/run_batch.py`.
+Status: the agent, routing eval, eight-question run, and Q4/Q6 comparison are in `evals/outputs/`. The README reports the actual answers.
 
 Measured on this machine (2026-11-30):
 

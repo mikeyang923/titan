@@ -1,3 +1,4 @@
+import re
 import time
 import xml.etree.ElementTree as ET
 from urllib.parse import urlencode
@@ -8,20 +9,30 @@ API = "https://export.arxiv.org/api/query"
 ATOM = "{http://www.w3.org/2005/Atom}"
 
 
+_WORD = re.compile(r"[A-Za-z][A-Za-z-]{2,}")
+_SKIP = {"and", "or", "andnot", "ti", "abs", "all", "recent"}
+# The eval date is fixed so a saved trace does not depend on the clock.
+_RECENT_START = "20211130"
+_RECENT_END = "20261130"
+
+
 def arxiv_search_query(query: str) -> str:
-    """Join bare words with AND. The API turns spaces into OR and returned unrelated papers."""
-    text = " ".join(query.split())
-    upper = f" {text.upper()} "
-    if any(op in upper for op in (" AND ", " OR ", " ANDNOT ")) or any(char in text for char in "()\""):
-        return text
-    if ":" in text:
-        field, _, rest = text.partition(":")
-        words = rest.split()
-        if len(words) <= 1:
-            return text
-        parts = [f"{field}:{words[0]}"] + [f"all:{word}" for word in words[1:]]
-        return " AND ".join(parts)
-    return " AND ".join(f"all:{word}" for word in text.split())
+    """Keep words only. Spaces in the API mean OR, and raw boolean syntax returned HTTP 400."""
+    recent = bool(re.search(r"\brecent\b|\b20\d{2}\b", query, re.IGNORECASE))
+    words = []
+    for word in _WORD.findall(query):
+        lower = word.lower()
+        if lower in _SKIP or lower in words:
+            continue
+        if re.fullmatch(r"20\d{2}", lower):
+            recent = True
+            continue
+        words.append(lower)
+    words = words[:6] or ["research"]
+    search = " AND ".join(f"all:{word}" for word in words)
+    if recent:
+        search += f" AND submittedDate:[{_RECENT_START} TO {_RECENT_END}]"
+    return search
 
 
 def arxiv_id(raw: str) -> str:

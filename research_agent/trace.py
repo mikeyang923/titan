@@ -6,10 +6,17 @@ from pathlib import Path
 from research_agent.models import RunResult
 
 
+def _display_path(path: Path) -> str:
+    resolved = path.resolve()
+    try:
+        return str(resolved.relative_to(Path.cwd().resolve()))
+    except ValueError:
+        return str(path)
+
+
 def write_trace(result: RunResult, directory: Path) -> str:
     directory.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    payload = _dumps(result).encode("utf-8")
     for index in range(1000):
         name = f"{stamp}.json" if index == 0 else f"{stamp}-{index}.json"
         path = directory / name
@@ -17,9 +24,10 @@ def write_trace(result: RunResult, directory: Path) -> str:
             fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
         except FileExistsError:
             continue
+        result.trace_path = _display_path(path)
         with os.fdopen(fd, "wb") as handle:
-            handle.write(payload)
-        return str(path)
+            handle.write(_dumps(result).encode("utf-8"))
+        return result.trace_path
     raise RuntimeError(f"could not write a unique trace for {stamp}")
 
 

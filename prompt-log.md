@@ -354,3 +354,51 @@ All five Bugbot findings were real. Each one is fixed, and `uv run pytest` passe
 - **Compare prerequisite.** `--set compare` exits with `Missing …/reference_multi_summary.json. Run --set reference or --set all before --set compare.` when that file is absent. `--set all` still writes the file before reading it.
 - **Missing single-pass rows.** `compare()` exits naming the question ids that have no single-pass row. The same check runs when a reference question's text is not in the single-pass results.
 - **Ollama response shape.** A chat body without a string `message.content` raises `RuntimeError` that says so, and includes Ollama's `error` text when it is present. A blank content string is still returned, so the existing JSON repair retry can run.
+
+## 2026-11-30 11:29:50 EST — user
+
+I reviewed the code and eval results, lets focus on quality now.
+
+- In agent.py, print source titles and URLs, not just citation ids. The free-form answer currently bypasses citation validation, pls fix that too.
+- Dedup evidence by citation id. Stop early when we have sufficient evidence or subsequent rounds aren't adding useful information.
+- Improve tool selection. 1/5 exact match is pretty low. Avoid unnecessary tools, but don't hardcode question-specific routing. Report both exact match and tool precision/recall.
+- Simplify arxiv query generation to avoid malformed expressions. For recent research, consider publication dates.
+- Keep answers concise, Q8's 42 facts and 35 inferences is way too much. Fix contradictory statements and avoid undated rate claims.
+- Use relative paths in eval artifacts.
+
+Rerun the tests and affected eval questions. Make sure the saved results match the final implementation.
+
+Also finish README based on the original assessment requirements, especially architecture, actual performance, single vs multi-step answers for Q4/Q6, limitations and what we'd improve with more time. Include actual answers, not just tool counts.
+
+Don't add unnecessary dependencies or do a major refactor at this point. Focus on correctness and making the submission easy to run/review.
+
+Report actual results and remaining issues when done.
+
+## 2026-11-30 11:41:10 EST — assistant
+
+The printed answer is now the validated facts and at most two inferences, with source titles and URLs. `uv run pytest` passed **38 tests**. Routing on the five held-out questions is **5/5 exact, mean precision 1, mean recall 1**.
+
+The free-form paragraph is no longer what gets shown. A fact needs a retrieved citation id. A rate or “recent years” claim with no calendar year is unverified. Evidence is deduped by citation id, and a round that adds no new id stops the loop. arXiv queries keep words only, join them with `AND`, and add `submittedDate:[20211130 TO 20261130]` when the question says recent or includes a year. Trace paths are relative (`evals/outputs/...`).
+
+**Reference answers** (`evals/outputs/reference_multi_summary.json`):
+
+1. The discount window is short-term borrowing from the central bank. The discount rate is distinct from the prime rate and the federal funds rate. The undated “about a percentage point above the federal funds rate” claim was dropped.
+2. Basel III was published in September 2010. The standards are capital-to-asset ratios, including a solvency ratio and a leverage ratio, and countries have to enact them.
+3. The model did not produce a quotable sentence. The answer lists five 2022–2025 papers, including “The Impact of Feature Selection and Transformation on Machine Learning Methods in Determining the Credit Scoring.”
+4. Multi-step adds the Quantitative easing page and one sentence that QE began in Japan and was used widely in the US after 2008. Both modes cite the same two papers and infer that the 2008 response was more proactive. That contrast is labeled an inference.
+5. UNRATE is **4.1 on 2026-10-01**. The comparison date **2025-10-01 has no observation**. The change uses **2025-09-01 (4.4)**, so **−0.3**.
+6. Single-pass and multi-step are the same answer. A sustained inversion has preceded US recessions. The second round added no new citation id. The paper is “Is the Monetary Transmission Mechanism Broken?” (`arxiv:2501.06575`), not a yield-curve survey.
+7. Refused with no tools: these sources are not used to pick a restaurant.
+8. RSA, Diffie-Hellman, and elliptic-curve cryptography are exposed to quantum computers. Banks are working on quantum-safe links. Five facts and two inferences.
+
+The README has the full Q4 and Q6 wording, the architecture, and the limits. This pass is not committed. `aac6b20` still has the earlier traces.
+
+## 2026-11-30 11:47:42 EST — user
+
+pls commit the code changes now
+
+## 2026-11-30 11:48:13 EST — assistant
+
+Committed as `3f06f31` on `main`: **Ground answers in retrieved sources and replace the eval traces.**
+
+The commit includes the answer-quality changes, the README, the current eval traces, and `prompt-log.md`. The working tree is clean. The branch is one commit ahead of `origin/main` and has not been pushed.

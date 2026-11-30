@@ -1,0 +1,116 @@
+{
+  "question": "What are the Basel III capital requirements for banks?",
+  "mode": "multi",
+  "model": "llama3.1:8b",
+  "elapsed_ms": 17212,
+  "error": null,
+  "steps": [
+    {
+      "rationale": "I will use Wikipedia to provide a general overview of Basel III and its capital requirements, as it is a widely recognized and established source of information on this topic. I will not use arXiv or FRED as they are not relevant to this question. Still missing: None",
+      "tool": "wikipedia",
+      "arguments": {
+        "query": "Basel III capital requirements"
+      },
+      "output": {
+        "query": "Basel III capital requirements",
+        "hits": [
+          {
+            "citation_id": "wiki:27403620",
+            "source": "wikipedia",
+            "title": "Basel III",
+            "text": "Basel III is a framework published by the Basel Committee on Banking Supervision (BCBS) in response to the deficiencies in financial regulation revealed by the 2008 financial crisis. It sets international standards and recommendations for bank capital requirements, stress tests, liquidity regulations, and leverage, with the goal of mitigating the risk of bank runs and bank failures. Basel III builds upon the standards of Basel II, introduced in 2004, and Basel I, introduced in 1988.\nBasel III are minimum recommendations; each country that chooses to adopt Basel III must translate the guidance into laws that are binding upon its financial institutions.\n\n\n== History ==\nThe Basel III standards were published by the BCBS in September 2010 and began to be implemented by central banks shortly thereafter. Clarifications and guidance were published intermittently. \nThe standards were modified by Basel III: Finalising post-crisis reforms, (also known as Basel III Endgame, Basel 3.1, and Capital Requirements Regulations III). These include the Fundamental Review of the Trading Book, which handles how capital requirements are calculated. Implementation has been completed only in some countries and...",
+            "url": "https://en.wikipedia.org/wiki/Basel_III"
+          },
+          {
+            "citation_id": "wiki:1341021",
+            "source": "wikipedia",
+            "title": "Capital requirement",
+            "text": "Capital requirements (or capital adequacy requirements) refer to the set of rules and guidance that banks must observe in most current bank prudential frameworks as exist in individual jurisdictions. They form a central component of bank regulation and supervision.\nSince the 1980s, capital requirements  have typically been expressed as ratios of capital to assets, including a so-called solvency ratio or capital adequacy ratio in which the assets on the denominator are weighted by risk coefficients (\"risk-weighted\"), and a leverage ratio in which they are not. The definition of the numerator is sometimes referred to as regulatory capital or capital base, and has varied over time to address regulatory arbitrage. The denominator typically include not only assets as they appear in the bank's balance sheet, but also some off-balance-sheet items that may add to banking risk. Capital requirements are enforced by the relevant bank supervisor. \nCapital requirements are separate from reserve requirements or liquidity requirements, which typically determine how much a bank must hold in cash or highly liquid assets. \n\n\n== History ==\nFrom the 1880s to the end of World War I, the capital-to-assets...",
+            "url": "https://en.wikipedia.org/wiki/Capital_requirement"
+          }
+        ],
+        "citation_ids": [
+          "wiki:27403620",
+          "wiki:1341021"
+        ]
+      },
+      "error": null
+    },
+    {
+      "rationale": "I'm using Wikipedia to provide a general overview of the Basel III capital requirements, as it is a widely accepted and cited source on the topic. The other tools are unnecessary for this question as it is primarily about definitions and history. Still missing: None",
+      "tool": "wikipedia",
+      "arguments": {
+        "query": "Basel III capital requirements"
+      },
+      "output": null,
+      "error": "duplicate query"
+    }
+  ],
+  "evidence": [
+    {
+      "citation_id": "wiki:27403620",
+      "source": "wikipedia",
+      "title": "Basel III",
+      "text": "Basel III is a framework published by the Basel Committee on Banking Supervision (BCBS) in response to the deficiencies in financial regulation revealed by the 2008 financial crisis. It sets international standards and recommendations for bank capital requirements, stress tests, liquidity regulations, and leverage, with the goal of mitigating the risk of bank runs and bank failures. Basel III builds upon the standards of Basel II, introduced in 2004, and Basel I, introduced in 1988.\nBasel III are minimum recommendations; each country that chooses to adopt Basel III must translate the guidance into laws that are binding upon its financial institutions.\n\n\n== History ==\nThe Basel III standards were published by the BCBS in September 2010 and began to be implemented by central banks shortly thereafter. Clarifications and guidance were published intermittently. \nThe standards were modified by Basel III: Finalising post-crisis reforms, (also known as Basel III Endgame, Basel 3.1, and Capital Requirements Regulations III). These include the Fundamental Review of the Trading Book, which handles how capital requirements are calculated. Implementation has been completed only in some countries and...",
+      "url": "https://en.wikipedia.org/wiki/Basel_III"
+    },
+    {
+      "citation_id": "wiki:1341021",
+      "source": "wikipedia",
+      "title": "Capital requirement",
+      "text": "Capital requirements (or capital adequacy requirements) refer to the set of rules and guidance that banks must observe in most current bank prudential frameworks as exist in individual jurisdictions. They form a central component of bank regulation and supervision.\nSince the 1980s, capital requirements  have typically been expressed as ratios of capital to assets, including a so-called solvency ratio or capital adequacy ratio in which the assets on the denominator are weighted by risk coefficients (\"risk-weighted\"), and a leverage ratio in which they are not. The definition of the numerator is sometimes referred to as regulatory capital or capital base, and has varied over time to address regulatory arbitrage. The denominator typically include not only assets as they appear in the bank's balance sheet, but also some off-balance-sheet items that may add to banking risk. Capital requirements are enforced by the relevant bank supervisor. \nCapital requirements are separate from reserve requirements or liquidity requirements, which typically determine how much a bank must hold in cash or highly liquid assets. \n\n\n== History ==\nFrom the 1880s to the end of World War I, the capital-to-assets...",
+      "url": "https://en.wikipedia.org/wiki/Capital_requirement"
+    }
+  ],
+  "answer": {
+    "answer": "The Basel III standards were published by the Basel Committee on Banking Supervision in September 2010. The Basel III capital requirements are minimum recommendations that must be translated into laws by each country that chooses to adopt them. The requirements are expressed as ratios of capital to assets, including a solvency ratio or capital adequacy ratio, and a leverage ratio. The numerator is referred to as regulatory capital or capital base. The denominator typically includes assets and some off-balance-sheet items. Inference: The Basel III capital requirements are enforced by the relevant bank supervisor. The requirements are separate from reserve requirements or liquidity requirements.",
+    "refused": false,
+    "facts": [
+      {
+        "text": "The Basel III standards were published by the Basel Committee on Banking Supervision in September 2010.",
+        "citation_ids": [
+          "wiki:27403620"
+        ],
+        "reason": null
+      },
+      {
+        "text": "The Basel III capital requirements are minimum recommendations that must be translated into laws by each country that chooses to adopt them.",
+        "citation_ids": [
+          "wiki:27403620"
+        ],
+        "reason": null
+      },
+      {
+        "text": "The requirements are expressed as ratios of capital to assets, including a solvency ratio or capital adequacy ratio, and a leverage ratio.",
+        "citation_ids": [
+          "wiki:1341021"
+        ],
+        "reason": null
+      },
+      {
+        "text": "The numerator is referred to as regulatory capital or capital base.",
+        "citation_ids": [
+          "wiki:1341021"
+        ],
+        "reason": null
+      },
+      {
+        "text": "The denominator typically includes assets and some off-balance-sheet items.",
+        "citation_ids": [
+          "wiki:1341021"
+        ],
+        "reason": null
+      }
+    ],
+    "inferences": [
+      "The Basel III capital requirements are enforced by the relevant bank supervisor.",
+      "The requirements are separate from reserve requirements or liquidity requirements."
+    ],
+    "unverified": [],
+    "citation_ids": [
+      "wiki:27403620",
+      "wiki:1341021"
+    ],
+    "dropped_citation_ids": []
+  }
+}

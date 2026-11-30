@@ -8,13 +8,15 @@ from research_agent.models import RunResult
 
 def render(result: RunResult) -> str:
     answer = result.answer
+    sources = {item.citation_id: item for item in result.evidence}
     lines = [answer.answer or "(no answer)"]
     if answer.refused:
         lines.append("Status: refused")
     if answer.facts:
         lines.append("Facts:")
         for fact in answer.facts:
-            lines.append(f"- {fact.text} [{', '.join(fact.citation_ids)}]")
+            lines.append(f"- {fact.text}")
+            lines.extend(_source_lines(fact.citation_ids, sources))
     if answer.inferences:
         lines.append("Inferences:")
         for item in answer.inferences:
@@ -24,13 +26,23 @@ def render(result: RunResult) -> str:
         for fact in answer.unverified:
             lines.append(f"- {fact.text} ({fact.reason})")
     if answer.citation_ids:
-        lines.append("Citations: " + ", ".join(answer.citation_ids))
-    if answer.dropped_citation_ids:
-        lines.append("Dropped citations: " + ", ".join(answer.dropped_citation_ids))
+        lines.append("Sources:")
+        lines.extend(_source_lines(answer.citation_ids, sources))
     if result.error:
         lines.append(f"Error: {result.error}")
     lines.append(f"Trace: {result.trace_path}")
     return "\n".join(lines)
+
+
+def _source_lines(citation_ids: list[str], sources: dict) -> list[str]:
+    lines = []
+    for citation_id in citation_ids:
+        source = sources.get(citation_id)
+        if source is None:
+            lines.append(f"  {citation_id}")
+            continue
+        lines.append(f"  {source.title}: {source.url}")
+    return lines
 
 
 def main(argv: list[str] | None = None) -> int:

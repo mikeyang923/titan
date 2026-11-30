@@ -1,4 +1,14 @@
-from research_agent.models import Answer, Fact
+import re
+
+from research_agent.models import Answer, Evidence, Fact
+
+MAX_FACTS = 5
+MAX_INFERENCES = 2
+_YEAR = re.compile(r"\b(?:19|20)\d{2}\b")
+_SENSITIVE = re.compile(
+    r"recent years|currently|\bcurrent\b|approximately|\d+(?:\.\d+)?\s*(?:%|percent)",
+    re.IGNORECASE,
+)
 
 
 def resolve_id(citation_id: str, known_ids: set[str]) -> str | None:
@@ -54,3 +64,47 @@ def validate_answer(payload: dict, known_ids: set[str]) -> Answer:
         unverified=unverified,
         dropped_citation_ids=[value for value in requested if resolve_id(value, known_ids) is None],
     )
+
+
+def finalize_answer(answer: Answer, evidence: list[Evidence]) -> Answer:
+    """The displayed answer is only validated facts and inferences."""
+    by_id = {item.citation_id: item.text for item in evidence}
+    kept: list[Fact] = []
+    for fact in answer.facts:
+        cited = " ".join(by_id.get(citation_id, "") for citation_id in fact.citation_ids)
+        if _SENSITIVE.search(fact.text) and not _YEAR.search(fact.text) and not _YEAR.search(cited):
+            fact.reason = "undated time-sensitive claim"
+            answer.unverified.append(fact)
+            continue
+        kept.append(fact)
+    answer.facts = kept[:MAX_FACTS]
+    for fact in kept[MAX_FACTS:]:
+        fact.reason = "omitted to keep the answer short"
+        answer.unverified.append(fact)
+    answer.inferences = answer.inferences[:MAX_INFERENCES]
+    if not answer.refused and not kept[:MAX_FACTS] and evidence:
+        answer.facts = [
+            Fact(f"Retrieved: {item.title}.", [item.citation_id]) for item in evidence[:MAX_FACTS]
+        ]
+        answer.unverified.append(
+            Fact("No sentence from the evidence was kept.", [], "no supported sentence")
+        )
+    answer.citation_ids = []
+    for fact in answer.facts:
+        for citation_id in fact.citation_ids:
+            if citation_id not in answer.citation_ids:
+                answer.citation_ids.append(citation_id)
+    if not answer.refused:
+        answer.answer = _compose(answer)
+    elif not answer.answer:
+        answer.answer = "This question is outside Wikipedia, arXiv, and US economic data."
+    return answer
+
+
+def _compose(answer: Answer) -> str:
+    sentences = [fact.text.rstrip(".") + "." for fact in answer.facts]
+    text = " ".join(sentences)
+    if answer.inferences:
+        inferred = " ".join(item.rstrip(".") + "." for item in answer.inferences)
+        text = f"{text} Inference: {inferred}".strip()
+    return text or "(no supported answer)"

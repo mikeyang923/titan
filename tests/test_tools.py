@@ -73,14 +73,14 @@ def test_arxiv_parser_and_tool():
     assert result.raw["search_query"] == "all:credit AND all:risk"
 
 
-def test_arxiv_joins_words_with_and_because_spaces_become_or():
-    assert arxiv_search_query("yield curve inversion recession") == (
-        "all:yield AND all:curve AND all:inversion AND all:recession"
+def test_arxiv_query_drops_malformed_syntax_and_dates_recent_work():
+    assert arxiv_search_query('ti:("yield curve" OR inversion) 2020:2023') == (
+        "all:yield AND all:curve AND all:inversion"
+        " AND submittedDate:[20211130 TO 20261130]"
     )
-    assert arxiv_search_query("ti:yield curve inversion recession") == (
-        "ti:yield AND all:curve AND all:inversion AND all:recession"
+    assert arxiv_search_query("recent sparse attention") == (
+        "all:sparse AND all:attention AND submittedDate:[20211130 TO 20261130]"
     )
-    assert arxiv_search_query("ti:attention") == "ti:attention"
 
 
 def test_fred_csv_summary_and_keyless_series():

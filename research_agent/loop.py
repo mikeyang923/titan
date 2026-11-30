@@ -2,7 +2,7 @@ import json
 import re
 import time
 
-from research_agent.citations import validate_answer
+from research_agent.citations import finalize_answer, validate_answer
 from research_agent.config import Settings
 from research_agent.http import HttpClient
 from research_agent.llm import OllamaLLM
@@ -47,7 +47,9 @@ SYNTH_INSTRUCTIONS = (
     "inferences are your reasoning. Do not repeat a fact as an inference, and do not put a missing citation there. "
     "A request for the best restaurant, movie, product, or other consumer recommendation is out of scope even if a page exists. "
     "Do not name a winner. Set refused to true for those questions and for anything else outside Wikipedia, arXiv, and US economic data. "
-    "If the evidence answers an in-scope question, set refused to false."
+    "If the evidence answers an in-scope question, set refused to false. "
+    "Write at most 5 facts and 2 inferences. Do not contradict a fact you cite. "
+    "The displayed answer is built only from facts and inferences."
 )
 
 SYNTH_SCHEMA = {
@@ -132,6 +134,7 @@ def research(
     evidence: list[Evidence] = []
     steps: list[StepRecord] = []
     seen: set[str] = set()
+    seen_ids: set[str] = set()
     error = None
     rounds = 1 if settings.mode == "single" else settings.max_steps
 
@@ -163,11 +166,36 @@ def research(
                 error = f"planner failed: {exc}"
                 break
             why, missing, action, calls = _normalize_plan(plan)
+        if (action == "finish" or not calls) and not evidence:
+            try:
+                plan = llm.complete_json(
+                    messages
+                    + [
+                        {"role": "assistant", "content": json.dumps(plan)},
+                        {
+                            "role": "user",
+                            "content": (
+                                "No evidence has been retrieved. Naming a tool in why does not run it. "
+                                "Set action to \"tool\" and put the call in calls, unless the question is outside "
+                                "Wikipedia, arXiv, and US economic data."
+                            ),
+                        },
+                    ],
+                    PLAN_SCHEMA,
+                )
+            except Exception as exc:
+                error = f"planner failed: {exc}"
+                break
+            why, missing, action, calls = _normalize_plan(plan)
         rationale = why if not missing else f"{why} Still missing: {missing}"
         if action == "finish" or not calls:
             steps.append(StepRecord(rationale, None, None, None, None))
             break
+        added = 0
         for name, query in calls[: settings.max_calls]:
+            if name == "arxiv" and re.search(r"\brecent\b", question, re.IGNORECASE):
+                if "recent" not in query.lower():
+                    query = f"{query} recent"
             key = _dedup_key(name, query)
             if key in seen:
                 steps.append(StepRecord(rationale, name, {"query": query}, None, "duplicate query"))
@@ -175,13 +203,41 @@ def research(
             seen.add(key)
             result = registry.run(name, query)
             steps.append(StepRecord(rationale, name, {"query": query}, result.raw, result.error))
-            evidence.extend(result.evidence)
+            for item in result.evidence:
+                if item.citation_id in seen_ids:
+                    continue
+                seen_ids.add(item.citation_id)
+                evidence.append(item)
+                added += 1
+        if added == 0 and evidence:
+            break
 
     answer = EMPTY_ANSWER
     if error is None:
         try:
             payload = _synthesize(llm, question, evidence)
-            answer = validate_answer(payload, {item.citation_id for item in evidence})
+            answer = finalize_answer(
+                validate_answer(payload, {item.citation_id for item in evidence}),
+                evidence,
+            )
+            if _answer_too_thin(answer):
+                payload = llm.complete_json(
+                    _synth_messages(question, evidence)
+                    + [
+                        {
+                            "role": "user",
+                            "content": (
+                                "Each fact must be a complete sentence supported by its citation. "
+                                "Do not answer with only a title or the words 'the paper'."
+                            ),
+                        }
+                    ],
+                    SYNTH_SCHEMA,
+                )
+                answer = finalize_answer(
+                    validate_answer(payload, {item.citation_id for item in evidence}),
+                    evidence,
+                )
         except Exception as exc:
             error = f"synthesis failed: {exc}"
 
@@ -211,12 +267,19 @@ def _plan_messages(question, registry, evidence, steps) -> list[dict]:
             "role": "system",
             "content": (
                 "You plan research using only the tools listed below. "
-                "In one round, action \"tool\" may include several calls. "
-                "why must be two sentences: why each tool and query was chosen. "
-                "missing says what the question still needs after this round, using the prior results. "
-                "Use action \"finish\" and an empty calls list when you have enough evidence, "
-                "or when the question cannot be answered from Wikipedia, arXiv, or US economic data. "
-                "A request for the best restaurant, movie, product, or other consumer recommendation is out of scope even if a page exists. Finish with no tools and do not name a winner. "
+                "Request only the tools the question needs. "
+                "Wikipedia for institutions, definitions, and history. "
+                "arXiv only when the question asks for papers or research. "
+                "FRED only for a measured US economic series. "
+                "Use two tools only when the question asks for two of those kinds of evidence. "
+                "If the question says recent papers, include the word recent in the arXiv query and do not add a year range. "
+                "why must be two sentences: why these tools and queries, and why the others are unnecessary. "
+                "missing is empty when the evidence already covers the question. "
+                "Do not finish while Evidence is None. "
+                "Set action to \"tool\" and list the calls; naming a tool only in why does not run it. "
+                "Use action \"finish\" and an empty calls list only after evidence is sufficient, "
+                "or when the question is outside Wikipedia, arXiv, and US economic data. "
+                "A request for the best restaurant, movie, product, or other consumer recommendation is out of scope even if a page exists. Do not name a winner. "
                 "Do not repeat a previous query.\n"
                 f"{registry.catalog()}"
             ),
@@ -274,6 +337,10 @@ def _prior_results(steps: list[StepRecord]) -> str:
         error = f" Error: {step.error}." if step.error else ""
         lines.append(f"{step.tool} query={query} citations={ids or 'none'} {note}{error}".strip())
     return "\n".join(lines) or "None"
+
+
+def _answer_too_thin(answer: Answer) -> bool:
+    return not answer.refused and len(answer.answer.split()) < 6
 
 
 def _rationale_too_short(why: str) -> bool:

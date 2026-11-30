@@ -5,6 +5,7 @@ expect_tools is recorded after the run. The agent never reads it.
 
 import argparse
 import json
+import os
 from pathlib import Path
 
 from research_agent.config import Settings
@@ -46,8 +47,36 @@ def summarize(item: dict, result) -> dict:
         ],
         "refused": result.answer.refused,
         "error": result.error,
-        "trace": result.trace_path,
+        "answer": result.answer.answer,
+        "trace": _relative(result.trace_path),
         "elapsed_ms": result.elapsed_ms,
+    }
+
+
+def _relative(path: str) -> str:
+    if not path:
+        return path
+    resolved = Path(path).resolve()
+    try:
+        return str(resolved.relative_to(ROOT))
+    except ValueError:
+        return path
+
+
+def score_tools(expected, predicted) -> dict:
+    exp = set(expected or [])
+    pred = set(predicted or [])
+    overlap = len(exp & pred)
+    if not exp and not pred:
+        precision = 1.0
+        recall = 1.0
+    else:
+        precision = overlap / len(pred) if pred else 0.0
+        recall = overlap / len(exp) if exp else 1.0
+    return {
+        "exact_match": exp == pred,
+        "precision": round(precision, 3),
+        "recall": round(recall, 3),
     }
 
 
@@ -91,7 +120,7 @@ def run_items(items: list[dict], mode: str, max_steps: int) -> list[dict]:
     settings = Settings.from_env()
     settings.mode = mode
     settings.max_steps = max_steps
-    settings.trace_dir = OUTPUTS
+    settings.trace_dir = Path("evals/outputs")
     rows = []
     for item in items:
         print(f"running {item.get('id')} {mode}: {item['question']}", flush=True)
@@ -136,6 +165,7 @@ def compare(reference_rows: list[dict], single_rows: list[dict]) -> list[dict]:
                     "tools": row["tools"],
                     "rounds": rounds(row),
                     "evidence_ids": row["evidence_ids"],
+                    "answer": row.get("answer"),
                     "refused": row["refused"],
                     "error": row["error"],
                 },
@@ -144,6 +174,7 @@ def compare(reference_rows: list[dict], single_rows: list[dict]) -> list[dict]:
                     "tools": other["tools"],
                     "rounds": rounds(other),
                     "evidence_ids": other["evidence_ids"],
+                    "answer": other.get("answer"),
                     "refused": other["refused"],
                     "error": other["error"],
                 },
@@ -154,6 +185,7 @@ def compare(reference_rows: list[dict], single_rows: list[dict]) -> list[dict]:
 
 
 def main() -> None:
+    os.chdir(ROOT)
     parser = argparse.ArgumentParser()
     parser.add_argument("--set", choices=("routing", "reference", "compare", "all"), required=True)
     parser.add_argument("--max-steps", type=int, default=4)
@@ -162,9 +194,18 @@ def main() -> None:
         items = load_questions(ROOT / "evals" / "routing_questions.json")
         rows = run_items(items, "multi", max_steps=2)
         for row in rows:
-            expected = set(row["expect_tools"] or [])
-            row["tool_match"] = set(row["tools"]) == expected
-        write("routing_summary.json", rows)
+            row.update(score_tools(row.get("expect_tools"), row["tools"]))
+        exact = sum(1 for row in rows if row["exact_match"])
+        write(
+            "routing_summary.json",
+            {
+                "n": len(rows),
+                "exact_matches": exact,
+                "mean_precision": round(sum(row["precision"] for row in rows) / len(rows), 3),
+                "mean_recall": round(sum(row["recall"] for row in rows) / len(rows), 3),
+                "runs": rows,
+            },
+        )
     if args.set in {"reference", "all"}:
         items = load_questions(ROOT / "evals" / "questions.json")
         rows = run_items(items, "multi", args.max_steps)

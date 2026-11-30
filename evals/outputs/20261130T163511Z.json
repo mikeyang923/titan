@@ -1,0 +1,196 @@
+{
+  "question": "What recent arXiv papers discuss sparse attention mechanisms?",
+  "mode": "multi",
+  "model": "llama3.1:8b",
+  "elapsed_ms": 28888,
+  "error": null,
+  "steps": [
+    {
+      "rationale": "I will use arXiv to search for recent papers on sparse attention mechanisms because it is a relevant and specific query that will likely yield relevant results. I will not use Wikipedia or FRED because they are not relevant to this question. Still missing: None",
+      "tool": "arxiv",
+      "arguments": {
+        "query": "ti:\"sparse attention\" AND (ti:\"recent\" OR yr:2022 OR yr:2023 OR yr:2024)"
+      },
+      "output": {
+        "query": "ti:\"sparse attention\" AND (ti:\"recent\" OR yr:2022 OR yr:2023 OR yr:2024)",
+        "search_query": "all:sparse AND all:attention AND submittedDate:[20211130 TO 20261130]",
+        "papers": [
+          {
+            "id": "2601.15305v1",
+            "title": "Gated Sparse Attention: Combining Computational Efficiency with Training Stability for Long-Context Language Models",
+            "summary": "The computational burden of attention in long-context language models has motivated two largely independent lines of work: sparse attention mechanisms that reduce complexity by attending to selected tokens, and gated attention variants that improve training sta-bility while mitigating the attention sink phenomenon. We observe that these approaches address complementary weaknesses and propose Gated Sparse Attention (GSA), an architecture that realizes the benefits of both. GSA incorporates a gated lightning indexer with sigmoid activations that produce bounded, interpretable selection scores, an adaptive sparsity controller that modulates the number of attended tokens based on local uncertainty, and dual gating at the value and output stages. We establish theoretical foundations for the approach, including complexity analysis, expressiveness results, and convergence guarantees. In experiments with 1.7B parameter models trained on 400B tokens, GSA matches the efficiency of sparse-only baselines (12-16x speedup at 128K context) while achieving the quality gains associated with gated attention: perplexity improves from 6.03 to 5.70, RULER scores at 128K context nearly double, and attention to the first token, a proxy for attention sinks, drops from 47% to under 4%. Training stability improves markedly, with loss spikes reduced by 98%.",
+            "published": "2026-01-12",
+            "authors": [
+              "Alfred Shen",
+              "Aaron Shen"
+            ],
+            "url": "https://arxiv.org/abs/2601.15305v1"
+          },
+          {
+            "id": "2512.07011v2",
+            "title": "Block Sparse Flash Attention",
+            "summary": "Modern large language models increasingly require long contexts for reasoning and multi-document tasks, but attention's quadratic complexity creates a severe computational bottleneck. We present Block Sparse Flash Attention (BSFA), a drop-in replacement that accelerates long-context inference while preserving model quality. Unlike methods that predict importance before computing scores, BSFA computes exact query-key similarities to select the top-k most important value blocks for each query. By comparing per-block maximum scores against calibrated thresholds, we skip approximately 50% of the computation and memory transfers for pruned blocks. Our training-free approach requires only a one-time threshold calibration on a small dataset to learn the per-layer and per-head attention score distributions. We provide a CUDA kernel implementation that can be used as a drop-in replacement for FlashAttention. On Llama-3.1-8B, BSFA achieves up to 1.13x end-to-end speedup on LongBench with only a 1.1% accuracy drop, and up to 1.24x on Needle-in-a-Haystack retrieval at a 1% accuracy drop. The attention kernel itself accelerates by up to 1.38x. We compare BSFA against five recent sparse attention baselines (SpargeAttention, MInference, FlexPrefill, XAttention, and BLASST), and verify the method on Qwen2.5-7B and on A6000 and H100 GPUs. The implementation is available at https://github.com/Danielohayon/Block-Sparse-Flash-Attention.",
+            "published": "2025-12-07",
+            "authors": [
+              "Daniel Ohayon",
+              "Itay Lamprecht",
+              "Itay Hubara",
+              "Israel Cohen",
+              "Daniel Soudry",
+              "Noam Elata"
+            ],
+            "url": "https://arxiv.org/abs/2512.07011v2"
+          },
+          {
+            "id": "2502.18137v8",
+            "title": "SpargeAttention: Accurate and Training-free Sparse Attention Accelerating Any Model Inference",
+            "summary": "An efficient attention implementation is essential for large models due to its quadratic time complexity. Fortunately, attention commonly exhibits sparsity, i.e., many values in the attention map are near zero, allowing for the omission of corresponding computations. Many studies have utilized the sparse pattern to accelerate attention. However, most existing works focus on optimizing attention within specific models by exploiting certain sparse patterns of the attention map. A universal sparse attention that guarantees both the speedup and end-to-end performance of diverse models remains elusive. In this paper, we propose SpargeAttn, a universal sparse and quantized attention for any model. Our method uses a two-stage online filter: in the first stage, we rapidly and accurately predict the attention map, enabling the skip of some matrix multiplications in attention. In the second stage, we design an online softmax-aware filter that incurs no extra overhead and further skips some matrix multiplications. Experiments show that our method significantly accelerates diverse models, including language, image, and video generation, without sacrificing end-to-end metrics. The code is available at https://github.com/thu-ml/SpargeAttn.",
+            "published": "2025-02-25",
+            "authors": [
+              "Jintao Zhang",
+              "Chendong Xiang",
+              "Haofeng Huang",
+              "Jia Wei",
+              "Haocheng Xi",
+              "Jun Zhu",
+              "Jianfei Chen"
+            ],
+            "url": "https://arxiv.org/abs/2502.18137v8"
+          },
+          {
+            "id": "2402.01476v2",
+            "title": "Self-Attention through Kernel-Eigen Pair Sparse Variational Gaussian Processes",
+            "summary": "While the great capability of Transformers significantly boosts prediction accuracy, it could also yield overconfident predictions and require calibrated uncertainty estimation, which can be commonly tackled by Gaussian processes (GPs). Existing works apply GPs with symmetric kernels under variational inference to the attention kernel; however, omitting the fact that attention kernels are in essence asymmetric. Moreover, the complexity of deriving the GP posteriors remains high for large-scale data. In this work, we propose Kernel-Eigen Pair Sparse Variational Gaussian Processes (KEP-SVGP) for building uncertainty-aware self-attention where the asymmetry of attention kernels is tackled by Kernel SVD (KSVD) and a reduced complexity is acquired. Through KEP-SVGP, i) the SVGP pair induced by the two sets of singular vectors from KSVD w.r.t. the attention kernel fully characterizes the asymmetry; ii) using only a small set of adjoint eigenfunctions from KSVD, the derivation of SVGP posteriors can be based on the inversion of a diagonal matrix containing singular values, contributing to a reduction in time complexity; iii) an evidence lower bound is derived so that variational parameters and network weights can be optimized with it. Experiments verify our excellent performances and efficiency on in-distribution, distribution-shift and out-of-distribution benchmarks.",
+            "published": "2024-02-02",
+            "authors": [
+              "Yingyi Chen",
+              "Qinghua Tao",
+              "Francesco Tonin",
+              "Johan A. K. Suykens"
+            ],
+            "url": "https://arxiv.org/abs/2402.01476v2"
+          },
+          {
+            "id": "2611.21917v1",
+            "title": "Lost in a Few Heads: Diagnosing and Repairing Block Selection in Sparse Attention",
+            "summary": "Sparse attention models read a few blocks of keys for every query at a fixed budget and can lose much of their long-context retrieval accuracy at that budget. We ask where this loss is made. Using exact attention mass selection at the shipped budget as an oracle, we show that the selector under-ranks the needle rather than running out of budget. We find attention heads that miss the needle by running a calibration probe that teacher-forces the answer and reads two quantities in every head. The first is the needle attention that the selector forfeits, and the second is the share of the answer's log-probability that fixing the head's selection restores, integrated along the path from the shipped selector to full attention. Four checkpoints of the InfLLM-V2 family and NOSA-8B lose multi-key retrieval in the same three blind heads, which attend to the needle while a mean-pooled key summary dilutes its single decisive token. Full attention in those heads or a 4-bit scorer that keeps the shipped budget recovers most of the loss without training. On MiniCPM4.1-8B at 64K, either fix lifts multi-key retrieval accuracy from 54.1 to 97.5%, level with full attention in every head. In production serving engines, full attention in those heads keeps 84 to 89% of the time to first token (TTFT) that sparse attention saves at 32K to 128K context length. Beyond the InfLLM-V2 selector lineage, one unified rule flags attention heads above a threshold swept on each checkpoint until they close most of the gap to full attention on calibration prompts. A similar small set of blind attention heads carry the loss for the SeerAttention-R gates, NSA, and DashAttention, whereas many such heads exist in MoBA. On Qwen3-8B with the SeerAttention-R gates, full attention in 18 of 288 key-value heads lifts multi-key retrieval accuracy from 29.8 to 97.7%.",
+            "published": "2026-11-16",
+            "authors": [
+              "Wenhe Zhang",
+              "Boxing Chen"
+            ],
+            "url": "https://arxiv.org/abs/2611.21917v1"
+          }
+        ],
+        "citation_ids": [
+          "arxiv:2601.15305v1",
+          "arxiv:2512.07011v2",
+          "arxiv:2502.18137v8",
+          "arxiv:2402.01476v2",
+          "arxiv:2611.21917v1"
+        ]
+      },
+      "error": null
+    },
+    {
+      "rationale": "We use arXiv to search for recent papers on sparse attention mechanisms because it is a comprehensive database of academic papers in the field of computer science and related disciplines. The query 'ti: Still missing: None",
+      "tool": "arxiv",
+      "arguments": {
+        "query": "ti:\"sparse attention\" AND (ti:\"recent\" OR yr:2022 OR yr:2023 OR yr:2024)"
+      },
+      "output": null,
+      "error": "duplicate query"
+    }
+  ],
+  "evidence": [
+    {
+      "citation_id": "arxiv:2601.15305v1",
+      "source": "arxiv",
+      "title": "Gated Sparse Attention: Combining Computational Efficiency with Training Stability for Long-Context Language Models",
+      "text": "Gated Sparse Attention: Combining Computational Efficiency with Training Stability for Long-Context Language Models. 2026-01-12. Alfred Shen, Aaron Shen. The computational burden of attention in long-context language models has motivated two largely independent lines of work: sparse attention mechanisms that reduce complexity by attending to selected tokens, and gated attention variants that improve training sta-bility while mitigating the attention sink phenomenon. We observe that these approaches address complementary weaknesses and propose Gated Sparse Attention (GSA), an architecture that realizes the benefits of both. GSA incorporates a gated lightning indexer with sigmoid activations that produce bounded, interpretable selection scores, an adaptive sparsity controller that modulates the number of attended tokens based on local uncertainty, and dual gating at the value and output stages. We establish theoretical foundations for the approach, including complexity analysis, expressiveness results, and convergence guarantees. In experiments with 1.7B parameter models trained on 400B tokens, GSA matches the efficiency of sparse-only baselines (12-16x speedup at 128K context) while achieving the quality gains associated with gated attention: perplexity improves from 6.03 to 5.70, RULER scores at 128K context nearly double, and attention to the first token, a proxy for attention sinks, drops from 47% to under 4%. Training stability improves markedly, with loss spikes reduced by 98%.",
+      "url": "https://arxiv.org/abs/2601.15305v1"
+    },
+    {
+      "citation_id": "arxiv:2512.07011v2",
+      "source": "arxiv",
+      "title": "Block Sparse Flash Attention",
+      "text": "Block Sparse Flash Attention. 2025-12-07. Daniel Ohayon, Itay Lamprecht, Itay Hubara, Israel Cohen, Daniel Soudry, Noam Elata. Modern large language models increasingly require long contexts for reasoning and multi-document tasks, but attention's quadratic complexity creates a severe computational bottleneck. We present Block Sparse Flash Attention (BSFA), a drop-in replacement that accelerates long-context inference while preserving model quality. Unlike methods that predict importance before computing scores, BSFA computes exact query-key similarities to select the top-k most important value blocks for each query. By comparing per-block maximum scores against calibrated thresholds, we skip approximately 50% of the computation and memory transfers for pruned blocks. Our training-free approach requires only a one-time threshold calibration on a small dataset to learn the per-layer and per-head attention score distributions. We provide a CUDA kernel implementation that can be used as a drop-in replacement for FlashAttention. On Llama-3.1-8B, BSFA achieves up to 1.13x end-to-end speedup on LongBench with only a 1.1% accuracy drop, and up to 1.24x on Needle-in-a-Haystack retrieval at a 1% accuracy drop. The attention kernel itself accelerates by up to 1.38x. We compare BSFA against five recent sparse attention baselines (SpargeAttention, MInference, FlexPrefill, XAttention, and BLASST), and verify the method on Qwen2.5-7B and on A6000 and H100 GPUs. The implementation is available at https://github.com/Danielohayon/Block-Sparse-Flash-Attention.",
+      "url": "https://arxiv.org/abs/2512.07011v2"
+    },
+    {
+      "citation_id": "arxiv:2502.18137v8",
+      "source": "arxiv",
+      "title": "SpargeAttention: Accurate and Training-free Sparse Attention Accelerating Any Model Inference",
+      "text": "SpargeAttention: Accurate and Training-free Sparse Attention Accelerating Any Model Inference. 2025-02-25. Jintao Zhang, Chendong Xiang, Haofeng Huang, Jia Wei, Haocheng Xi, Jun Zhu, Jianfei Chen. An efficient attention implementation is essential for large models due to its quadratic time complexity. Fortunately, attention commonly exhibits sparsity, i.e., many values in the attention map are near zero, allowing for the omission of corresponding computations. Many studies have utilized the sparse pattern to accelerate attention. However, most existing works focus on optimizing attention within specific models by exploiting certain sparse patterns of the attention map. A universal sparse attention that guarantees both the speedup and end-to-end performance of diverse models remains elusive. In this paper, we propose SpargeAttn, a universal sparse and quantized attention for any model. Our method uses a two-stage online filter: in the first stage, we rapidly and accurately predict the attention map, enabling the skip of some matrix multiplications in attention. In the second stage, we design an online softmax-aware filter that incurs no extra overhead and further skips some matrix multiplications. Experiments show that our method significantly accelerates diverse models, including language, image, and video generation, without sacrificing end-to-end metrics. The code is available at https://github.com/thu-ml/SpargeAttn.",
+      "url": "https://arxiv.org/abs/2502.18137v8"
+    },
+    {
+      "citation_id": "arxiv:2402.01476v2",
+      "source": "arxiv",
+      "title": "Self-Attention through Kernel-Eigen Pair Sparse Variational Gaussian Processes",
+      "text": "Self-Attention through Kernel-Eigen Pair Sparse Variational Gaussian Processes. 2024-02-02. Yingyi Chen, Qinghua Tao, Francesco Tonin, Johan A. K. Suykens. While the great capability of Transformers significantly boosts prediction accuracy, it could also yield overconfident predictions and require calibrated uncertainty estimation, which can be commonly tackled by Gaussian processes (GPs). Existing works apply GPs with symmetric kernels under variational inference to the attention kernel; however, omitting the fact that attention kernels are in essence asymmetric. Moreover, the complexity of deriving the GP posteriors remains high for large-scale data. In this work, we propose Kernel-Eigen Pair Sparse Variational Gaussian Processes (KEP-SVGP) for building uncertainty-aware self-attention where the asymmetry of attention kernels is tackled by Kernel SVD (KSVD) and a reduced complexity is acquired. Through KEP-SVGP, i) the SVGP pair induced by the two sets of singular vectors from KSVD w.r.t. the attention kernel fully characterizes the asymmetry; ii) using only a small set of adjoint eigenfunctions from KSVD, the derivation of SVGP posteriors can be based on the inversion of a diagonal matrix containing singular values, contributing to a reduction in time complexity; iii) an evidence lower bound is derived so that variational parameters and network weights can be optimized with it. Experiments verify our excellent performances and efficiency on in-distribution, distribution-shift and out-of-distribution benchmarks.",
+      "url": "https://arxiv.org/abs/2402.01476v2"
+    },
+    {
+      "citation_id": "arxiv:2611.21917v1",
+      "source": "arxiv",
+      "title": "Lost in a Few Heads: Diagnosing and Repairing Block Selection in Sparse Attention",
+      "text": "Lost in a Few Heads: Diagnosing and Repairing Block Selection in Sparse Attention. 2026-11-16. Wenhe Zhang, Boxing Chen. Sparse attention models read a few blocks of keys for every query at a fixed budget and can lose much of their long-context retrieval accuracy at that budget. We ask where this loss is made. Using exact attention mass selection at the shipped budget as an oracle, we show that the selector under-ranks the needle rather than running out of budget. We find attention heads that miss the needle by running a calibration probe that teacher-forces the answer and reads two quantities in every head. The first is the needle attention that the selector forfeits, and the second is the share of the answer's log-probability that fixing the head's selection restores, integrated along the path from the shipped selector to full attention. Four checkpoints of the InfLLM-V2 family and NOSA-8B lose multi-key retrieval in the same three blind heads, which attend to the needle while a mean-pooled key summary dilutes its single decisive token. Full attention in those heads or a 4-bit scorer that keeps the shipped budget recovers most of the loss without training. On MiniCPM4.1-8B at 64K, either fix lifts multi-key retrieval accuracy from 54.1 to 97.5%, level with full attention in every head. In production serving engines, full attention in those heads keeps 84 to 89% of the time to first token (TTFT) that sparse attention saves at 32K to 128K context length. Beyond the InfLLM-V2 selector lineage, one unified rule flags attention heads above a threshold swept on each checkpoint until they close most of the gap to full attention on calibration prompts. A similar small set of blind attention heads carry the loss for the SeerAttention-R gates, NSA, and DashAttention, whereas many such heads exist in MoBA. On Qwen3-8B with the SeerAttention-R gates, full attention in 18 of 288 key-value heads lifts multi-key retrieval accuracy from 29.8 to 97.7%.",
+      "url": "https://arxiv.org/abs/2611.21917v1"
+    }
+  ],
+  "answer": {
+    "answer": "arXiv paper [arxiv:2601.15305v1] discusses Gated Sparse Attention, a new architecture that combines sparse attention mechanisms with gated attention variants. arXiv paper [arxiv:2512.07011v2] presents Block Sparse Flash Attention, a drop-in replacement for FlashAttention that accelerates long-context inference while preserving model quality. arXiv paper [arxiv:2502.18137v8] proposes SpargeAttention, a universal sparse attention that guarantees both speedup and end-to-end performance of diverse models. arXiv paper [arxiv:2402.01476v2] introduces Self-Attention through Kernel-Eigen Pair Sparse Variational Gaussian Processes, a method for building uncertainty-aware self-attention. arXiv paper [arxiv:2611.21917v1] discusses the issue of block selection in sparse attention models and proposes a method to diagnose and repair it. Inference: The papers on sparse attention mechanisms aim to address the computational burden of attention in long-context language models. The proposed methods can achieve a balance between computational efficiency and training stability.",
+    "refused": false,
+    "facts": [
+      {
+        "text": "arXiv paper [arxiv:2601.15305v1] discusses Gated Sparse Attention, a new architecture that combines sparse attention mechanisms with gated attention variants.",
+        "citation_ids": [
+          "arxiv:2601.15305v1"
+        ],
+        "reason": null
+      },
+      {
+        "text": "arXiv paper [arxiv:2512.07011v2] presents Block Sparse Flash Attention, a drop-in replacement for FlashAttention that accelerates long-context inference while preserving model quality.",
+        "citation_ids": [
+          "arxiv:2512.07011v2"
+        ],
+        "reason": null
+      },
+      {
+        "text": "arXiv paper [arxiv:2502.18137v8] proposes SpargeAttention, a universal sparse attention that guarantees both speedup and end-to-end performance of diverse models.",
+        "citation_ids": [
+          "arxiv:2502.18137v8"
+        ],
+        "reason": null
+      },
+      {
+        "text": "arXiv paper [arxiv:2402.01476v2] introduces Self-Attention through Kernel-Eigen Pair Sparse Variational Gaussian Processes, a method for building uncertainty-aware self-attention.",
+        "citation_ids": [
+          "arxiv:2402.01476v2"
+        ],
+        "reason": null
+      },
+      {
+        "text": "arXiv paper [arxiv:2611.21917v1] discusses the issue of block selection in sparse attention models and proposes a method to diagnose and repair it.",
+        "citation_ids": [
+          "arxiv:2611.21917v1"
+        ],
+        "reason": null
+      }
+    ],
+    "inferences": [
+      "The papers on sparse attention mechanisms aim to address the computational burden of attention in long-context language models.",
+      "The proposed methods can achieve a balance between computational efficiency and training stability."
+    ],
+    "unverified": [],
+    "citation_ids": [
+      "arxiv:2601.15305v1",
+      "arxiv:2512.07011v2",
+      "arxiv:2502.18137v8",
+      "arxiv:2402.01476v2",
+      "arxiv:2611.21917v1"
+    ],
+    "dropped_citation_ids": []
+  }
+}

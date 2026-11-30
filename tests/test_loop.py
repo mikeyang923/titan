@@ -1,5 +1,6 @@
 import json
 
+from agent import render
 from research_agent.config import Settings
 from research_agent.loop import research
 from research_agent.models import Evidence, ToolResult
@@ -131,6 +132,126 @@ def test_duplicate_query_is_not_executed_again(tmp_path):
     )
     assert wiki.queries == ["Basel III"]
     assert result.steps[1].error == "duplicate query"
+
+
+def test_duplicate_evidence_is_kept_once_and_a_barren_round_stops(tmp_path):
+    class SamePage:
+        name = "wikipedia"
+        description = "wikipedia"
+
+        def __init__(self):
+            self.queries = []
+
+        def run(self, query):
+            self.queries.append(query)
+            evidence = Evidence("wiki:1", "wikipedia", "Discount window", "body", "https://example.test/window")
+            return ToolResult([evidence], {"query": query, "citation_ids": ["wiki:1"]})
+
+    wiki = SamePage()
+    llm = ScriptedLLM(
+        [
+            _plan(
+                "Wikipedia is the only source this definition needs, so the other tools stay unused.",
+                "tool",
+                [{"tool": "wikipedia", "query": "first"}],
+            ),
+            _plan(
+                "The same page is already in hand, so another search would not add a source.",
+                "tool",
+                [{"tool": "wikipedia", "query": "second"}],
+            ),
+            SYNTH,
+            _plan(
+                "This third plan must not run because the previous round added no evidence.",
+                "tool",
+                [{"tool": "wikipedia", "query": "third"}],
+            ),
+        ]
+    )
+    result = research(
+        "question",
+        _settings("multi", max_steps=4),
+        llm=llm,
+        registry=Registry([wiki]),
+        trace_dir=tmp_path,
+    )
+    assert wiki.queries == ["first", "second"]
+    assert [item.citation_id for item in result.evidence] == ["wiki:1"]
+    assert llm.calls == 3
+    rendered = render(result)
+    assert "Discount window: https://example.test/window" in rendered
+    assert "Semma" not in rendered
+
+
+def test_thin_answer_is_rewritten_from_the_evidence(tmp_path):
+    wiki = StubTool("wikipedia", "wiki:1")
+    llm = ScriptedLLM(
+        [
+            _plan(
+                "Wikipedia is enough for this definition, so arXiv and FRED are not called.",
+                "tool",
+                [{"tool": "wikipedia", "query": "discount window"}],
+                missing="",
+            ),
+            {
+                "answer": "The paper.",
+                "refused": False,
+                "facts": [{"text": "The paper.", "citation_ids": ["wiki:1"]}],
+                "inferences": [],
+                "citation_ids": ["wiki:1"],
+            },
+            {
+                "answer": "ignored prose",
+                "refused": False,
+                "facts": [
+                    {
+                        "text": "The discount window lends reserves to eligible institutions.",
+                        "citation_ids": ["wiki:1"],
+                    }
+                ],
+                "inferences": [],
+                "citation_ids": ["wiki:1"],
+            },
+        ]
+    )
+    result = research(
+        "question",
+        _settings("single"),
+        llm=llm,
+        registry=Registry([wiki]),
+        trace_dir=tmp_path,
+    )
+    assert result.answer.answer == "The discount window lends reserves to eligible institutions."
+
+
+def test_finish_without_evidence_is_sent_back_to_call_a_tool(tmp_path):
+    wiki = StubTool("wikipedia", "wiki:1")
+    llm = ScriptedLLM(
+        [
+            _plan(
+                "Wikipedia covers this institution, and arXiv and FRED are unnecessary for a definition.",
+                "finish",
+                [],
+                missing="",
+            ),
+            _plan(
+                "No evidence exists yet, so Wikipedia has to run before any answer is written.",
+                "tool",
+                [{"tool": "wikipedia", "query": "discount window"}],
+                missing="",
+            ),
+            SYNTH,
+        ]
+    )
+    result = research(
+        "What is the discount window?",
+        _settings("single"),
+        llm=llm,
+        registry=Registry([wiki]),
+        trace_dir=tmp_path,
+    )
+    assert wiki.queries == ["discount window"]
+    assert result.answer.refused is False
 
 
 def test_restaurant_question_refuses_without_tools(tmp_path):
@@ -314,4 +435,4 @@ def test_synthesis_timeout_retries_with_shorter_evidence(tmp_path):
         trace_dir=tmp_path,
     )
     assert result.error is None
-    assert result.answer.answer == "Supported answer."
+    assert result.answer.answer == "From the page. Inference: This may matter later."

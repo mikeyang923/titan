@@ -1,0 +1,254 @@
+{
+  "question": "What are the implications of quantum computing for banking encryption?",
+  "mode": "multi",
+  "model": "llama3.1:8b",
+  "elapsed_ms": 29856,
+  "error": null,
+  "steps": [
+    {
+      "rationale": "I will use Wikipedia to provide an overview of the topic and arXiv to find recent research papers on the implications of quantum computing for banking encryption. Still missing: None",
+      "tool": "wikipedia",
+      "arguments": {
+        "query": "quantum computing banking encryption"
+      },
+      "output": {
+        "query": "quantum computing banking encryption",
+        "hits": [
+          {
+            "citation_id": "wiki:24222",
+            "source": "wikipedia",
+            "title": "Public-key cryptography",
+            "text": "Public-key cryptography, or asymmetric cryptography, is the field of cryptographic systems that use pairs of related keys. Each key pair consists of a public key and a corresponding private key. Key pairs are generated with algorithms based on mathematical problems termed one-way functions. Security of public-key cryptography depends on keeping the private key secret; the public key can be openly distributed without compromising security. There are many kinds of public-key cryptosystems, with different security goals, including digital signature, Diffie\u2013Hellman key exchange, public-key key encapsulation, and public-key encryption.\nPublic key algorithms are fundamental security primitives in modern cryptosystems, including applications and protocols that offer assurance of the confidentiality and authenticity of electronic communications and data storage. They underpin numerous Internet standards, such as Transport Layer Security (TLS), SSH, S/MIME, and PGP. Compared to symmetric cryptography, public-key cryptography can be too slow for many purposes, so these protocols often combine symmetric cryptography with public-key cryptography in hybrid cryptosystems.\n\n\n== Description ==\nBefore...",
+            "url": "https://en.wikipedia.org/wiki/Public-key_cryptography"
+          },
+          {
+            "citation_id": "wiki:5749",
+            "source": "wikipedia",
+            "title": "Key size",
+            "text": "In cryptography, key size or key length refers to the number of bits in a key used by a cryptographic algorithm (such as a cipher).\nKey length defines the upper-bound on an algorithm's security (i.e. a logarithmic measure of the fastest known attack against an algorithm), because the security of all algorithms can be violated by brute-force attacks. Ideally, the lower-bound on an algorithm's security is by design equal to the key length (that is, the algorithm's design does not detract from the degree of security inherent in the key length).\nMost symmetric-key algorithms are designed to have security equal to their key length. However, after design, a new attack might be discovered. For instance, Triple DES was designed to have a 168-bit key, but an attack of complexity 2112 is now known (i.e. Triple DES now only has 112 bits of security, and of the 168 bits in the key the attack has rendered 56 'ineffective' towards security). Nevertheless, as long as the security (understood as \"the amount of effort it would take to gain access\") is sufficient for a particular application, then it does not matter if key length and security coincide. This is important for asymmetric-key algorithms...",
+            "url": "https://en.wikipedia.org/wiki/Key_size"
+          }
+        ],
+        "citation_ids": [
+          "wiki:24222",
+          "wiki:5749"
+        ]
+      },
+      "error": null
+    },
+    {
+      "rationale": "I will use Wikipedia to provide an overview of the topic and arXiv to find recent research papers on the implications of quantum computing for banking encryption. Still missing: None",
+      "tool": "arxiv",
+      "arguments": {
+        "query": "ti:quantum computing banking encryption"
+      },
+      "output": {
+        "query": "ti:quantum computing banking encryption",
+        "search_query": "all:quantum AND all:computing AND all:banking AND all:encryption",
+        "papers": [
+          {
+            "id": "2606.10658v1",
+            "title": "Post-Quantum Secure Federated DeFi for Inclusive Banking",
+            "summary": "Recent advances in error-corrected qubits have accelerated the timeline for practical quantum computing. It poses a threat to cryptographic primitives used to secure financial systems, government infrastructure, communication networks, and DeFi (Decentralized Finance) ecosystems. This paper introduces a post-quantum secure federated DeFi framework that enables inter-bank collaboration to improve the inclusivity of individuals underserved by local lenders due to limited financial histories. Multiple banks contribute encrypted information batches to a virtual server, where lattice-based Fully Homomorphic Encryption (FHE) enables end-to-end homomorphic computation. The server fuses local data-driven probabilistic assessments, expert beliefs, and verifiable evidence generated by the NASA-IBM Prithvi Geospatial Foundation Model (GFM), in encrypted format. Decentralized technologies are employed to ensure tamper-proof evidence and auditable accountability for all encrypted data exchanges between institutions and the server. The framework is tested on agricultural lending decisions for rural borrowers in Virginia.",
+            "published": "2026-06-09",
+            "authors": [
+              "Swati Sachan",
+              "Dale Fickett",
+              "Richard Buchinger",
+              "Theo Miller"
+            ],
+            "url": "https://arxiv.org/abs/2606.10658v1"
+          },
+          {
+            "id": "2604.12985v1",
+            "title": "Quantum-safe IPsec in the banking industry",
+            "summary": "The emergence of Cryptographically Relevant Quantum Computers (CRQCs) presents a critical threat to classical cryptographic systems, particularly widely adopted protocols such as RSA, Diffie-Hellman (DH), and Elliptic Curve Cryptography (ECC). Given their extensive use in the financial sector, the advent of quantum adversaries compels banking institutions to proactively develop and adopt quantum-safe communication mechanisms. This paper introduces a hybrid quantum-safe architecture, orchestrated via Software-Defined Networking (SDN) key distribution. The proposed framework enables the early integration of Classical Cryptography (CC), Quantum Key Distribution (QKD), and Post-Quantum Cryptography (PQC) within a Dynamic Multipoint Virtual Private Network (DMVPN) environment, providing highly scalable, full-mesh, site-to-site encrypted communications for enterprise networks. This is particularly relevant at a time when PQC algorithms have not yet been incorporated into finalized IPsec standards. The architecture has been validated across a five-node testbed comprising three physical nodes within a campus network in Madrid and two private-cloud nodes located in the north of Spain and Mexico. The deployment leverages a heterogeneous mix of physical and virtual devices, diverse technology providers, Discrete Variable QKD (DV-QKD) and Continuous Variable QKD (CV-QKD) implementations, and mutually incompatible key-delivery interfaces (ETSI004, ETSI014 and Cisco SKIP), demonstrating flexibility, scalability, and interoperability across environments. Through this framework, we demonstrate that quantum-safe communication in financial networks is not only technically feasible but also scalable, interoperable, and resilient. The proposed architecture establishes a robust, flexible, and future-proof foundation for secure financial communications in the era of quantum computing.",
+            "published": "2026-04-14",
+            "authors": [
+              "Rafael J. Vicente",
+              "Jaime G\u00f3mez Garc\u00eda",
+              "Juan P. Brito",
+              "Yorlandy Lobaina",
+              "Jaime S. Buruaga",
+              "Daniel G\u00f3mez Aguado",
+              "Miguel \u00c1ngel S\u00e1nchez Serrano",
+              "Sim\u00f3n Ovsyannikov"
+            ],
+            "url": "https://arxiv.org/abs/2604.12985v1"
+          },
+          {
+            "id": "2411.08877v4",
+            "title": "Quantum cryptography beyond key distribution: theory and experiment",
+            "summary": "Owing to its fundamental principles, quantum theory holds the promise to enhance the security of modern cryptography, from message encryption to anonymous communication, digital signatures, online banking, leader election, one-time passwords and delegated computation. While quantum key distribution (QKD) has already enabled secure key exchange over hundreds of kilometers, a myriad of other quantum-cryptographic primitives are being developed to secure future applications against quantum adversaries. This review surveys the theoretical and experimental developments in quantum cryptography beyond QKD over the decades, along with advances in secure quantum computation. It provides an intuitive classification of the main quantum primitives and their security levels, summarizes their possibilities and limits, and discusses their implementation with current photonic technology.",
+            "published": "2024-11-13",
+            "authors": [
+              "Mathieu Bozzio",
+              "Claude Cr\u00e9peau",
+              "Petros Wallden",
+              "Philip Walther"
+            ],
+            "url": "https://arxiv.org/abs/2411.08877v4"
+          },
+          {
+            "id": "2106.06640v1",
+            "title": "Quantum-resistance in blockchain networks",
+            "summary": "This paper describes the work carried out by the Inter-American Development Bank, the IDB Lab, LACChain, Cambridge Quantum Computing (CQC), and Tecnologico de Monterrey to identify and eliminate quantum threats in blockchain networks. The advent of quantum computing threatens internet protocols and blockchain networks because they utilize non-quantum resistant cryptographic algorithms. When quantum computers become robust enough to run Shor's algorithm on a large scale, the most used asymmetric algorithms, utilized for digital signatures and message encryption, such as RSA, (EC)DSA, and (EC)DH, will be no longer secure. Quantum computers will be able to break them within a short period of time. Similarly, Grover's algorithm concedes a quadratic advantage for mining blocks in certain consensus protocols such as proof of work. Today, there are hundreds of billions of dollars denominated in cryptocurrencies that rely on blockchain ledgers as well as the thousands of blockchain-based applications storing value in blockchain networks. Cryptocurrencies and blockchain-based applications require solutions that guarantee quantum resistance in order to preserve the integrity of data and assets in their public and immutable ledgers. We have designed and developed a layer-two solution to secure the exchange of information between blockchain nodes over the internet and introduced a second signature in transactions using post-quantum keys. Our versatile solution can be applied to any blockchain network. In our implementation, quantum entropy was provided via the IronBridge Platform from CQC and we used LACChain Besu as the blockchain network.",
+            "published": "2021-06-11",
+            "authors": [
+              "Marcos Allende",
+              "Diego L\u00f3pez Le\u00f3n",
+              "Sergio Cer\u00f3n",
+              "Antonio Leal",
+              "Adri\u00e1n Pareja",
+              "Marcelo Da Silva",
+              "Alejandro Pardo",
+              "Duncan Jones"
+            ],
+            "url": "https://arxiv.org/abs/2106.06640v1"
+          },
+          {
+            "id": "2211.11994v2",
+            "title": "Another Round of Breaking and Making Quantum Money: How to Not Build It from Lattices, and More",
+            "summary": "Public verification of quantum money has been one of the central objects in quantum cryptography ever since Wiesner's pioneering idea of using quantum mechanics to construct banknotes against counterfeiting. So far, we do not know any publicly-verifiable quantum money scheme that is provably secure from standard assumptions. In this work, we provide both negative and positive results for publicly verifiable quantum money. **In the first part, we give a general theorem, showing that a certain natural class of quantum money schemes from lattices cannot be secure. We use this theorem to break the recent quantum money scheme of Khesin, Lu, and Shor. **In the second part, we propose a framework for building quantum money and quantum lightning we call invariant money which abstracts some of the ideas of quantum money from knots by Farhi et al.(ITCS'12). In addition to formalizing this framework, we provide concrete hard computational problems loosely inspired by classical knowledge-of-exponent assumptions, whose hardness would imply the security of quantum lightning, a strengthening of quantum money where not even the bank can duplicate banknotes. **We discuss potential instantiations of our framework, including an oracle construction using cryptographic group actions and instantiations from rerandomizable functional encryption, isogenies over elliptic curves, and knots.",
+            "published": "2022-11-22",
+            "authors": [
+              "Jiahui Liu",
+              "Hart Montgomery",
+              "Mark Zhandry"
+            ],
+            "url": "https://arxiv.org/abs/2211.11994v2"
+          }
+        ],
+        "citation_ids": [
+          "arxiv:2606.10658v1",
+          "arxiv:2604.12985v1",
+          "arxiv:2411.08877v4",
+          "arxiv:2106.06640v1",
+          "arxiv:2211.11994v2"
+        ]
+      },
+      "error": null
+    },
+    {
+      "rationale": "The tools used for this question are Wikipedia and arXiv because they provide a comprehensive overview of the topic and specific research papers on the implications of quantum computing for banking encryption. The prior results from Wikipedia and arXiv provide a good starting point for understanding the topic, and the additional papers from arXiv offer in-depth analysis and specific examples of the implications of quantum computing for banking encryption. Still missing: None",
+      "tool": "wikipedia",
+      "arguments": {
+        "query": "quantum computing banking encryption"
+      },
+      "output": null,
+      "error": "duplicate query"
+    },
+    {
+      "rationale": "The tools used for this question are Wikipedia and arXiv because they provide a comprehensive overview of the topic and specific research papers on the implications of quantum computing for banking encryption. The prior results from Wikipedia and arXiv provide a good starting point for understanding the topic, and the additional papers from arXiv offer in-depth analysis and specific examples of the implications of quantum computing for banking encryption. Still missing: None",
+      "tool": "arxiv",
+      "arguments": {
+        "query": "ti:quantum computing banking encryption"
+      },
+      "output": null,
+      "error": "duplicate query"
+    }
+  ],
+  "evidence": [
+    {
+      "citation_id": "wiki:24222",
+      "source": "wikipedia",
+      "title": "Public-key cryptography",
+      "text": "Public-key cryptography, or asymmetric cryptography, is the field of cryptographic systems that use pairs of related keys. Each key pair consists of a public key and a corresponding private key. Key pairs are generated with algorithms based on mathematical problems termed one-way functions. Security of public-key cryptography depends on keeping the private key secret; the public key can be openly distributed without compromising security. There are many kinds of public-key cryptosystems, with different security goals, including digital signature, Diffie\u2013Hellman key exchange, public-key key encapsulation, and public-key encryption.\nPublic key algorithms are fundamental security primitives in modern cryptosystems, including applications and protocols that offer assurance of the confidentiality and authenticity of electronic communications and data storage. They underpin numerous Internet standards, such as Transport Layer Security (TLS), SSH, S/MIME, and PGP. Compared to symmetric cryptography, public-key cryptography can be too slow for many purposes, so these protocols often combine symmetric cryptography with public-key cryptography in hybrid cryptosystems.\n\n\n== Description ==\nBefore...",
+      "url": "https://en.wikipedia.org/wiki/Public-key_cryptography"
+    },
+    {
+      "citation_id": "wiki:5749",
+      "source": "wikipedia",
+      "title": "Key size",
+      "text": "In cryptography, key size or key length refers to the number of bits in a key used by a cryptographic algorithm (such as a cipher).\nKey length defines the upper-bound on an algorithm's security (i.e. a logarithmic measure of the fastest known attack against an algorithm), because the security of all algorithms can be violated by brute-force attacks. Ideally, the lower-bound on an algorithm's security is by design equal to the key length (that is, the algorithm's design does not detract from the degree of security inherent in the key length).\nMost symmetric-key algorithms are designed to have security equal to their key length. However, after design, a new attack might be discovered. For instance, Triple DES was designed to have a 168-bit key, but an attack of complexity 2112 is now known (i.e. Triple DES now only has 112 bits of security, and of the 168 bits in the key the attack has rendered 56 'ineffective' towards security). Nevertheless, as long as the security (understood as \"the amount of effort it would take to gain access\") is sufficient for a particular application, then it does not matter if key length and security coincide. This is important for asymmetric-key algorithms...",
+      "url": "https://en.wikipedia.org/wiki/Key_size"
+    },
+    {
+      "citation_id": "arxiv:2606.10658v1",
+      "source": "arxiv",
+      "title": "Post-Quantum Secure Federated DeFi for Inclusive Banking",
+      "text": "Post-Quantum Secure Federated DeFi for Inclusive Banking. 2026-06-09. Swati Sachan, Dale Fickett, Richard Buchinger, Theo Miller. Recent advances in error-corrected qubits have accelerated the timeline for practical quantum computing. It poses a threat to cryptographic primitives used to secure financial systems, government infrastructure, communication networks, and DeFi (Decentralized Finance) ecosystems. This paper introduces a post-quantum secure federated DeFi framework that enables inter-bank collaboration to improve the inclusivity of individuals underserved by local lenders due to limited financial histories. Multiple banks contribute encrypted information batches to a virtual server, where lattice-based Fully Homomorphic Encryption (FHE) enables end-to-end homomorphic computation. The server fuses local data-driven probabilistic assessments, expert beliefs, and verifiable evidence generated by the NASA-IBM Prithvi Geospatial Foundation Model (GFM), in encrypted format. Decentralized technologies are employed to ensure tamper-proof evidence and auditable accountability for all encrypted data exchanges between institutions and the server. The framework is tested on agricultural lending decisions for rural borrowers in Virginia.",
+      "url": "https://arxiv.org/abs/2606.10658v1"
+    },
+    {
+      "citation_id": "arxiv:2604.12985v1",
+      "source": "arxiv",
+      "title": "Quantum-safe IPsec in the banking industry",
+      "text": "Quantum-safe IPsec in the banking industry. 2026-04-14. Rafael J. Vicente, Jaime G\u00f3mez Garc\u00eda, Juan P. Brito, Yorlandy Lobaina, Jaime S. Buruaga, Daniel G\u00f3mez Aguado, Miguel \u00c1ngel S\u00e1nchez Serrano, Sim\u00f3n Ovsyannikov. The emergence of Cryptographically Relevant Quantum Computers (CRQCs) presents a critical threat to classical cryptographic systems, particularly widely adopted protocols such as RSA, Diffie-Hellman (DH), and Elliptic Curve Cryptography (ECC). Given their extensive use in the financial sector, the advent of quantum adversaries compels banking institutions to proactively develop and adopt quantum-safe communication mechanisms. This paper introduces a hybrid quantum-safe architecture, orchestrated via Software-Defined Networking (SDN) key distribution. The proposed framework enables the early integration of Classical Cryptography (CC), Quantum Key Distribution (QKD), and Post-Quantum Cryptography (PQC) within a Dynamic Multipoint Virtual Private Network (DMVPN) environment, providing highly scalable, full-mesh, site-to-site encrypted communications for enterprise networks. This is particularly relevant at a time when PQC algorithms have not yet been incorporated into finalized IPsec standards. The architecture has been validated across a five-node testbed comprising three physical nodes within a campus network in Madrid and two private-cloud nodes located in the north of Spain and Mexico. The deployment leverages a heterogeneous mix of physical and virtual devices, diverse technology providers, Discrete Variable QKD (DV-QKD) and Continuous Variable QKD (CV-QKD) implementations, and mutually incompatible key-delivery interfaces (ETSI004, ETSI014 and Cisco SKIP), demonstrating flexibility, scalability, and interoperability across environments. Through this framework, we demonstrate that quantum-safe communication in financial networks is not only technically feasible but also scalable, interoperable, and resilient. The proposed architecture establishes a robust, flexible, and future-proof foundation for secure financial communications in the era of quantum computing.",
+      "url": "https://arxiv.org/abs/2604.12985v1"
+    },
+    {
+      "citation_id": "arxiv:2411.08877v4",
+      "source": "arxiv",
+      "title": "Quantum cryptography beyond key distribution: theory and experiment",
+      "text": "Quantum cryptography beyond key distribution: theory and experiment. 2024-11-13. Mathieu Bozzio, Claude Cr\u00e9peau, Petros Wallden, Philip Walther. Owing to its fundamental principles, quantum theory holds the promise to enhance the security of modern cryptography, from message encryption to anonymous communication, digital signatures, online banking, leader election, one-time passwords and delegated computation. While quantum key distribution (QKD) has already enabled secure key exchange over hundreds of kilometers, a myriad of other quantum-cryptographic primitives are being developed to secure future applications against quantum adversaries. This review surveys the theoretical and experimental developments in quantum cryptography beyond QKD over the decades, along with advances in secure quantum computation. It provides an intuitive classification of the main quantum primitives and their security levels, summarizes their possibilities and limits, and discusses their implementation with current photonic technology.",
+      "url": "https://arxiv.org/abs/2411.08877v4"
+    },
+    {
+      "citation_id": "arxiv:2106.06640v1",
+      "source": "arxiv",
+      "title": "Quantum-resistance in blockchain networks",
+      "text": "Quantum-resistance in blockchain networks. 2021-06-11. Marcos Allende, Diego L\u00f3pez Le\u00f3n, Sergio Cer\u00f3n, Antonio Leal, Adri\u00e1n Pareja, Marcelo Da Silva, Alejandro Pardo, Duncan Jones. This paper describes the work carried out by the Inter-American Development Bank, the IDB Lab, LACChain, Cambridge Quantum Computing (CQC), and Tecnologico de Monterrey to identify and eliminate quantum threats in blockchain networks. The advent of quantum computing threatens internet protocols and blockchain networks because they utilize non-quantum resistant cryptographic algorithms. When quantum computers become robust enough to run Shor's algorithm on a large scale, the most used asymmetric algorithms, utilized for digital signatures and message encryption, such as RSA, (EC)DSA, and (EC)DH, will be no longer secure. Quantum computers will be able to break them within a short period of time. Similarly, Grover's algorithm concedes a quadratic advantage for mining blocks in certain consensus protocols such as proof of work. Today, there are hundreds of billions of dollars denominated in cryptocurrencies that rely on blockchain ledgers as well as the thousands of blockchain-based applications storing value in blockchain networks. Cryptocurrencies and blockchain-based applications require solutions that guarantee quantum resistance in order to preserve the integrity of data and assets in their public and immutable ledgers. We have designed and developed a layer-two solution to secure the exchange of information between blockchain nodes over the internet and introduced a second signature in transactions using post-quantum keys. Our versatile solution can be applied to any blockchain network. In our implementation, quantum entropy was provided via the IronBridge Platform from CQC and we used LACChain Besu as the blockchain network.",
+      "url": "https://arxiv.org/abs/2106.06640v1"
+    },
+    {
+      "citation_id": "arxiv:2211.11994v2",
+      "source": "arxiv",
+      "title": "Another Round of Breaking and Making Quantum Money: How to Not Build It from Lattices, and More",
+      "text": "Another Round of Breaking and Making Quantum Money: How to Not Build It from Lattices, and More. 2022-11-22. Jiahui Liu, Hart Montgomery, Mark Zhandry. Public verification of quantum money has been one of the central objects in quantum cryptography ever since Wiesner's pioneering idea of using quantum mechanics to construct banknotes against counterfeiting. So far, we do not know any publicly-verifiable quantum money scheme that is provably secure from standard assumptions. In this work, we provide both negative and positive results for publicly verifiable quantum money. **In the first part, we give a general theorem, showing that a certain natural class of quantum money schemes from lattices cannot be secure. We use this theorem to break the recent quantum money scheme of Khesin, Lu, and Shor. **In the second part, we propose a framework for building quantum money and quantum lightning we call invariant money which abstracts some of the ideas of quantum money from knots by Farhi et al.(ITCS'12). In addition to formalizing this framework, we provide concrete hard computational problems loosely inspired by classical knowledge-of-exponent assumptions, whose hardness would imply the security of quantum lightning, a strengthening of quantum money where not even the bank can duplicate banknotes. **We discuss potential instantiations of our framework, including an oracle construction using cryptographic group actions and instantiations from rerandomizable functional encryption, isogenies over elliptic curves, and knots.",
+      "url": "https://arxiv.org/abs/2211.11994v2"
+    }
+  ],
+  "answer": {
+    "answer": "Public-key cryptography is the field of cryptographic systems that use pairs of related keys. Quantum computers can break widely adopted protocols such as RSA, Diffie-Hellman (DH), and Elliptic Curve Cryptography (ECC). Banking institutions are developing and adopting quantum-safe communication mechanisms. Post-quantum cryptography (PQC) algorithms are being developed to provide highly scalable, full-mesh, site-to-site encrypted communications for enterprise networks. Researchers are exploring new quantum-cryptographic primitives, such as quantum money and quantum lightning, to enhance the security of modern cryptography. Inference: The implications of quantum computing for banking encryption are that it poses a threat to cryptographic primitives used to secure financial systems, government infrastructure, communication networks, and DeFi ecosystems. To address this threat, banking institutions are developing and adopting quantum-safe communication mechanisms, including hybrid quantum-safe architectures and post-quantum cryptography (PQC) algorithms.",
+    "refused": false,
+    "facts": [
+      {
+        "text": "Public-key cryptography is the field of cryptographic systems that use pairs of related keys.",
+        "citation_ids": [
+          "wiki:24222"
+        ],
+        "reason": null
+      },
+      {
+        "text": "Quantum computers can break widely adopted protocols such as RSA, Diffie-Hellman (DH), and Elliptic Curve Cryptography (ECC).",
+        "citation_ids": [
+          "arxiv:2604.12985v1"
+        ],
+        "reason": null
+      },
+      {
+        "text": "Banking institutions are developing and adopting quantum-safe communication mechanisms.",
+        "citation_ids": [
+          "arxiv:2604.12985v1"
+        ],
+        "reason": null
+      },
+      {
+        "text": "Post-quantum cryptography (PQC) algorithms are being developed to provide highly scalable, full-mesh, site-to-site encrypted communications for enterprise networks.",
+        "citation_ids": [
+          "arxiv:2604.12985v1"
+        ],
+        "reason": null
+      },
+      {
+        "text": "Researchers are exploring new quantum-cryptographic primitives, such as quantum money and quantum lightning, to enhance the security of modern cryptography.",
+        "citation_ids": [
+          "arxiv:2211.11994v2"
+        ],
+        "reason": null
+      }
+    ],
+    "inferences": [
+      "The implications of quantum computing for banking encryption are that it poses a threat to cryptographic primitives used to secure financial systems, government infrastructure, communication networks, and DeFi ecosystems.",
+      "To address this threat, banking institutions are developing and adopting quantum-safe communication mechanisms, including hybrid quantum-safe architectures and post-quantum cryptography (PQC) algorithms."
+    ],
+    "unverified": [],
+    "citation_ids": [
+      "wiki:24222",
+      "arxiv:2604.12985v1",
+      "arxiv:2211.11994v2"
+    ],
+    "dropped_citation_ids": []
+  }
+}
