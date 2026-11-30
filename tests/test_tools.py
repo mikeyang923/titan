@@ -130,6 +130,14 @@ def test_query_with_two_series_ids_fetches_both():
     assert len(http.urls) == 2
 
 
+def test_query_with_three_series_ids_fetches_all():
+    http = MapHttp({"fredgraph.csv": FRED_CSV})
+    result = FredTool(http).run("UNRATE PAYEMS GDP")
+    assert [item.citation_id for item in result.evidence] == ["fred:UNRATE", "fred:PAYEMS", "fred:GDP"]
+    assert len(http.urls) == 3
+    assert result.error is None
+
+
 def test_tool_description_does_not_invite_the_env_var_as_a_query():
     assert "FRED_API_KEY" not in FredTool.description
 

@@ -110,8 +110,20 @@ def write(name: str, payload) -> Path:
     return path
 
 
+def read_reference_summary(path: Path) -> list[dict]:
+    if not path.is_file():
+        raise SystemExit(
+            f"Missing {path}. Run --set reference or --set all before --set compare."
+        )
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def compare(reference_rows: list[dict], single_rows: list[dict]) -> list[dict]:
     single_by_id = {row["id"]: row for row in single_rows}
+    missing = [row["id"] for row in reference_rows if row["id"] not in single_by_id]
+    if missing:
+        listed = ", ".join(str(item) for item in missing)
+        raise SystemExit(f"No single-pass row for question ids: {listed}.")
     report = []
     for row in reference_rows:
         other = single_by_id[row["id"]]
@@ -158,7 +170,7 @@ def main() -> None:
         rows = run_items(items, "multi", args.max_steps)
         write("reference_multi_summary.json", rows)
     if args.set in {"compare", "all"}:
-        reference = json.loads((OUTPUTS / "reference_multi_summary.json").read_text(encoding="utf-8"))
+        reference = read_reference_summary(OUTPUTS / "reference_multi_summary.json")
         chosen = [row for row in reference if row["id"] in {4, 6}]
         items = [
             {"id": row["id"], "question": row["question"], "expect_tools": None}
@@ -169,10 +181,17 @@ def main() -> None:
         # Preserve ids from the question file. run_items keeps them.
         single_by_question = {row["question"]: row for row in single}
         ordered = []
+        missing = []
         for row in chosen:
-            match = single_by_question[row["question"]]
+            match = single_by_question.get(row["question"])
+            if match is None:
+                missing.append(row["id"])
+                continue
             match["id"] = row["id"]
             ordered.append(match)
+        if missing:
+            listed = ", ".join(str(item) for item in missing)
+            raise SystemExit(f"No single-pass row for question ids: {listed}.")
         write("comparison_q4_q6.json", compare(chosen, ordered))
 
 

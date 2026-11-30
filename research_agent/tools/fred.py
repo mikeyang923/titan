@@ -149,8 +149,9 @@ def summarize(series_id: str, rows: list[tuple[str, float | None]]) -> str:
 class FredTool:
     name = "fred"
     description = (
-        "US economic time series from FRED. query is a catalog series id or a short phrase. "
-        "A unique catalog match is fetched without an API key. Several matches are listed and not fetched. "
+        "US economic time series from FRED. query is one or more catalog series ids, or a short phrase. "
+        "Every named catalog id is fetched without an API key. A unique phrase match is fetched. "
+        "Several phrase matches are listed and not fetched. "
         "The result states the latest observation, the comparison date 365 days earlier, "
         "whether that date is missing, the observation actually used, and the computed change. "
         "Citation id fred:{series_id}. A configured API key can search series outside this catalog.\n"
@@ -165,7 +166,7 @@ class FredTool:
         query = query.strip()
         ids = series_ids_in_query(query)
         if len(ids) > 1:
-            return self._series_many(ids[:2])
+            return self._series_many(ids)
         if len(ids) == 1:
             return self._series(ids[0])
         if SERIES_ID.fullmatch(query):

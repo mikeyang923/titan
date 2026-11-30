@@ -299,3 +299,58 @@ Then run all 8 required questions in multi-step mode, and compare single vs mult
 Fix any major issues you find and add regression tests. Don't overengineer the citation validation or make unrelated changes [only change/adjust if necessary, backed by facts/data/findings].
 
 Run pytest again and report the results, remaining issues and limitations. Also make sure all required artifacts including prompt-log.md are tracked in git.
+
+## 2026-11-30 11:12:14 EST — assistant
+
+`uv run pytest` passed **25 tests**. The rerun is in `evals/outputs/reference_multi_summary.json` and `evals/outputs/comparison_q4_q6.json`. Commit `aac6b20` tracks the agent, those traces, and `prompt-log.md`.
+
+The first full run exposed four failures, and the code now matches the rerun:
+
+- Question 1 cited `1646027` instead of `wiki:1646027`, so every fact was dropped. A bare id is accepted only when exactly one retrieved id uses it.
+- arXiv turns spaces into `OR`. `ti:yield curve inversion recession` came back as `ti:yield OR all:curve OR all:inversion OR all:recession` and included papers on GAN inversion and Hilbert curves. Words are now joined with `AND`. The corrected Q6 search returned “Modeling joint probability distribution of yield curve parameters.”
+- FRED was called as `FRED_API_KEY` and `T10Y2Y DGS2`. The tool description no longer contains the env-var name. A query that names several catalog ids fetches those series.
+- Question 7 answered “Semma” after the prompt told it not to. A consumer-recommendation question now refuses before any tool call. The saved trace `20261130T160954Z.json` has `refused: true` and no tools.
+
+Question 5 is the cleanest data answer: UNRATE **4.1 on 2026-10-01**, comparison date **2025-10-01 has no observation**, nearest point **2025-09-01: 4.4**, change **−0.3**. The planner also called Wikipedia and arXiv, which the answer did not need.
+
+Question 4 multi-step added useful pages after the first arXiv round (`Federal Reserve responses to the subprime crisis`, `History of Federal Open Market Committee actions`, `2008 financial crisis`). It also added unrelated arXiv hits from a broken `ti:(` query. Single-pass used only arXiv. Question 6 multi-step added the Recession and Business cycle pages; the later year-stamped arXiv queries returned nothing. Single-pass stopped at the yield-curve pages plus the one relevant paper.
+
+Routing questions are outside the eight. Exact tool-set match was **1/5** (the movie question). CPI and the federal-funds/Taylor-rule questions did use FRED and arXiv, and also extra tools, so they fail an exact-set check.
+
+Remaining limits:
+
+- Citation checks still only test that the id was retrieved. Question 1’s fact “the discount rate has been approximately a percent” is attached to the Discount window page, which says “approximately a percentage point” and gives no year. The answer does not say the source is undated.
+- The planner often adds a tool the question does not need, and later rounds repeat queries.
+- Question 3’s prose says the papers are not directly about credit risk while citing credit-risk papers. Question 8 produced 42 facts and 35 inferences.
+- Phrase search outside the ten-series catalog still needs `FRED_API_KEY`.
+- Git set the commit author from the machine name because no `user.email` is configured. I did not change git config.
+
+## 2026-11-30 11:14:01 EST — user
+
+/review-bugbot Review changes in the repository at "/Users/mikeyang/code/titan".
+
+## 2026-11-30 11:15:34 EST — assistant
+
+Bugbot found 5 findings in the branch changes on `main` (commit `aac6b20`, plus an append-only update to `prompt-log.md`).
+
+| Severity | Location (file:line) | Finding |
+| --- | --- | --- |
+| High | research_agent/tools/fred.py:167 | When a FRED query names three or more catalog series IDs (e.g. `UNRATE PAYEMS GDP`), only the first two are fetched via `ids[:2]` with no warning in the tool result. Extra series are dropped silently, so synthesis can omit requested economic data. |
+| Medium | research_agent/trace.py:10 | Trace filenames use second-resolution UTC timestamps (`%Y%m%dT%H%M%SZ`). Two runs in the same second overwrite the same file under `evals/outputs/`, which can lose traces during fast paths (e.g. back-to-back consumer-recommendation refusals or mocked tests). |
+| Medium | evals/run_batch.py:161 | `--set compare` (and `--set all`) reads `reference_multi_summary.json` without checking that it exists. Running compare before reference produces an uncaught `FileNotFoundError` instead of a clear prerequisite message. |
+| Low | evals/run_batch.py:117 | `compare()` does `single_by_id[row["id"]]` with no guard. A missing or stale single-pass row raises `KeyError` instead of reporting which question ID failed. |
+| Low | research_agent/llm.py:49 | `_complete` assumes Ollama always returns `body["message"]["content"]`. A malformed or empty chat response raises `KeyError`/`TypeError`, which surfaces as a generic planner/synthesis failure rather than an explicit LLM response error. |
+
+## 2026-11-30 11:17:57 EST — user
+
+pls fix the issues found by Bugbot as much as you can: first validate the issue is real and worth fixing, then do the optimal fix if needed.
+
+## 2026-11-30 11:21:27 EST — assistant
+
+All five Bugbot findings were real. Each one is fixed, and `uv run pytest` passed 32 tests.
+
+- **FRED series cap.** A query that names several catalog ids, such as `UNRATE PAYEMS GDP`, now fetches every named id. The catalog itself is the bound, at 10 series. The tool description matches that.
+- **Trace filenames.** Names stay second-resolution (`20261130T160000Z.json`). When that file already exists, the next write uses `20261130T160000Z-1.json` and opens the file exclusively, so the first trace is left intact.
+- **Compare prerequisite.** `--set compare` exits with `Missing …/reference_multi_summary.json. Run --set reference or --set all before --set compare.` when that file is absent. `--set all` still writes the file before reading it.
+- **Missing single-pass rows.** `compare()` exits naming the question ids that have no single-pass row. The same check runs when a reference question's text is not in the single-pass results.
+- **Ollama response shape.** A chat body without a string `message.content` raises `RuntimeError` that says so, and includes Ollama's `error` text when it is present. A blank content string is still returned, so the existing JSON repair retry can run.

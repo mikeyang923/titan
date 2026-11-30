@@ -46,4 +46,17 @@ class OllamaLLM:
                 "options": {"temperature": 0},
             },
         )
-        return body["message"]["content"]
+        return message_content(body)
+
+
+def message_content(body: object) -> str:
+    message = body.get("message") if isinstance(body, dict) else None
+    content = message.get("content") if isinstance(message, dict) else None
+    if isinstance(content, str):
+        return content
+    detail = ""
+    if isinstance(body, dict):
+        error = body.get("error")
+        if isinstance(error, str) and error:
+            detail = f": {error}"
+    raise RuntimeError(f"Ollama chat response missing message.content{detail}")
